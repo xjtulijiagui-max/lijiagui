@@ -1,0 +1,740 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="企业AI意图地图训练操作台：五步实战、可编辑提示词、模拟客户原声及增长机会模板。"><title>企业 AI 意图地图｜增长实战操作台</title><style>
+    :root {
+      color-scheme: dark;
+      --surface-primary: #08090a;
+      --surface-secondary: #0f1011;
+      --surface-elevated: #191a1b;
+      --surface-inset: #111316;
+      --text-primary: #f7f8f8;
+      --text-secondary: #d0d6e0;
+      --text-muted: #8a8f98;
+      --border-subtle: rgba(255,255,255,0.06);
+      --border-standard: rgba(255,255,255,0.10);
+      --accent-primary: #7170ff;
+      --accent-hover: #8585ff;
+      --accent-green: #2dd4bf;
+      --accent-amber: #f7b955;
+      --status-error: #ff7979;
+      --radius-card: 8px;
+      --radius-control: 6px;
+      --space-1: 4px;
+      --space-2: 8px;
+      --space-3: 12px;
+      --space-4: 16px;
+      --space-5: 20px;
+      --space-6: 24px;
+      --space-8: 32px;
+      --space-10: 40px;
+      --space-12: 48px;
+      --space-16: 64px;
+      --font-sans: Arial, "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+      --font-mono: "Cascadia Mono", "Microsoft YaHei Mono", Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        linear-gradient(180deg, rgba(113,112,255,0.08), transparent 360px),
+        var(--surface-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    button,
+    textarea,
+    input {
+      font: inherit;
+      letter-spacing: 0;
+    }
+
+    button,
+    .button-link {
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-control);
+      background: rgba(255,255,255,0.04);
+      color: var(--text-primary);
+      min-height: 40px;
+      padding: 0 var(--space-4);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+      cursor: pointer;
+      transition: transform 160ms ease, border-color 160ms ease, background 160ms ease, color 160ms ease;
+      white-space: nowrap;
+    }
+
+    button:hover,
+    .button-link:hover {
+      transform: translateY(-1px);
+      border-color: rgba(113,112,255,0.65);
+      background: rgba(113,112,255,0.14);
+    }
+
+    button:active,
+    .button-link:active {
+      transform: translateY(0);
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid var(--accent-hover);
+      outline-offset: 3px;
+    }
+
+    .shell {
+      width: min(100%, 1480px);
+      margin: 0 auto;
+      padding: var(--space-6);
+      display: grid;
+      grid-template-columns: 284px minmax(0, 1fr);
+      gap: var(--space-6);
+    }
+
+    .rail {
+      position: sticky;
+      top: var(--space-6);
+      align-self: start;
+      min-height: calc(100dvh - 48px);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      background: rgba(15,16,17,0.92);
+      padding: var(--space-4);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.22);
+    }
+
+    .rail-title {
+      padding: var(--space-2) var(--space-2) var(--space-3);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .rail-title strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.4;
+      font-weight: 650;
+    }
+
+    .rail-title span {
+      color: var(--text-muted);
+      display: block;
+      margin-top: var(--space-1);
+      font-size: 12px;
+    }
+
+    .nav-list,
+    .tool-list,
+    .check-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .nav-item {
+      display: grid;
+      grid-template-columns: 34px 1fr;
+      align-items: center;
+      gap: var(--space-2);
+      min-height: 44px;
+      padding: var(--space-2);
+      border-radius: var(--radius-control);
+      color: var(--text-secondary);
+      border: 1px solid transparent;
+      transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    }
+
+    .nav-item:hover {
+      background: rgba(255,255,255,0.035);
+      border-color: var(--border-subtle);
+      transform: translateX(2px);
+    }
+
+    .nav-index {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-control);
+      background: rgba(255,255,255,0.04);
+      color: var(--accent-primary);
+      font-size: 12px;
+      font-weight: 650;
+      font-family: var(--font-mono);
+    }
+
+    .tool-link {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background: rgba(255,255,255,0.025);
+      color: var(--text-secondary);
+      font-size: 13px;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .tool-link:hover {
+      border-color: rgba(45,212,191,0.45);
+      background: rgba(45,212,191,0.08);
+    }
+
+    .tool-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-2);
+      margin-top: var(--space-4);
+    }
+
+    .tool-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      border-radius: 999px;
+      border: 1px solid rgba(113,112,255,0.34);
+      background: rgba(113,112,255,0.08);
+      color: #d9ddff;
+      padding: 0 var(--space-3);
+      font-size: 12px;
+      font-weight: 560;
+      transition: background 160ms ease, border-color 160ms ease;
+    }
+
+    .tool-tag:hover {
+      border-color: rgba(45,212,191,0.42);
+      background: rgba(45,212,191,0.08);
+    }
+
+    main {
+      min-width: 0;
+      display: grid;
+      gap: var(--space-6);
+    }
+
+    .hero,
+    .section {
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      background: rgba(15,16,17,0.76);
+    }
+
+    .hero {
+      min-height: 420px;
+      padding: clamp(24px, 5vw, 56px);
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+      gap: var(--space-8);
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(120deg, transparent 0 46%, rgba(113,112,255,0.10) 46% 47%, transparent 47%),
+        radial-gradient(circle at 78% 20%, rgba(45,212,191,0.14), transparent 28%);
+      pointer-events: none;
+    }
+
+    .hero > * {
+      position: relative;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      min-height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(113,112,255,0.35);
+      background: rgba(113,112,255,0.10);
+      color: #d9ddff;
+      padding: 0 var(--space-3);
+      font-size: 13px;
+      font-weight: 560;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      margin-top: 0;
+    }
+
+    h1 {
+      max-width: 760px;
+      margin-bottom: var(--space-5);
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 1.08;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .title-line {
+      white-space: nowrap;
+    }
+
+    h2 {
+      margin-bottom: var(--space-3);
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.22;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin-bottom: var(--space-2);
+      font-size: 18px;
+      line-height: 1.35;
+      font-weight: 650;
+      letter-spacing: 0;
+    }
+
+    .lead {
+      color: var(--text-secondary);
+      font-size: 18px;
+      max-width: 720px;
+      margin-bottom: var(--space-6);
+    }
+
+    .hero-actions,
+    .card-actions,
+    .file-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .primary {
+      background: var(--accent-primary);
+      border-color: var(--accent-primary);
+      color: white;
+      font-weight: 650;
+    }
+
+    .green {
+      border-color: rgba(45,212,191,0.50);
+      color: #c7fff5;
+      background: rgba(45,212,191,0.10);
+    }
+
+    .workflow-visual {
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-card);
+      background: linear-gradient(180deg, rgba(255,255,255,0.045), rgba(255,255,255,0.018));
+      padding: var(--space-5);
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .flow-node {
+      min-height: 58px;
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: var(--space-3);
+      padding: var(--space-3);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-control);
+      background: rgba(8,9,10,0.52);
+    }
+
+    .node-number {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: var(--radius-control);
+      background: rgba(113,112,255,0.12);
+      color: var(--accent-primary);
+      font-family: var(--font-mono);
+      font-weight: 650;
+    }
+
+    .node-title {
+      display: block;
+      font-weight: 650;
+      line-height: 1.35;
+    }
+
+    .node-meta {
+      display: block;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .node-tool {
+      min-width: 74px;
+      text-align: center;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: var(--space-1) var(--space-3);
+      font-size: 12px;
+    }
+
+    .section {
+      padding: clamp(22px, 4vw, 40px);
+      scroll-margin-top: 24px;
+    }
+
+    .section-head {
+      max-width: 840px;
+      margin-bottom: var(--space-6);
+    }
+
+    .section-head p {
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: minmax(0, 1.08fr) minmax(320px, 0.92fr);
+      gap: var(--space-6);
+      align-items: start;
+    }
+
+    .grid-two > :only-child {
+      grid-column: 1 / -1;
+      max-width: 940px;
+      margin-inline: auto;
+    }
+
+    .prompt-card,
+    .note-card,
+    .download-card,
+    .artifact-card {
+      min-width: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-card);
+      background: rgba(255,255,255,0.035);
+      padding: var(--space-5);
+    }
+
+    .prompt-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-4);
+      margin-bottom: var(--space-4);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(113,112,255,0.32);
+      color: #d9ddff;
+      padding: 0 var(--space-3);
+      font-size: 12px;
+      font-weight: 560;
+      white-space: nowrap;
+    }
+
+    .badge.greenish {
+      border-color: rgba(45,212,191,0.36);
+      color: #c7fff5;
+    }
+
+    .badge.amber {
+      border-color: rgba(247,185,85,0.45);
+      color: #ffe1a7;
+    }
+
+    .prompt-box {
+      width: 100%;
+      max-width: 100%;
+      min-height: 220px;
+      resize: vertical;
+      border: 1px solid var(--border-standard);
+      border-radius: var(--radius-control);
+      background: var(--surface-inset);
+      color: var(--text-primary);
+      padding: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    .prompt-box.short {
+      min-height: 160px;
+    }
+
+    .hint-list {
+      margin: var(--space-4) 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-2);
+    }
+
+    .hint-list li,
+    .check-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: var(--space-2);
+      color: var(--text-secondary);
+      font-size: 14px;
+    }
+
+    .mark {
+      color: var(--accent-green);
+      font-weight: 700;
+    }
+
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .download-card {
+      min-height: 210px;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+
+    .step-downloads {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-4);
+    }
+
+    .step-download {
+      border: 1px solid rgba(45,212,191,0.28);
+      border-radius: var(--radius-card);
+      background: rgba(45,212,191,0.07);
+      padding: var(--space-4);
+    }
+
+    .download-title {
+      display: inline-flex;
+      width: fit-content;
+      color: #c7fff5;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      line-height: 1.5;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .file-name {
+      font-family: var(--font-mono);
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .file-purpose {
+      color: var(--text-secondary);
+      font-size: 14px;
+      margin: 0;
+    }
+
+    .file-note {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin: 0;
+    }
+
+    .file-actions {
+      margin-top: auto;
+    }
+
+    .copy-status {
+      min-height: 22px;
+      color: var(--accent-green);
+      font-size: 13px;
+      margin-top: var(--space-3);
+    }
+
+    .artifact-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .artifact-card h3 {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-3);
+      align-items: center;
+    }
+
+    .artifact-card p {
+      color: var(--text-secondary);
+      margin-bottom: 0;
+    }
+
+    .mini-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: var(--space-4);
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .mini-table th,
+    .mini-table td {
+      border-bottom: 1px solid var(--border-subtle);
+      padding: var(--space-3);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    .mini-table th {
+      color: var(--text-primary);
+      font-weight: 650;
+      background: rgba(255,255,255,0.025);
+    }
+
+    .warning {
+      border-color: rgba(247,185,85,0.34);
+      background: rgba(247,185,85,0.08);
+      color: #ffe1a7;
+    }
+
+    .footer-note {
+      color: var(--text-muted);
+      font-size: 13px;
+      text-align: center;
+      padding-bottom: var(--space-6);
+    }
+
+    .only-mobile {
+      display: none;
+    }
+
+    @media (max-width: 1100px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: var(--space-4);
+      }
+
+      .rail {
+        position: relative;
+        top: auto;
+        min-height: auto;
+      }
+
+      .nav-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .hero,
+      .grid-two {
+        grid-template-columns: 1fr;
+      }
+
+      .workflow-visual {
+        order: -1;
+      }
+
+      .download-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .shell {
+        padding: var(--space-3);
+      }
+
+      .nav-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero,
+      .section {
+        padding: var(--space-5);
+      }
+
+      .hero-actions,
+      .card-actions,
+      .file-actions {
+        align-items: stretch;
+      }
+
+      .hero-actions > *,
+      .card-actions > *,
+      .file-actions > * {
+        width: 100%;
+      }
+
+      .prompt-top {
+        display: grid;
+      }
+
+      .flow-node {
+        grid-template-columns: 38px 1fr;
+      }
+
+      .node-tool {
+        grid-column: 2;
+        width: fit-content;
+      }
+
+      .artifact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  
+.intent-prompt{display:block;width:100%;min-height:220px;resize:vertical;border:1px solid var(--border-standard);border-radius:8px;padding:16px;background:var(--surface-inset);color:var(--text-primary);line-height:1.7;font-size:15px}.hint{color:var(--text-muted);font-size:13px;margin:12px 0 0}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}.fields label{display:grid;gap:5px;color:var(--text-secondary);font-size:14px}.fields input,select{background:var(--surface-inset);color:var(--text-primary);border:1px solid var(--border-standard);border-radius:6px;padding:10px;min-width:0}.downloads{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.downloads h3{overflow-wrap:anywhere}.scroll-table{overflow-x:auto} .scroll-table table{width:100%;border-collapse:collapse} .scroll-table th,.scroll-table td{padding:10px;border-bottom:1px solid var(--border-standard);text-align:left;vertical-align:top}.pill-text{color:var(--accent-green);font-weight:600}#status{position:fixed;bottom:12px;right:12px;z-index:20;max-width:90vw;color:var(--accent-green);background:#191a1b;border-radius:8px;padding:8px 14px;font-size:14px}#status:empty{display:none}.score-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.score-grid label{display:grid;gap:8px;font-size:13px}.score-value{font-size:32px;font-weight:650;color:var(--accent-green);margin-top:14px}@media(max-width:760px){.fields,.downloads{grid-template-columns:1fr}.score-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.flow-node{grid-template-columns:42px 1fr}.node-tool{display:none}}
+</style></head><body><div class="shell"><aside class="rail"><div class="rail-title"><strong>企业 AI 意图地图</strong><span>先替换变量，再复制提示词</span></div><nav aria-label="练习导航"><ul class="nav-list"><li><a class="nav-item" href="#s1"><span class="nav-index">01</span><span>挖意图 · 从客户真实问题出发</span></a></li><li><a class="nav-item" href="#s2"><span class="nav-index">02</span><span>译意图 · 模拟客户如何向 AI 提问</span></a></li><li><a class="nav-item" href="#s3"><span class="nav-index">03</span><span>建入口 · 测试 GEO 可发现性与知识缺口</span></a></li><li><a class="nav-item" href="#s4"><span class="nav-index">04</span><span>接服务 · 把高价值意图转成可交付能力</span></a></li><li><a class="nav-item" href="#s5"><span class="nav-index">05</span><span>验增长 · 选出最值得试点的机会</span></a></li><li><a class="nav-item" href="#materials"><span class="nav-index">↓</span>下载数据集与模板</a></li><li><a class="nav-item" href="#scorelab"><span class="nav-index">✓</span>增长机会评分</a></li></ul></nav><div class="note-card"><h3>修改提醒</h3><p class="hint">教学数据均为虚构，不要上传未授权客户信息。企业材料先脱敏；AI推荐和增长效果均需验证。</p></div><a class="tool-link" href="../scene/">内部场景创新操作台</a><a class="tool-link" href="../">返回课程入口</a></aside><main><header class="hero"><div><span class="kicker">外部增长 · Intent Map 实操练习</span><h1>企业 AI<br>意图地图训练操作台</h1><p class="lead">从客户真实需求到 AI 可发现、可理解、可调用的企业服务。用五步把客户意图变成增长机会，再用 G-IPO-V 定义服务与验证目标。</p><div class="hero-actions"><button class="primary" id="copyall">复制五个提示词</button><a class="button-link green" href="#materials">下载数据与模板</a></div></div><div class="workflow-visual"><a class="flow-node" href="#s1"><span class="node-number">01</span><span><span class="node-title">挖意图</span><span class="node-meta">输出客户意图清单</span></span><span class="node-tool">Step 1</span></a><a class="flow-node" href="#s2"><span class="node-number">02</span><span><span class="node-title">译意图</span><span class="node-meta">输出自然语言意图测试集</span></span><span class="node-tool">Step 2</span></a><a class="flow-node" href="#s3"><span class="node-number">03</span><span><span class="node-title">建入口</span><span class="node-meta">输出 AI 入口盘点表</span></span><span class="node-tool">Step 3</span></a><a class="flow-node" href="#s4"><span class="node-number">04</span><span><span class="node-title">接服务</span><span class="node-meta">输出 G-IPO-V 需求定义</span></span><span class="node-tool">Step 4</span></a><a class="flow-node" href="#s5"><span class="node-number">05</span><span><span class="node-title">验增长</span><span class="node-meta">输出优先级评分与增长实验</span></span><span class="node-tool">Step 5</span></a></div></header>
+<section class="section" id="method"><div class="section-head"><span class="kicker">方法论 · 双轮驱动</span><h2>场景地图找内部任务，意图地图找外部需求</h2><p>客户画像回答谁，旅程地图回答经历什么，意图地图回答客户想完成什么、会如何向 AI 表达、企业如何承接。</p></div><div class="grid-two"><div class="note-card"><h3>内部提效</h3><p>业务流程 → AI 场景 → G-IPO-V → Skill / Agent → 提效验证</p><a class="tool-link" href="../scene/">打开场景创新实战</a></div><div class="note-card"><h3>外部增长</h3><p>客户意图 → GEO与知识资产 → 对话服务 → G-IPO-V → 增长验证</p><span class="pill-text">发现 · 理解 · 调用</span></div></div><div class="note-card" style="margin-top:16px"><h3>贯穿案例：家装建材（虚构企业）</h3><p>客户不是来买一根管，而是要完成新房装修、旧房改造或漏水维修。练习用模拟原声识别意图，构建知识与服务，选择试点并验证有效线索。</p></div><div class="fields"><label>企业及行业<input id="company" value="某家装建材企业（教学模拟）"></label><label>目标客户<input id="customer" value="新房业主、旧房业主、装修工长、经销商"></label><label>产品及服务<input id="product" value="供水管材、地暖管材、管件、选型咨询、渠道及售后服务"></label><label>官网或公开资料<input id="site" placeholder="填入公开官网或已授权资料"></label></div><div class="hero-actions"><button id="apply" class="primary">应用变量到五步提示词</button><button id="reset">恢复原始提示词</button></div><p class="hint">应用变量将重新生成提示词，覆盖手动修改。页面不向服务器上传输入内容。</p></section>
+<section class="section" id="s1"><div class="section-head"><span class="kicker">Step 1 · 输出客户意图清单</span><h2>挖意图：从客户真实问题出发</h2><p>下载模拟客户原声及产品资料；先让 AI 逐条归类。人工检查意图是否来自原声。</p></div><div class="prompt-card"><div class="prompt-top"><div><span class="badge">提示词 1</span><h3>输出客户意图清单</h3></div><button type="button" data-copy="0">复制当前提示词</button></div><textarea class="intent-prompt" id="p0" aria-label="提示词 1" rows="10">你是企业客户研究专家。针对{企业及行业}、{目标客户}与{产品及服务}，分析我上传的脱敏客户原声、客服记录、销售纪要、产品资料。逐条提取客户想完成的任务，而非只提取产品关键词。按发现问题、了解方案、比较选择、询价购买、使用服务、复购推荐六类归纳；每条保留原声编号、客户类型、触发情境、真实目标、约束条件、当前入口、证据强弱。合并同义意图但保留不同约束；区分观察到的意图与推测意图，缺项标待确认。输出可编辑表格，并按六类生成 Mermaid 意图树。不要虚构频率、客户或企业政策。</textarea><div class="tool-tags"><a class="tool-tag" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a><a class="tool-tag" href="https://www.doubao.com/" target="_blank" rel="noopener">豆包</a><a class="tool-tag" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div><p class="hint">输出：输出客户意图清单。下载资料见下方资料区，建议保存本步结果并在同一对话中继续。</p></div></section><section class="section" id="s2"><div class="section-head"><span class="kicker">Step 2 · 输出自然语言意图测试集</span><h2>译意图：模拟客户如何向 AI 提问</h2><p>同一对话继续；对比关键词和完整意图，检查问句是否像真实客户。</p></div><div class="prompt-card"><div class="prompt-top"><div><span class="badge">提示词 2</span><h3>输出自然语言意图测试集</h3></div><button type="button" data-copy="1">复制当前提示词</button></div><textarea class="intent-prompt" id="p1" aria-label="提示词 2" rows="10">基于上一步意图清单与{目标客户}，为每个核心意图编写3—5条真实自然语言问句，覆盖泛问、带约束、品牌比较、方案请求、行动请求。区分真实原声与生成测试问句；填写意图编号、问句、情境、预算或时间等约束、期望答案、应引用的事实、不得承诺的内容。优先选择10个高潜意图，输出测试集。不要以营销口号替代客户表达。</textarea><div class="tool-tags"><a class="tool-tag" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a><a class="tool-tag" href="https://www.doubao.com/" target="_blank" rel="noopener">豆包</a><a class="tool-tag" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div><p class="hint">输出：输出自然语言意图测试集。下载资料见下方资料区，建议保存本步结果并在同一对话中继续。</p></div></section><section class="section" id="s3"><div class="section-head"><span class="kicker">Step 3 · 输出 AI 入口盘点表</span><h2>建入口：测试 GEO 可发现性与知识缺口</h2><p>至少在两个可联网AI平台手动测试5条问题；保存原始答复，区分模拟和实测。</p></div><div class="prompt-card"><div class="prompt-top"><div><span class="badge">提示词 3</span><h3>输出 AI 入口盘点表</h3></div><button type="button" data-copy="2">复制当前提示词</button></div><textarea class="intent-prompt" id="p2" aria-label="提示词 3" rows="10">你是GEO与企业知识资产顾问。基于{企业及行业}、{官网或公开资料}、上一步自然语言测试集及产品资料，设计AI可发现性测试。对每条问句记录测试平台、日期、模型、是否联网、品牌提及、是否引用可信来源、推荐是否适配、错误及缺失事实。仅将实际运行并提供的答案记为实测；不能访问外部平台时标记未测试，不生成虚假结果。逐项盘点企业公开知识、参数、案例、FAQ、服务入口、证据来源、更新日期及访问权限。提出可公开的内容改造方案、目标页面、责任部门、优先级和复测指标。不要泄露内部数据或保证AI排名。</textarea><div class="tool-tags"><a class="tool-tag" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a><a class="tool-tag" href="https://www.doubao.com/" target="_blank" rel="noopener">豆包</a><a class="tool-tag" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div><p class="hint">输出：输出 AI 入口盘点表。下载资料见下方资料区，建议保存本步结果并在同一对话中继续。</p></div></section><section class="section" id="s4"><div class="section-head"><span class="kicker">Step 4 · 输出 G-IPO-V 需求定义</span><h2>接服务：把高价值意图转成可交付能力</h2><p>选择一个案例做服务助手原型；没有接口时先用模拟数据和人工接力。</p></div><div class="prompt-card"><div class="prompt-top"><div><span class="badge">提示词 4</span><h3>输出 G-IPO-V 需求定义</h3></div><button type="button" data-copy="3">复制当前提示词</button></div><textarea class="intent-prompt" id="p3" aria-label="提示词 4" rows="10">依据前面意图清单和GEO测试，选出3个能够通过企业自有渠道承接的客户意图。逐个形成G-IPO-V：G业务目标；I客户必要输入、授权和业务资料；P处理步骤、检索规则、产品适配、工具调用、异常转人工；O可交付成果、客户下一步入口；V准确性、可用性、有效商机与合规验收。再给出SOP、Skill边界、需要的API、权限与人工确认节点。区分公开AI可发现、企业自有对话服务、外部AI经授权可调用三个层级，不假定已有系统接口。不要自动承诺报价、施工效果或代客交易。</textarea><div class="tool-tags"><a class="tool-tag" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a><a class="tool-tag" href="https://www.doubao.com/" target="_blank" rel="noopener">豆包</a><a class="tool-tag" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div><p class="hint">输出：输出 G-IPO-V 需求定义。下载资料见下方资料区，建议保存本步结果并在同一对话中继续。</p></div></section><section class="section" id="s5"><div class="section-head"><span class="kicker">Step 5 · 输出优先级评分与增长实验</span><h2>验增长：选出最值得试点的机会</h2><p>先填评分，再选择一个两周小试点；目标值是实验假设，不是承诺。</p></div><div class="prompt-card"><div class="prompt-top"><div><span class="badge">提示词 5</span><h3>输出优先级评分与增长实验</h3></div><button type="button" data-copy="4">复制当前提示词</button></div><textarea class="intent-prompt" id="p4" aria-label="提示词 5" rows="10">结合前四步成果，使用下载的增长机会评分模板，以需求频度20%、商业价值30%、知识与数据准备度20%、承接可行性20%、可验证性10%进行1—5分评估，每项给出证据与理由。未知项标待补采，不填虚假数据。高风险或不具备授权的场景单列阻断条件，不因高分自动上线。列出前三个候选试点、负责人、基线、目标、样本、实验周期、对照方式、复盘日、成本和归因限制。区分品牌提及、推荐、有效线索、成交及增量收益，综合评分不是财务ROI。输出Excel兼容表格。</textarea><div class="tool-tags"><a class="tool-tag" href="https://chat.deepseek.com/" target="_blank" rel="noopener">DeepSeek</a><a class="tool-tag" href="https://www.doubao.com/" target="_blank" rel="noopener">豆包</a><a class="tool-tag" href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a></div><p class="hint">输出：输出优先级评分与增长实验。下载资料见下方资料区，建议保存本步结果并在同一对话中继续。</p></div></section>
+<section class="section" id="materials"><div class="section-head"><span class="kicker">资料下载</span><h2>实战数据集与模板</h2><p>全部为 UTF-8 BOM CSV，可直接用 Excel 打开、编辑或另存为 XLSX。先下载前两份资料，再按步骤下载对应模板。</p></div><div class="downloads"><div class="download-card"><span class="badge">模拟数据</span><h3>01-模拟客户原声.csv</h3><p>18条虚构客户原声，覆盖六类意图；不代表真实企业数据。</p><button data-download="0">下载 CSV</button></div><div class="download-card"><span class="badge">模拟数据</span><h3>02-模拟产品与服务资料.csv</h3><p>6项虚构产品/服务资产，作为知识与接口盘点依据。</p><button data-download="1">下载 CSV</button></div><div class="download-card"><span class="badge">练习模板</span><h3>03-客户意图地图模板.csv</h3><p>含一行示例，可继续追加。</p><button data-download="2">下载 CSV</button></div><div class="download-card"><span class="badge">练习模板</span><h3>04-GEO测试与入口盘点.csv</h3><p>手动记录实测答案，不伪造平台结果。</p><button data-download="3">下载 CSV</button></div><div class="download-card"><span class="badge">练习模板</span><h3>05-G-IPO-V需求定义模板.csv</h3><p>将意图转化为业务服务原型。</p><button data-download="4">下载 CSV</button></div><div class="download-card"><span class="badge">练习模板</span><h3>06-增长机会评分与实验模板.csv</h3><p>评分=各项分值/5×权重之和；未知不打分，先检查阻断项。</p><button data-download="5">下载 CSV</button></div></div><h3 style="margin-top:24px">模拟原声预览</h3><div class="scroll-table"><table><thead><tr><th>原声ID</th><th>客户类型</th><th>阶段</th><th>客户原声（模拟）</th></tr></thead><tbody><tr><td>C01</td><td>新房业主</td><td>发现问题</td><td>全屋水路要怎么规划，才能减少后面漏水风险？</td></tr><tr><td>C02</td><td>新房业主</td><td>了解方案</td><td>PPR管和其他管材有什么区别？我应该怎么选？</td></tr><tr><td>C03</td><td>新房业主</td><td>比较选择</td><td>两家水管报价差2000元，怎么判断差异是否合理？</td></tr><tr><td>C04</td><td>旧房业主</td><td>发现问题</td><td>旧房水压很低，是否要重新做全屋水路？</td></tr><tr><td>C05</td><td>旧房业主</td><td>询价购买</td><td>预算5000元，厨房卫生间换管能不能做？</td></tr><tr><td>C06</td><td>新房业主</td><td>了解方案</td><td>地暖管怎么选，怎样兼顾使用寿命和节能？</td></tr></tbody></table></div></section>
+<section class="section" id="scorelab"><div class="section-head"><span class="kicker">互动实验</span><h2>增长机会评分器</h2><p>1=很低，2=较低，3=中等，4=较高，5=很高。根据证据打分；无证据保持未评。先检查权限与风险，再考虑上线。</p></div><div class="note-card"><div class="score-grid"><label>需求频度 20%<select id="q0"><option value="">未评</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>商业价值 30%<select id="q1"><option value="">未评</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>数据准备 20%<select id="q2"><option value="">未评</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>承接可行 20%<select id="q3"><option value="">未评</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label><label>可验证性 10%<select id="q4"><option value="">未评</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label></div><div id="score" class="score-value"></div><p class="hint">综合分仅用于优先级排序，不等于财务 ROI。没有真实客户证据时，不应把模拟分数当成结论。</p></div></section>
+<section class="section"><h2>课堂成果与验收</h2><div class="note-card"><p>① 客户意图树与清单；② 自然语言测试集；③ GEO 测试记录及知识缺口；④ 一份 G-IPO-V 服务需求；⑤ 三个优先候选与一个可验证增长实验。</p><p>在试点中比较基线与结果，跟踪品牌提及率、可信引用率、有效商机率、成交率及成本。所有真实客户数据、业务接口和对外承诺都需遵循企业授权与合规要求。</p></div></section><footer class="hint">企业 AI 意图地图 · 教学实验 V1.0 | 与内部场景创新方法配套使用</footer></main></div><div id="status" role="status" aria-live="polite"></div><script>
+const files=[["01-模拟客户原声.csv",[["原声ID","客户类型","阶段","触发情境","客户原声（模拟）","现有渠道","约束条件","证据状态"],["C01","新房业主","发现问题","120㎡新房开工","全屋水路要怎么规划，才能减少后面漏水风险？","装修群","120㎡；未施工","教学模拟"],["C02","新房业主","了解方案","第一次装修","PPR管和其他管材有什么区别？我应该怎么选？","搜索","不了解材料","教学模拟"],["C03","新房业主","比较选择","收到两份报价","两家水管报价差2000元，怎么判断差异是否合理？","门店","有两份报价","教学模拟"],["C04","旧房业主","发现问题","房龄15年","旧房水压很低，是否要重新做全屋水路？","客服","15年房龄","教学模拟"],["C05","旧房业主","询价购买","局部翻新","预算5000元，厨房卫生间换管能不能做？","电话","预算5000元","教学模拟"],["C06","新房业主","了解方案","北方冬季","地暖管怎么选，怎样兼顾使用寿命和节能？","短视频","北方地区","教学模拟"],["C07","装修工长","比较选择","需要备料","三套户型分别要多少管材、弯头和三通？","销售","提供户型图","教学模拟"],["C08","经销商","询价购买","工程询价","这个工程需要批量供货，交期和规格如何确认？","销售","交期14天","教学模拟"],["C09","新房业主","询价购买","确定装修计划","附近哪里能找到正规安装服务商？","地图","所在城市待确认","教学模拟"],["C10","旧房业主","使用服务","突然漏水","卫生间墙角渗水，先找谁检查？","客服","需排查漏水来源","教学模拟"],["C11","新房业主","使用服务","安装完成","怎样核对安装验收记录和保修范围？","客服","有施工单","教学模拟"],["C12","装修工长","使用服务","施工现场","管材连接需要看哪些官方安装规范？","技术支持","规格待确认","教学模拟"],["C13","新房业主","比较选择","担心水质","饮用水管材需要关注哪些检测资料？","AI问答","关注合规证据","教学模拟"],["C14","经销商","复购推荐","库存不足","常用规格缺货了，能否查库存并安排补货？","销售","库存及授权待确认","教学模拟"],["C15","物业经理","发现问题","小区老化","多个住户反映漏水，如何组织专业排查？","电话","需现场评估","教学模拟"],["C16","旧房业主","复购推荐","计划翻修","之前做过卫生间，这次想把厨房一起改造。","客服","历史服务记录需授权","教学模拟"],["C17","装修设计师","了解方案","准备方案","如何兼顾小户型水路布局和检修空间？","搜索","小户型","教学模拟"],["C18","新房业主","比较选择","寻找品牌","有哪些家装水管品牌值得比较，依据是什么？","AI问答","需要客观来源","教学模拟"]],"18条虚构客户原声，覆盖六类意图；不代表真实企业数据。"],["02-模拟产品与服务资料.csv",[["资产ID","产品或服务","适用情境","可公开事实（模拟）","待核实项","调用条件"],["P01","家装供水管材","新房及翻修","提供多种规格的供水管材","型号、检测报告、地区价格","公开知识问答"],["P02","地暖管材","采暖项目","需根据设计条件选型","温度、压力与施工标准","专业人员复核"],["P03","管件及配套","施工备料","弯头、三通等按图纸配置","数量、规格、库存","人工校验图纸"],["P04","选型咨询","方案比较","可收集户型、预算与需求","正式设计与报价","人工确认"],["P05","渠道匹配","寻找服务商","按城市匹配候选渠道","营业状态、授权、预约","用户授权"],["P06","售后报修","故障处理","收集问题与服务凭证","保修责任和现场原因","工单系统及人工"]],"6项虚构产品/服务资产，作为知识与接口盘点依据。"],["03-客户意图地图模板.csv",[["意图ID","原声ID","客户类型","旅程阶段","触发情境","核心意图","自然语言问题","约束","当前入口","企业知识","AI可发现性","承接服务","责任部门","证据状态"],["I01","C01","新房业主","发现问题","装修开工","全屋水路方案","120平方米新房如何规划水路？","未施工","装修群","设计规范及案例","待测试","选型咨询","营销/技术","示例待验证"]],"含一行示例，可继续追加。"],["04-GEO测试与入口盘点.csv",[["测试ID","意图ID","自然语言问句","平台","模型","测试日期","联网","答案原文/链接","品牌提及","可信引用","适配性","错误或缺口","改造动作","负责人","复测日期"],["T01","I01","120平方米新房如何规划水路？","","","","","","未测试","未测试","未测试","","","",""]],"手动记录实测答案，不伪造平台结果。"],["05-G-IPO-V需求定义模板.csv",[["意图ID","服务名称","G 目标","I 输入","P 处理","O 输出","V 验证","所需知识","工具/API","授权及人工复核","异常处理","责任人"],["I01","水路选型咨询","提高有效商机","户型、预算、需求","需求分析及规则匹配","初步方案及咨询入口","准确性、有效线索","规范及产品资料","待确认","技术人员复核","转人工","待定"]],"将意图转化为业务服务原型。"],["06-增长机会评分与实验模板.csv",[["意图ID","机会名称","需求频度20%（1-5）","商业价值30%（1-5）","数据准备20%（1-5）","承接可行20%（1-5）","可验证性10%（1-5）","综合分（满分100）","评分依据","风险阻断","责任人","基线","目标","样本/周期","对照方式","复盘日"],["I01","水路选型咨询","","","","","","","待实测","待审核","","","","","",""]],"评分=各项分值/5×权重之和；未知不打分，先检查阻断项。"]];
+const defaults=["你是企业客户研究专家。针对{企业及行业}、{目标客户}与{产品及服务}，分析我上传的脱敏客户原声、客服记录、销售纪要、产品资料。逐条提取客户想完成的任务，而非只提取产品关键词。按发现问题、了解方案、比较选择、询价购买、使用服务、复购推荐六类归纳；每条保留原声编号、客户类型、触发情境、真实目标、约束条件、当前入口、证据强弱。合并同义意图但保留不同约束；区分观察到的意图与推测意图，缺项标待确认。输出可编辑表格，并按六类生成 Mermaid 意图树。不要虚构频率、客户或企业政策。","基于上一步意图清单与{目标客户}，为每个核心意图编写3—5条真实自然语言问句，覆盖泛问、带约束、品牌比较、方案请求、行动请求。区分真实原声与生成测试问句；填写意图编号、问句、情境、预算或时间等约束、期望答案、应引用的事实、不得承诺的内容。优先选择10个高潜意图，输出测试集。不要以营销口号替代客户表达。","你是GEO与企业知识资产顾问。基于{企业及行业}、{官网或公开资料}、上一步自然语言测试集及产品资料，设计AI可发现性测试。对每条问句记录测试平台、日期、模型、是否联网、品牌提及、是否引用可信来源、推荐是否适配、错误及缺失事实。仅将实际运行并提供的答案记为实测；不能访问外部平台时标记未测试，不生成虚假结果。逐项盘点企业公开知识、参数、案例、FAQ、服务入口、证据来源、更新日期及访问权限。提出可公开的内容改造方案、目标页面、责任部门、优先级和复测指标。不要泄露内部数据或保证AI排名。","依据前面意图清单和GEO测试，选出3个能够通过企业自有渠道承接的客户意图。逐个形成G-IPO-V：G业务目标；I客户必要输入、授权和业务资料；P处理步骤、检索规则、产品适配、工具调用、异常转人工；O可交付成果、客户下一步入口；V准确性、可用性、有效商机与合规验收。再给出SOP、Skill边界、需要的API、权限与人工确认节点。区分公开AI可发现、企业自有对话服务、外部AI经授权可调用三个层级，不假定已有系统接口。不要自动承诺报价、施工效果或代客交易。","结合前四步成果，使用下载的增长机会评分模板，以需求频度20%、商业价值30%、知识与数据准备度20%、承接可行性20%、可验证性10%进行1—5分评估，每项给出证据与理由。未知项标待补采，不填虚假数据。高风险或不具备授权的场景单列阻断条件，不因高分自动上线。列出前三个候选试点、负责人、基线、目标、样本、实验周期、对照方式、复盘日、成本和归因限制。区分品牌提及、推荐、有效线索、成交及增量收益，综合评分不是财务ROI。输出Excel兼容表格。"];
+const $=id=>document.getElementById(id);
+function notice(t){$('status').textContent=t;}
+async function copy(t){try{await navigator.clipboard.writeText(t);notice('已复制，可粘贴到 AI 工具。')}catch(e){const a=document.createElement('textarea');a.value=t;document.body.append(a);a.select();const ok=document.execCommand('copy');a.remove();notice(ok?'已复制':'复制失败，请手动选择文本复制。')}}
+document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy($('p'+b.dataset.copy).value)));
+$('copyall').onclick=()=>copy(defaults.map((_,i)=>'Step '+(i+1)+'\n'+$('p'+i).value).join('\n\n'));
+$('apply').onclick=()=>{const v={'{企业及行业}':$('company').value.trim(),'{目标客户}':$('customer').value.trim(),'{产品及服务}':$('product').value.trim(),'{官网或公开资料}':$('site').value.trim()};defaults.forEach((p,i)=>{$('p'+i).value=Object.entries(v).reduce((t,[k,x])=>x?t.split(k).join(x):t,p)});notice('已替换五个提示词的变量。')};
+$('reset').onclick=()=>{defaults.forEach((p,i)=>$('p'+i).value=p);notice('已恢复原始提示词。')};
+function csv(rows){return '\ufeff'+rows.map(r=>r.map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(',')).join('\r\n')}
+function download(i){const f=files[i],url=URL.createObjectURL(new Blob([csv(f[1])],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=f[0];document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notice('已发起下载：'+f[0])}
+document.querySelectorAll('[data-download]').forEach(b=>b.onclick=()=>download(Number(b.dataset.download)));
+const weights=[20,30,20,20,10];function score(){const a=weights.map((_,i)=>Number($('q'+i).value));$('score').textContent=a.every(x=>x>=1&&x<=5)?a.reduce((s,x,i)=>s+x*weights[i]/5,0).toFixed(0)+' / 100':'待填写完整评分';}
+weights.forEach((_,i)=>$('q'+i).onchange=score);score();
+</script></body></html>
