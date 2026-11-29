@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PRD + Spec 标准 → Workspace → 工作台｜平安养老险东北三机构两步练习</title>
-<meta name="description" content="平安养老险东北三机构 AI 培训会务筹备场景的两步练习页：第一步把会务筹备 IPO 定义书与《Spec Workspace 初始化标准 v2.0》一起交给 AI，生成候选 Workspace 输入包；第二步用工作台搭建师把规格变成可点的界面。附可下载 IPO Word、标准包 ZIP 与可复制提示词。">
+<meta name="description" content="平安养老险东北三机构 AI 培训会务筹备场景的两步练习页：第一步把会务筹备 G-IPO-V 定义书与《Spec Workspace 初始化标准 v2.0》一起交给 AI，生成候选 Workspace 输入包；第二步用工作台搭建师把规格变成可点的界面。附可下载 IPO Word、标准包 ZIP 与可复制提示词。">
 <style>
 :root{
   --ink:#152232;--ink2:#2c3e54;--muted:#5f7085;--line:#e3e8ef;--bg:#f5f7fa;
@@ -44,7 +44,7 @@ strong,b{color:inherit}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tags i{font-style:normal;font-size:12.5px;color:#f2ddc7;border:1px solid #4c6b88;border-radius:20px;padding:4px 12px;background:rgba(255,255,255,.04)}
 
-main{max-width:1060px;margin:auto;padding:28px 22px 8px}
+main{max-width:1060px;margin:auto;padding:28px 22px 36px}
 section{background:#fff;border:1px solid var(--line);border-radius:14px;padding:28px 30px;margin-bottom:20px;
   box-shadow:0 1px 2px rgba(16,24,40,.04)}
 h2{font-size:22px;font-weight:800;margin:0 0 4px;letter-spacing:.2px}
@@ -154,18 +154,16 @@ footer{max-width:1060px;margin:6px auto 40px;padding:0 22px;color:var(--muted);f
 <div class="topbar"><div class="in">
   <span class="brand"><span class="mark">AI</span>李家贵 · <em>课堂练习</em></span>
   <span class="gap"></span>
-  <a class="nv" href="#scene">场景</a>
   <a class="nv" href="#prep">材料</a>
   <a class="nv" href="#step1">第一步</a>
   <a class="nv" href="#step2">第二步</a>
-  <a class="nv" href="#checklist">核对</a>
   <a class="nv" href="https://xjtulijiagui-max.github.io/lijiagui/list/" target="_blank" rel="noopener">全部练习 ↗</a>
 </div></div>
 
 <div class="hero"><div class="in">
   <div class="kick">课堂练习 · 两步走 · 约 75 分钟 · 会务筹备场景</div>
-  <h1>先出 Workspace，再搭工作台：<br>把一份会务筹备 IPO 变成能继续开发的输入包</h1>
-  <p class="lead">第一步只做一件事：把平安养老险会务筹备 IPO 与《Spec Workspace 初始化标准 v2.0》一起处理，生成项目专属的候选 Workspace（网站模版）。第二步把这份规格（模版）变成可点的界面（工作台）。</p>
+  <h1>先出 Workspace，再搭工作台：<br>把一份会务筹备 G-IPO-V 变成能继续开发的输入包</h1>
+  <p class="lead">第一步只做一件事：把平安养老险会务筹备 G-IPO-V 定义书与《Spec Workspace 初始化标准 v2.0》一起处理，生成项目专属的候选 Workspace（网站模版）。第二步把这份规格（模版）变成可点的界面（工作台）。</p>
   <div class="tags">
     <i>IPO 需求定义书</i><i>Spec 标准 v2.0</i><i>Workspace 初始化</i>
     <i>BASELINE_DRAFT</i><i>工作台搭建师</i><i>平安养老险 · 东北三机构</i>
@@ -174,31 +172,17 @@ footer{max-width:1060px;margin:6px auto 40px;padding:0 22px;color:var(--muted);f
 
 <main>
 
-<section id="scene">
-  <h2><span class="n">0</span>先看情况：这次去平安养老险遇到什么</h2>
-  <p class="sec-sub">下面是从培训前会务筹备沟通里提炼出的关键事实，分「已确认」与「待确认」两类。练习时按这个边界处理，不确定的不要填默认值。</p>
-  <div class="facts">
-    <div class="f"><b>客户与范围</b><span>平安养老险，东北三家机构：吉林、辽宁、黑龙江；前后线人员都参加。</span><span class="tagline">已确认</span></div>
-    <div class="f"><b>业务条线</b><span>以前端销售为主：年金、健康养老险（健康险）、健康管理（委托医疗基金，属保险性质）；中后端为公共资源（人事、行政、财务）。</span><span class="tagline">已确认</span></div>
-    <div class="f"><b>参训规模</b><span>各机构一把手、团队长与骨干，约 40 多人；精确人数与到席名单现场口径不一。</span><span class="tagline todo">待确认：精确人数</span></div>
-    <div class="f"><b>设备门槛</b><span>自带电脑、Windows 10 以上、外网电脑自备；部分 AI 工具付费或只有试用版。</span><span class="tagline">已确认</span></div>
-    <div class="f"><b>现场痛点</b><span>横幅固定与错别字、投屏画面锁死不能缩放、单一 WiFi、费用凭证开具。</span><span class="tagline">已确认</span></div>
-    <div class="f"><b>座次与时间</b><span>领导一般居中靠后（经验口径）；培训当日 08:40 设备复检；具体日期未出现。</span><span class="tagline todo">待确认：日期与座次</span></div>
-  </div>
-  <div class="note"><b>这些事实怎么进规格？</b>「已确认」进业务目标、规则与验收；「待确认」进 <code>open-questions.md</code> 并标清确认责任人。涉及人数、金额、权限、对外发布的缺口一律列为阻断，不能靠默认值绕过。</div>
-</section>
-
 <section id="prep">
-  <h2><span class="n">1</span>先领两份材料</h2>
+  <h2><span class="n">0</span>先领两份材料</h2>
   <p class="sec-sub">练习只需要两份东西：一份真实结构的 IPO 定义书，一份规定「规格要写到什么程度」的标准包。其余资料都不必带。</p>
   <div class="dl">
     <div class="card">
-      <h4>平安养老险会务筹备 IPO <span class="ext">DOCX</span></h4>
-      <p class="meta">pingan-pension-ipo-sample.docx · 约 42 KB · V1.0</p>
+      <h4>平安养老险会务筹备 G-IPO-V <span class="ext">DOCX</span></h4>
+      <p class="meta">pingan-pension-ipo-sample.docx · 约 49 KB · V2.0</p>
       <ul>
-        <li>完整 I／P／O 三段：输入字段、处理步骤、输出与验收</li>
-        <li>6 组课堂模拟参训数据（机构／角色／电脑条件／关注点）</li>
-        <li>含业务规则、风险清单与 6 项待确认事项</li>
+        <li>完整 G／I／P／O 四段：目标边界、三有输入、九步流程与 9 条硬规则、五类交付物</li>
+        <li>16 张填写表 ＋ 七维验收 ＋ 会务就绪指标与分级锚点样表</li>
+        <li>含课前作业三步法与两轮可复制提示词，待确认项标注清楚</li>
       </ul>
       <a class="btn" href="files/pingan-pension-ipo-sample.docx" download>下载 IPO 定义书</a>
     </div>
@@ -227,7 +211,7 @@ footer{max-width:1060px;margin:6px auto 40px;padding:0 22px;color:var(--muted);f
 </section>
 
 <section id="step1">
-  <h2><span class="n">2</span>第一步：IPO + Spec 标准 → 生成 Workspace</h2>
+  <h2><span class="n">1</span>第一步：IPO + Spec 标准 → 生成 Workspace</h2>
   <p class="sec-sub">只做网页模版，不开发业务代码。</p>
   <ol class="steps">
     <li><b>把两份材料一起放进对话</b>
@@ -257,7 +241,7 @@ footer{max-width:1060px;margin:6px auto 40px;padding:0 22px;color:var(--muted);f
 </section>
 
 <section id="step2">
-  <h2><span class="n">3</span>第二步：基于上一步输出，生成工作台</h2>
+  <h2><span class="n">2</span>第二步：基于上一步输出，生成工作台</h2>
   <p class="sec-sub">上一步的十条规格就是这一轮的输入。这一轮不再讨论需求，只把规格变成能点的界面。</p>
   <ol class="steps">
     <li><b>打开上一步的 Workspace 目录</b>
@@ -281,31 +265,8 @@ footer{max-width:1060px;margin:6px auto 40px;padding:0 22px;color:var(--muted);f
   </div>
 </section>
 
-<section id="checklist">
-  <h2><span class="n">4</span>会务就绪核对清单</h2>
-  <p class="sec-sub">这一步不用 AI，是讲师侧的人工关口。勾选项按转写里的现场痛点整理，勾选状态会记在本机浏览器里，刷新不丢。</p>
-  <ul class="check" id="chk">
-    <li><input type="checkbox"><span>三家机构参训人数与名单已回收，签到表总数对得上</span></li>
-    <li><input type="checkbox"><span>横幅无错别字，四角固定、中途用透明胶防塌腰</span></li>
-    <li><input type="checkbox"><span>桌牌与座次一致；领导居中靠后的偏好已向主办方复核</span></li>
-    <li><input type="checkbox"><span>投影亮度、画幅与投屏配对测试通过，后排能看清字</span></li>
-    <li><input type="checkbox"><span>签到表、签字笔、茶水按桌数配齐，责任人明确</span></li>
-    <li><input type="checkbox"><span>已逐人提醒自带电脑、Windows 10 以上、外网电脑自备</span></li>
-    <li><input type="checkbox"><span>AI 工具安装与账号（付费／试用版）已确认可用</span></li>
-    <li><input type="checkbox"><span>费用凭证与开票信息可开具、抬头正确</span></li>
-    <li><input type="checkbox"><span>6 项待确认事项均有确认责任人与截止时间</span></li>
-    <li><input type="checkbox"><span>培训当日 08:40 设备复检已排入时间线</span></li>
-  </ul>
-  <p style="font-size:13px;color:var(--muted)">已完成 <span class="cnt" id="cnt" style="font-weight:700;color:var(--copper-dk)">0 / 10</span></p>
-  <details>
-    <summary>为什么把这张清单放在最后？</summary>
-    <div><p>规格和工作台解决的是「信息怎么流转」，但会务现场仍有必须人工确认的物理项：横幅、桌牌、投影、凭证。这些不进规格就会漏，进了规格也不能自动完成，所以做成最后一道人工关口，而不是交给 AI 猜。</p></div>
-  </details>
-</section>
-
 </main>
 
-<footer>平安养老险东北三机构 · IPO + Spec 两步练习页｜李家贵 · 课堂用材料，机构与数据均为模拟／构造，不构成技术或商务承诺</footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -336,31 +297,6 @@ footer{max-width:1060px;margin:6px auto 40px;padding:0 22px;color:var(--muted);f
     });
   });
 
-  var KEY = 'pension-spec-check-v1', box = document.getElementById('chk'),
-      cnt = document.getElementById('cnt');
-  if(box && cnt){
-    var items = Array.prototype.slice.call(box.querySelectorAll('input[type=checkbox]'));
-    function save(){
-      var st = items.map(function(i){ return i.checked ? 1 : 0; });
-      try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
-    }
-    function render(){
-      var n = items.filter(function(i){ return i.checked; }).length;
-      cnt.textContent = n + ' / ' + items.length;
-      items.forEach(function(i){ i.parentNode.classList.toggle('done', i.checked); });
-    }
-    try{
-      var saved = JSON.parse(localStorage.getItem(KEY) || '[]');
-      items.forEach(function(i, k){ if(saved[k]) i.checked = true; });
-    }catch(e){}
-    items.forEach(function(i){
-      i.addEventListener('change', function(){ save(); render(); });
-      i.parentNode.addEventListener('click', function(ev){
-        if(ev.target !== i){ i.checked = !i.checked; save(); render(); }
-      });
-    });
-    render();
-  }
 })();
 </script>
 </body></html>
