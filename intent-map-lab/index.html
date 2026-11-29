@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Intent Map Lab｜外部客户意图挖掘与商业机会发现</title>
+<style>
+:root{
+  --navy:#102b55;--blue:#1764c0;--blue2:#eaf2ff;--green:#16845b;--green2:#eaf7f0;
+  --ink:#182334;--muted:#64748b;--line:#e3e9f1;--bg:#f4f7fb;--card:#fff;
+  --amber:#a96708;--amber2:#fff5df;--red:#b43c3c;--red2:#fff0f0;
+  --shadow:0 8px 28px rgba(21,43,77,.07);--radius:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.55}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.topbar{background:linear-gradient(115deg,#102b55,#174b87);color:#fff;padding:26px 24px 22px}
+.top-inner{max-width:1440px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:22px}
+.eyebrow{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#b8d2f5;font-weight:700}
+h1{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:4px 0 5px;letter-spacing:-.03em}
+.subtitle{color:#d3e1f3;font-size:14px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:9px 13px;font-weight:650;font-size:13px;transition:.15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(20,40,70,.1)}
+.btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.btn.dark{background:#173b69;color:#fff;border-color:#315b8c}
+.btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.btn.small{padding:6px 10px;font-size:12px}
+.btn.green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn.warn{background:var(--amber2);color:var(--amber);border-color:#f0dba9}
+.shell{max-width:1440px;margin:0 auto;padding:22px 24px 56px}
+.hero-grid{display:grid;grid-template-columns:1.4fr .9fr;gap:16px;margin-bottom:18px}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.hero-panel{padding:20px 22px}
+.kicker{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+.hero-panel h2{font-size:22px;margin:6px 0 8px}
+.hero-panel p{color:var(--muted);margin:0;max-width:850px}
+.thesis{padding:18px 20px;background:linear-gradient(135deg,#edf5ff,#f4fbf7);border:1px solid #dce9f7;border-radius:var(--radius)}
+.thesis strong{display:block;color:var(--navy);font-size:16px;margin-bottom:5px}
+.thesis span{font-size:13px;color:#4c6079}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.dual-card{padding:15px 17px;border-radius:14px;border:1px solid}
+.dual-card.internal{background:#eff5ff;border-color:#d4e4fc}
+.dual-card.external{background:#eff9f3;border-color:#d2eddd}
+.dual-title{font-weight:800;font-size:15px;margin-bottom:5px}
+.dual-card.internal .dual-title{color:#1c579b}
+.dual-card.external .dual-title{color:#176c49}
+.dual-card p{margin:0;color:#52647b;font-size:13px}
+.layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px;align-items:start}
+.sidebar{position:sticky;top:14px;padding:13px}
+.side-head{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.12em;padding:7px 10px 10px}
+.step-link{width:100%;display:flex;align-items:center;gap:10px;padding:10px;border:0;background:transparent;border-radius:10px;text-align:left;color:#506075;margin:2px 0}
+.step-link:hover{background:#f4f7fb}
+.step-link.active{background:#eaf2ff;color:#174f91;font-weight:750}
+.step-link.done .num{background:var(--green);color:#fff}
+.num{width:26px;height:26px;border-radius:8px;background:#edf1f6;color:#63748a;display:grid;place-items:center;font-size:12px;font-weight:800;flex:none}
+.step-link.active .num{background:var(--blue);color:#fff}
+.step-label{font-size:13px}
+.step-label small{display:block;font-size:11px;font-weight:400;color:#8190a3;margin-top:1px}
+.progress-box{border-top:1px solid var(--line);margin-top:12px;padding:13px 9px 5px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:7px}
+.progress{height:6px;background:#edf1f5;border-radius:20px;overflow:hidden}
+.progress>i{display:block;height:100%;background:linear-gradient(90deg,#1764c0,#27a477);width:0;transition:.2s}
+.main{min-width:0}
+.step-section{display:none}
+.step-section.active{display:block}
+.section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:14px}
+.section-head h2{font-size:23px;margin:0 0 4px}
+.section-head p{margin:0;color:var(--muted);font-size:13px}
+.step-chip{padding:6px 10px;border-radius:30px;background:var(--blue2);color:#1b5da9;font-size:11px;font-weight:800;white-space:nowrap}
+.card{padding:18px;margin-bottom:14px;box-shadow:none}
+.card h3{font-size:16px;margin:0 0 5px}
+.card .desc{color:var(--muted);font-size:12px;margin:0 0 14px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:12px;font-weight:750;color:#43536a}
+.field input,.field textarea,.field select,.inputlike{width:100%;border:1px solid #dbe3ed;border-radius:9px;padding:10px 11px;background:#fff;color:var(--ink);outline:none}
+.field input:focus,.field textarea:focus,.field select:focus{border-color:#78a7e4;box-shadow:0 0 0 3px rgba(23,100,192,.1)}
+.field textarea{min-height:94px;resize:vertical}
+.field textarea.tall{min-height:150px}
+.hint{font-size:11px;color:#8492a5}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.between{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:30px;background:#f0f3f7;color:#5b6b80;font-size:10px;font-weight:750}
+.pill.blue{background:#eaf2ff;color:#205d9e}.pill.green{background:#eaf7f0;color:#17704c}.pill.amber{background:#fff5df;color:#996008}.pill.red{background:#fff0f0;color:#a43b3b}
+.quote-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:#fcfdff}
+.quote-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:8px}
+.quote-text{font-size:14px;font-weight:650;color:#25354a;margin:7px 0}
+.quote-meta{font-size:11px;color:var(--muted)}
+.intent-card{border:1px solid #dbe5f0;border-radius:13px;padding:14px;margin:10px 0;background:#fff}
+.intent-card h4{margin:0;font-size:14px}
+.intent-card .sub{font-size:11px;color:var(--muted);margin:4px 0 10px}
+.intent-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.intent-cell{background:#f7f9fc;border-radius:9px;padding:9px}
+.intent-cell b{display:block;font-size:10px;color:#718198;margin-bottom:3px}
+.intent-cell span{font-size:12px;white-space:pre-wrap}
+.map-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.map-node{padding:12px 10px;border:1px solid #dbe5f0;border-radius:11px;background:#fff;position:relative;min-height:116px}
+.map-node:not(:last-child):after{content:"→";position:absolute;right:-11px;top:43%;color:#91a1b4;font-weight:900;z-index:2}
+.map-node small{display:block;color:#8290a3;font-size:10px;font-weight:800;margin-bottom:7px}
+.map-node strong{font-size:12px;display:block;color:#1e3554}
+.map-node p{font-size:11px;color:#607087;margin:5px 0 0}
+.map-node.intent{background:#eef5ff;border-color:#cbdcf4}
+.map-node.opportunity{background:#eff9f3;border-color:#cfe9d9}
+.table-wrap{overflow:auto;border:1px solid var(--line);border-radius:11px}
+table{border-collapse:collapse;width:100%;min-width:700px;font-size:12px}
+th{background:#f4f7fb;color:#53657c;text-align:left;font-size:11px}
+th,td{padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td input,td select,td textarea{width:100%;border:1px solid #e0e6ee;border-radius:7px;padding:7px;font:inherit;font-size:11px;min-width:100px}
+.prompt{background:#101f35;color:#e6eef9;border-radius:12px;padding:14px;overflow:hidden}
+.prompt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.prompt pre{white-space:pre-wrap;word-break:break-word;margin:0;font:12px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;max-height:280px;overflow:auto;color:#dce8f8}
+.prompt-actions{display:flex;gap:7px;flex-wrap:wrap}
+.prompt-actions .btn{font-size:11px;padding:6px 9px}
+.notice{padding:12px 14px;border-radius:10px;background:#f5f8fc;border:1px solid #e2eaf3;color:#52647a;font-size:12px;margin:10px 0}
+.notice.warn{background:var(--amber2);border-color:#f0dfb8;color:#805510}
+.notice.success{background:var(--green2);border-color:#d0eadb;color:#176746}
+.callout{border-left:3px solid var(--blue);background:#f3f7fd;padding:12px 14px;border-radius:0 9px 9px 0;font-size:13px;color:#40536d}
+.empty{padding:26px;text-align:center;border:1px dashed #cfd9e5;border-radius:12px;color:#8190a3;font-size:13px}
+.footer-nav{display:flex;justify-content:space-between;gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.stat strong{font-size:23px;display:block;color:var(--navy)}
+.stat span{font-size:11px;color:var(--muted)}
+.checkline{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:#53647a;margin:7px 0}
+.checkline input{margin-top:3px}
+.hidden{display:none!important}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#152b49;color:#fff;padding:10px 15px;border-radius:9px;font-size:12px;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.2s;z-index:50}
+.toast.show{opacity:1}
+.small-muted{font-size:11px;color:var(--muted)}
+hr{border:0;border-top:1px solid var(--line);margin:15px 0}
+@media(max-width:980px){
+ .hero-grid{grid-template-columns:1fr}.layout{grid-template-columns:1fr}.sidebar{position:static;display:flex;overflow:auto;gap:4px;padding:8px}.side-head,.progress-box{display:none}.step-link{min-width:145px;margin:0}.grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px){
+ .topbar{padding:20px 15px}.top-inner{align-items:flex-start;flex-direction:column}.shell{padding:15px 12px 40px}.dual{grid-template-columns:1fr}.grid2,.grid3{grid-template-columns:1fr}.map-flow{grid-template-columns:1fr}.map-node:not(:last-child):after{content:"↓";right:50%;top:auto;bottom:-17px}.intent-grid{grid-template-columns:1fr}.section-head{flex-direction:column}.top-actions{width:100%}
+}
+@media print{
+ body{background:#fff}.topbar,.sidebar,.top-actions,.footer-nav,.btn,.prompt-actions{display:none!important}.shell{padding:0}.layout{display:block}.step-section{display:block!important;page-break-inside:avoid}.card,.panel{box-shadow:none;break-inside:avoid}.hero-grid{display:block}.thesis{margin-top:10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="top-inner">
+  <div class="brand">
+   <div class="logo">◎</div>
+   <div>
+    <div class="eyebrow">CUSTOMER INTENT DISCOVERY WORKBENCH</div>
+    <h1>Intent Map Lab</h1>
+    <div class="subtitle">外部客户意图挖掘与商业机会发现 · 从客户原声走向真实意图，再走向产品与增长</div>
+   </div>
+  </div>
+  <div class="top-actions">
+   <button class="btn ghost" onclick="loadDemo()">载入示例数据</button>
+   <button class="btn ghost" onclick="exportMarkdown()">导出研究报告</button>
+   <button class="btn ghost" onclick="window.print()">打印 / PDF</button>
+  </div>
+ </div>
+</header>
+<div class="shell">
+ <div class="hero-grid">
+  <section class="panel hero-panel">
+   <div class="kicker">PRACTICE · 5 STEPS</div>
+   <h2>不要只问客户想买什么，要研究客户真正想完成什么。</h2>
+   <p>本工作台带你完成五步外部意图研究：挖意图 → 译意图 → 建入口 → 接服务 → 验增长。请优先使用真实访谈、销售记录、咨询记录和客户行为证据；示例数据仅用于练习。</p>
+   <div class="dual">
+    <div class="dual-card internal">
+     <div class="dual-title">内部场景地图 · 向内看</div>
+     <p>从现有流程出发：员工在做什么？哪些任务可以由 AI 承担？</p>
+    </div>
+    <div class="dual-card external">
+     <div class="dual-title">外部意图地图 · 向外看</div>
+     <p>从客户情境出发：客户为什么需要？希望完成什么？企业如何承接？</p>
+    </div>
+   </div>
+  </section>
+  <aside class="thesis">
+   <strong>本练习的核心原则</strong>
+   <span>客户说了什么 ≠ 客户真正想要什么。每条意图都要标注证据等级：明确表达、证据推断、待验证假设。不要把 AI 能力当成客户需求，也不要把推测写成事实。</span>
+  </aside>
+ </div>
+
+ <div class="layout">
+  <nav class="panel sidebar" aria-label="练习步骤">
+   <div class="side-head">练习导航 / WORKFLOW</div>
+   <button class="step-link active" data-step="0" onclick="goStep(0)"><span class="num">0</span><span class="step-label">研究任务设置<small>确定研究对象与边界</small></span></button>
+   <button class="step-link" data-step="1" onclick="goStep(1)"><span class="num">1</span><span class="step-label">挖意图<small>采集客户原声与证据</small></span></button>
+   <button class="step-link" data-step="2" onclick="goStep(2)"><span class="num">2</span><span class="step-label">译意图<small>还原触发情境与目标</small></span></button>
+   <button class="step-link" data-step="3" onclick="goStep(3)"><span class="num">3</span><span class="step-label">建入口<small>识别客户旅程与触点</small></span></button>
+   <button class="step-link" data-step="4" onclick="goStep(4)"><span class="num">4</span><span class="step-label">接服务<small>匹配产品与 AI 能力</small></span></button>
+   <button class="step-link" data-step="5" onclick="goStep(5)"><span class="num">5</span><span class="step-label">验增长<small>设计试点与验证指标</small></span></button>
+   <button class="step-link" data-step="6" onclick="goStep(6)"><span class="num">◎</span><span class="step-label">生成意图地图<small>查看成果并导出</small></span></button>
+   <div class="progress-box">
+    <div class="progress-meta"><span>练习进度</span><b id="progressText">0 / 6</b></div>
+    <div class="progress"><i id="progressBar"></i></div>
+   </div>
+  </nav>
+
+  <main class="main">
+   <!-- STEP 0 -->
+   <section class="step-section active" id="step-0">
+    <div class="section-head"><div><h2>0. 研究任务设置</h2><p>先明确研究哪类客户、什么业务，以及本次希望发现什么机会。</p></div><span class="step-chip">START HERE</span></div>
+    <div class="card">
+     <h3>定义你的研究项目</h3><p class="desc">建议先选一个具体客户群体，不要一开始研究“所有客户”。</p>
+     <div class="grid2">
+      <div class="field"><label>研究项目名称</label><input id="projectName" placeholder="例如：企业 AI 转型客户意图研究"></div>
+      <div class="field"><label>所属行业 / 业务</label><input id="industry" placeholder="例如：企业管理咨询与培训"></div>
+      <div class="field"><label>目标客户群体</label><input id="audience" placeholder="例如：正在启动 AI 转型的中大型企业"></div>
+      <div class="field"><label>重点研究角色</label><input id="roles" placeholder="例如：CEO、业务负责人、HR、IT负责人"></div>
+     </div>
+     <div class="field"><label>本次研究目标</label><textarea id="researchGoal" placeholder="例如：识别企业客户在AI转型过程中的真实意图，发现培训之外的咨询、场景共创和数字员工建设机会。"></textarea></div>
+     <div class="field"><label>已有材料 / 数据来源</label><textarea id="sourceList" placeholder="例如：客户访谈录音、销售微信记录、历史项目复盘、客户问卷、公开行业讨论。"></textarea></div>
+     <div class="notice"><b>研究边界：</b>本工具不替代真实客户研究。没有证据的推断必须标为“待验证”，不能直接作为产品立项结论。</div>
+    </div>
+    <div class="card">
+     <h3>选择练习方式</h3><p class="desc">可以用示例数据熟悉流程，也可以直接录入自己的客户材料。</p>
+     <div class="row">
+      <button class="btn primary" onclick="loadDemo()">载入「企业 AI 转型」示例</button>
+      <button class="btn" onclick="clearAll()">清空，开始真实项目</button>
+     </div>
+     <p class="small-muted" style="margin-top:10px">示例中的客户原声是教学模拟素材，不代表真实客户调查结果。</p>
+    </div>
+    <div class="footer-nav"><span></span><button class="btn primary" onclick="goStep(1)">开始挖掘 →</button></div>
+   </section>
+
+   <!-- STEP 1 -->
+   <section class="step-section" id="step-1">
+    <div class="section-head"><div><h2>1. 挖意图｜收集客户原声</h2><p>从客户真实表达和行为中找线索。先记录事实，不急着解释。</p></div><span class="step-chip">DISCOVER</span></div>
+    <div class="card">
+     <div class="between"><div><h3>客户原声与证据库</h3><p class="desc">每条记录尽量包含客户角色、触发情境、原话、当前做法和来源。</p></div><button class="btn small primary" onclick="addEvidence()">＋ 添加一条原声</button></div>
+     <div id="evidenceList"></div>
+     <div class="notice warn">注意：客户原话、实际行为、销售人员转述要区分来源。若只有销售转述，证据强度应低于客户直接访谈或真实行为记录。</div>
+    </div>
+    <div class="card">
+     <h3>AI 辅助挖掘提示词</h3><p class="desc">将客户资料交给 AI，提取原声、情境、表面需求、潜在意图线索和未满足需求。</p>
+     <div class="prompt"><div class="prompt-head"><b>Prompt 01 · 客户意图初步挖掘</b><div class="prompt-actions"><button class="btn dark" onclick="copyPrompt('minePrompt')">复制提示词</button></div></div><pre id="minePrompt"></pre></div>
+    </div>
+    <div class="footer-nav"><button class="btn" onclick="goStep(0)">← 返回</button><button class="btn primary" onclick="goStep(2)">下一步：译意图 →</button></div>
+   </section>
+
+   <!-- STEP 2 -->
+   <section class="step-section" id="step-2">
+    <div class="section-head"><div><h2>2. 译意图｜还原客户真正想完成什么</h2><p>从表面诉求深入到触发事件、核心任务、期望结果、障碍和决策条件。</p></div><span class="step-chip">DECODE</span></div>
+    <div class="card">
+     <div class="between"><div><h3>客户意图卡片</h3><p class="desc">一张卡片描述一个相对独立的客户意图。先从客户原声中选线索，再补充分析。</p></div><button class="btn small primary" onclick="addIntent()">＋ 新增意图卡</button></div>
+     <div id="intentList"></div>
+    </div>
+    <div class="card">
+     <h3>AI 辅助解码提示词</h3><p class="desc">让 AI 逐条分析意图，但必须区分事实、推断与假设。</p>
+     <div class="prompt"><div class="prompt-head"><b>Prompt 02 · 客户意图解码</b><div class="prompt-actions"><button class="btn dark" onclick="copyPrompt('decodePrompt')">复制提示词</button></div></div><pre id="decodePrompt"></pre></div>
+    </div>
+    <div class="callout">判断标准：如果客户提出的产品或功能被拿掉，我们仍然能说清楚他想完成什么结果，这才更接近“意图”。</div>
+    <div class="footer-nav"><button class="btn" onclick="goStep(1)">← 返回</button><button class="btn primary" onclick="goStep(3)">下一步：建入口 →</button></div>
+   </section>
+
+   <!-- STEP 3 -->
+   <section class="step-section" id="step-3">
+    <div class="section-head"><div><h2>3. 建入口｜找到客户意图出现的地方</h2><p>研究客户如何意识到问题、表达需求、搜索方案、比较选择和作出决策。</p></div><span class="step-chip">ENTRY POINTS</span></div>
+    <div class="card">
+     <h3>客户旅程与意图入口</h3><p class="desc">选择一条意图，补充客户在不同阶段的真实触点。没有数据的渠道标为待验证。</p>
+     <div class="field"><label>当前分析的意图</label><select id="entryIntentSelect" onchange="renderAll()"></select></div>
+     <div class="table-wrap"><table><thead><tr><th>客户阶段</th><th>客户当时在想什么 / 做什么</th><th>表达或搜索关键词</th><th>可能出现的渠道 / 触点</th><th>证据状态</th></tr></thead><tbody id="entryRows"></tbody></table></div>
+     <div class="row" style="margin-top:10px"><button class="btn small" onclick="addEntryRow()">＋ 添加旅程触点</button><button class="btn small" onclick="fillEntryTemplate()">填入基础旅程模板</button></div>
+    </div>
+    <div class="card">
+     <h3>AI 辅助入口分析提示词</h3><p class="desc">不要把建议渠道误认为已验证渠道。</p>
+     <div class="prompt"><div class="prompt-head"><b>Prompt 03 · 客户意图入口地图</b><div class="prompt-actions"><button class="btn dark" onclick="copyPrompt('entryPrompt')">复制提示词</button></div></div><pre id="entryPrompt"></pre></div>
+    </div>
+    <div class="footer-nav"><button class="btn" onclick="goStep(2)">← 返回</button><button class="btn primary" onclick="goStep(4)">下一步：接服务 →</button></div>
+   </section>
+
+   <!-- STEP 4 -->
+   <section class="step-section" id="step-4">
+    <div class="section-head"><div><h2>4. 接服务｜把意图转化为产品与服务</h2><p>不是拿现有产品硬套客户，而是从客户希望获得的结果反推服务设计。</p></div><span class="step-chip">MATCH & DESIGN</span></div>
+    <div class="card">
+     <h3>意图—产品服务匹配矩阵</h3><p class="desc">选定客户意图，记录当前服务、服务缺口、新服务建议，以及 AI 和人工分别承担什么。</p>
+     <div class="field"><label>当前分析的意图</label><select id="serviceIntentSelect" onchange="renderAll()"></select></div>
+     <div class="grid2">
+      <div class="field"><label>当前产品 / 服务</label><textarea id="currentService" placeholder="企业目前已经提供什么？"></textarea></div>
+      <div class="field"><label>当前服务缺口</label><textarea id="serviceGap" placeholder="为什么现有服务不能完整满足客户意图？"></textarea></div>
+      <div class="field"><label>新产品 / 服务建议</label><textarea id="newService" placeholder="可以新增、组合或重新设计什么服务？"></textarea></div>
+      <div class="field"><label>客户最终获得的交付结果</label><textarea id="serviceOutcome" placeholder="客户最终拿到什么结果，而不只是使用什么工具？"></textarea></div>
+      <div class="field"><label>AI 承接环节</label><textarea id="aiRole" placeholder="AI 可以独立完成或辅助完成什么？"></textarea></div>
+      <div class="field"><label>人工负责环节</label><textarea id="humanRole" placeholder="哪些环节需要专家判断、关系建立、审批或承担责任？"></textarea></div>
+     </div>
+     <div class="field"><label>服务匹配状态</label><select id="serviceStatus"><option>现有服务可以直接承接</option><option>现有服务需要升级</option><option>值得探索的新业务</option><option>暂不承接</option></select></div>
+     <button class="btn small primary" onclick="saveService()">保存到当前意图</button>
+    </div>
+    <div class="card">
+     <h3>AI 辅助服务设计提示词</h3><p class="desc">输出可交付的产品和服务，而不是只罗列 AI 功能。</p>
+     <div class="prompt"><div class="prompt-head"><b>Prompt 04 · 客户意图与产品服务匹配</b><div class="prompt-actions"><button class="btn dark" onclick="copyPrompt('servicePrompt')">复制提示词</button></div></div><pre id="servicePrompt"></pre></div>
+    </div>
+    <div class="footer-nav"><button class="btn" onclick="goStep(3)">← 返回</button><button class="btn primary" onclick="goStep(5)">下一步：验增长 →</button></div>
+   </section>
+
+   <!-- STEP 5 -->
+   <section class="step-section" id="step-5">
+    <div class="section-head"><div><h2>5. 验增长｜判断意图能否成为商业机会</h2><p>客户有需求不等于愿意付费。用真实客户、小规模试点和业务指标验证。</p></div><span class="step-chip">VALIDATE</span></div>
+    <div class="card">
+     <h3>商业机会验证卡</h3><p class="desc">选择一条意图，设计可执行的验证动作。对没有证据的判断不要打高分。</p>
+     <div class="field"><label>当前验证的意图</label><select id="validateIntentSelect" onchange="renderAll()"></select></div>
+     <div class="grid2">
+      <div class="field"><label>需求真实性证据</label><textarea id="evidenceStrength" placeholder="客户原声、行为、历史购买、重复出现的案例……"></textarea></div>
+      <div class="field"><label>需求强度 / 不解决的后果</label><textarea id="urgency" placeholder="问题是否紧迫？不解决会带来什么损失？"></textarea></div>
+      <div class="field"><label>付费可能性 / 决策者 / 预算</label><textarea id="willingness" placeholder="谁付费？预算在哪？有没有真实付费证据？"></textarea></div>
+      <div class="field"><label>竞争与替代方案</label><textarea id="alternatives" placeholder="客户目前怎么解决？为什么可能选择我们？"></textarea></div>
+      <div class="field"><label>试点客户与验证动作</label><textarea id="pilot" placeholder="找哪类客户？提供什么最小服务？怎么观察反馈？"></textarea></div>
+      <div class="field"><label>成功指标与失败条件</label><textarea id="metrics" placeholder="例如访谈确认率、试点转化率、付费率、交付成本；什么情况说明假设不成立？"></textarea></div>
+     </div>
+     <div class="field"><label>当前判断</label><select id="validationStatus"><option>待验证：证据不足</option><option>有潜力：需要进一步访谈</option><option>证据支持：可以进入试点</option><option>暂不投入：当前不成立</option></select></div>
+     <button class="btn small primary" onclick="saveValidation()">保存验证方案</button>
+    </div>
+    <div class="card">
+     <h3>AI 辅助商业验证提示词</h3><p class="desc">评估需求真实性、付费可能性、试点方式和成功指标。</p>
+     <div class="prompt"><div class="prompt-head"><b>Prompt 05 · 商业机会验证</b><div class="prompt-actions"><button class="btn dark" onclick="copyPrompt('validatePrompt')">复制提示词</button></div></div><pre id="validatePrompt"></pre></div>
+    </div>
+    <div class="footer-nav"><button class="btn" onclick="goStep(4)">← 返回</button><button class="btn primary" onclick="goStep(6)">生成意图地图 →</button></div>
+   </section>
+
+   <!-- STEP 6 -->
+   <section class="step-section" id="step-6">
+    <div class="section-head"><div><h2>◎ 生成你的外部意图地图</h2><p>将客户角色、触发情境、真实意图、服务承接和验证状态放在一张地图中。</p></div><span class="step-chip">OUTPUT</span></div>
+    <div class="card">
+     <div class="between"><div><h3 id="mapProjectTitle">客户意图地图</h3><p class="desc" id="mapProjectMeta">研究项目概览</p></div><div class="row"><button class="btn small" onclick="exportJSON()">导出 JSON</button><button class="btn small" onclick="exportMarkdown()">导出 Markdown</button></div></div>
+     <div class="grid3" id="mapStats"></div>
+     <hr>
+     <div id="intentMapVisual"></div>
+    </div>
+    <div class="card">
+     <h3>商业机会清单</h3><p class="desc">将有证据的客户意图与服务机会放在一起，区分已验证和待验证。</p>
+     <div class="table-wrap"><table><thead><tr><th>客户角色</th><th>触发情境</th><th>真实意图</th><th>产品 / 服务机会</th><th>验证状态</th></tr></thead><tbody id="opportunityRows"></tbody></table></div>
+    </div>
+    <div class="card">
+     <h3>研究质量检查</h3>
+     <div id="qualityChecks"></div>
+     <div class="notice success"><b>完成标准：</b>至少有真实客户证据；区分事实、推断和假设；明确客户希望获得的结果；提出具体承接方案；设计下一步验证动作。</div>
+    </div>
+    <div class="card">
+     <h3>全流程提示词包</h3><p class="desc">可将项目资料和客户原声交给 AI，按步骤继续分析。每条提示词都包含当前项目上下文。</p>
+     <div class="prompt"><div class="prompt-head"><b>Prompt 06 · 外部意图地图综合分析</b><div class="prompt-actions"><button class="btn dark" onclick="copyPrompt('fullPrompt')">复制完整提示词</button></div></div><pre id="fullPrompt"></pre></div>
+    </div>
+    <div class="footer-nav"><button class="btn" onclick="goStep(5)">← 返回修改</button><button class="btn primary" onclick="exportMarkdown()">下载完整研究报告 ↓</button></div>
+   </section>
+  </main>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const state={
+ step:0, evidence:[], intents:[], entries:[], services:{}, validations:{},
+ project:{name:"",industry:"",audience:"",roles:"",goal:"",sources:""}
+};
+const stages=["需求触发 / 意识到问题","主动搜索 / 寻找方案","咨询比较 / 评估选择","决策购买 / 采取行动","使用交付 / 复购推荐"];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function toast(msg){const t=document.getElementById("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),1900)}
+function val(id){return document.getElementById(id)?.value?.trim()||""}
+function setVal(id,v){const el=document.getElementById(id);if(el)el.value=v||""}
+function syncProject(){
+ state.project={name:val("projectName"),industry:val("industry"),audience:val("audience"),roles:val("roles"),goal:val("researchGoal"),sources:val("sourceList")};
+}
+function goStep(n){
+ syncProject();state.step=n;
+ document.querySelectorAll(".step-section").forEach((x,i)=>x.classList.toggle("active",i===n));
+ document.querySelectorAll(".step-link").forEach((x,i)=>{x.classList.toggle("active",i===n);x.classList.toggle("done",i<n)});
+ const done=Math.max(0,n);document.getElementById("progressText").textContent=done+" / 6";
+ document.getElementById("progressBar").style.width=(done/6*100)+"%";
+ if(n===6)renderMap();
+ renderAll();window.scrollTo({top:0,behavior:"smooth"});
+}
+function addEvidence(data={}){
+ state.evidence.push({id:Date.now()+Math.random(),role:data.role||"",situation:data.situation||"",quote:data.quote||"",workaround:data.workaround||"",source:data.source||"客户直接表达",strength:data.strength||"直接证据"});
+ renderEvidence();renderPrompts();
+}
+function removeEvidence(id){state.evidence=state.evidence.filter(x=>x.id!==id);renderEvidence();renderPrompts()}
+function updateEvidence(id,key,value){const x=state.evidence.find(x=>x.id===id);if(x)x[key]=value;renderPrompts()}
+function renderEvidence(){
+ const root=document.getElementById("evidenceList");
+ if(!state.evidence.length){root.innerHTML='<div class="empty">还没有客户原声。点击“添加一条原声”，或载入示例数据开始练习。</div>';return}
+ root.innerHTML=state.evidence.map((e,i)=>`<div class="quote-card">
+  <div class="quote-top"><b>客户证据 ${i+1}</b><button class="btn small" onclick="removeEvidence(${e.id})">删除</button></div>
+  <div class="grid2">
+   <div class="field"><label>客户角色</label><input value="${esc(e.role)}" placeholder="例如：企业CEO" onchange="updateEvidence(${e.id},'role',this.value)"></div>
+   <div class="field"><label>触发情境</label><input value="${esc(e.situation)}" placeholder="发生了什么事？" onchange="updateEvidence(${e.id},'situation',this.value)"></div>
+  </div>
+  <div class="field"><label>客户原话 / 行为记录</label><textarea onchange="updateEvidence(${e.id},'quote',this.value)" placeholder="尽量保留客户原始表达">${esc(e.quote)}</textarea></div>
+  <div class="grid2">
+   <div class="field"><label>当前解决方式</label><input value="${esc(e.workaround)}" placeholder="客户目前怎么处理？" onchange="updateEvidence(${e.id},'workaround',this.value)"></div>
+   <div class="field"><label>证据来源与强度</label><div class="row"><select onchange="updateEvidence(${e.id},'source',this.value)">${["客户直接表达","客户行为 / 交易记录","访谈纪要","销售人员转述","公开评论 / 搜索数据","研究假设"].map(s=>`<option ${e.source===s?"selected":""}>${s}</option>`).join("")}</select><select onchange="updateEvidence(${e.id},'strength',this.value)">${["直接证据","间接证据","待验证假设"].map(s=>`<option ${e.strength===s?"selected":""}>${s}</option>`).join("")}</select></div></div>
+  </div></div>`).join("");
+}
+function addIntent(data={}){
+ const id=Date.now()+Math.random();
+ state.intents.push({id,role:data.role||"",trigger:data.trigger||"",quote:data.quote||"",surface:data.surface||"",intent:data.intent||"",job:data.job||"",outcome:data.outcome||"",workaround:data.workaround||"",barrier:data.barrier||"",decision:data.decision||"",opportunity:data.opportunity||"",evidence:data.evidence||"待验证假设"});
+ renderIntents();renderAll();
+}
+function removeIntent(id){state.intents=state.intents.filter(x=>x.id!==id);delete state.services[id];delete state.validations[id];renderIntents();renderAll()}
+function updateIntent(id,key,value){const x=state.intents.find(x=>x.id===id);if(x)x[key]=value;renderAll(false)}
+function renderIntents(){
+ const root=document.getElementById("intentList");
+ if(!state.intents.length){root.innerHTML='<div class="empty">还没有意图卡。可以根据客户原声新增一张，也可以点击“载入示例数据”。</div>';return}
+ const fields=[["role","客户角色"],["trigger","触发情境"],["quote","客户原声"],["surface","表面诉求"],["intent","深层意图"],["job","核心任务 / 想完成什么"],["outcome","期望结果"],["workaround","当前替代方案"],["barrier","主要障碍"],["decision","决策条件"],["opportunity","潜在商业机会"]];
+ root.innerHTML=state.intents.map((x,i)=>`<div class="intent-card">
+  <div class="between"><div><h4>意图卡 ${i+1} · ${esc(x.intent||"待命名的客户意图")}</h4><div class="sub">一张卡片只描述一个相对独立的客户意图</div></div><div class="row"><select style="font-size:11px;padding:6px;border:1px solid #dbe3ed;border-radius:7px" onchange="updateIntent(${x.id},'evidence',this.value)">${["明确表达","证据推断","待验证假设"].map(s=>`<option ${x.evidence===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn small" onclick="removeIntent(${x.id})">删除</button></div></div>
+  <div class="intent-grid">${fields.map(([k,l])=>`<div class="field" style="margin:0"><label>${l}</label><textarea style="min-height:${k==="quote"||k==="intent"?66:48}px" onchange="updateIntent(${x.id},'${k}',this.value)" placeholder="填写${l}">${esc(x[k])}</textarea></div>`).join("")}</div>
+ </div>`).join("");
+}
+function currentIntent(id){return state.intents.find(x=>String(x.id)===String(id))||state.intents[0]}
+function fillSelect(id,selected){
+ const el=document.getElementById(id);if(!el)return;
+ const old=selected||el.value;
+ el.innerHTML=state.intents.map((x,i)=>`<option value="${x.id}">${esc(x.intent||x.role||("意图卡 "+(i+1)))}</option>`).join("");
+ if(state.intents.length)el.value=state.intents.some(x=>String(x.id)===String(old))?old:state.intents[0].id;
+}
+function addEntryRow(data={}){
+ state.entries.push({id:Date.now()+Math.random(),intentId:val("entryIntentSelect"),stage:data.stage||stages[0],thought:data.thought||"",keyword:data.keyword||"",channel:data.channel||"",status:data.status||"待验证"});
+ renderEntries();
+}
+function renderEntries(){
+ const root=document.getElementById("entryRows");
+ if(!state.entries.length){root.innerHTML='<tr><td colspan="5" style="text-align:center;color:#8391a3;padding:22px">暂无触点记录，点击下方“填入基础旅程模板”开始。</td></tr>';return}
+ root.innerHTML=state.entries.map((e,i)=>`<tr>
+ <td><select onchange="updateEntry(${e.id},'stage',this.value)">${stages.map(s=>`<option ${e.stage===s?"selected":""}>${s}</option>`).join("")}</select></td>
+ <td><textarea onchange="updateEntry(${e.id},'thought',this.value)" placeholder="客户在想什么？">${esc(e.thought)}</textarea></td>
+ <td><textarea onchange="updateEntry(${e.id},'keyword',this.value)" placeholder="客户怎么说 / 搜什么？">${esc(e.keyword)}</textarea></td>
+ <td><textarea onchange="updateEntry(${e.id},'channel',this.value)" placeholder="搜索、社群、会议、销售等">${esc(e.channel)}</textarea></td>
+ <td><select onchange="updateEntry(${e.id},'status',this.value)">${["已有证据","待验证","研究假设"].map(s=>`<option ${e.status===s?"selected":""}>${s}</option>`).join("")}</select><button class="btn small" style="margin-top:5px" onclick="removeEntry(${e.id})">删除</button></td>
+ </tr>`).join("");
+}
+function updateEntry(id,k,v){const x=state.entries.find(x=>x.id===id);if(x)x[k]=v;renderPrompts()}
+function removeEntry(id){state.entries=state.entries.filter(x=>x.id!==id);renderEntries();renderPrompts()}
+function fillEntryTemplate(){
+ const id=val("entryIntentSelect")||state.intents[0]?.id;
+ stages.forEach((s,i)=>state.entries.push({id:Date.now()+Math.random()+i,intentId:id,stage:s,thought:["意识到问题，需要改变现状","主动寻找可能的解决办法","比较供应商、方案和投入","判断预算、风险与购买条件","评估实际效果，决定是否持续使用"][i],keyword:["问题描述、痛点表达","解决方案名称、行业关键词","供应商名称、案例、价格","预算、交付周期、风险","效果、体验、复购"][i],channel:["内部会议、同行交流","搜索引擎、公众号、社群","行业活动、供应商沟通","采购流程、管理层评审","客户成功、售后、口碑"][i],status:"研究假设"}));
+ renderEntries();renderPrompts();toast("已填入旅程模板，请用真实材料校准");
+}
+function saveService(){
+ const x=currentIntent(val("serviceIntentSelect"));if(!x){toast("请先建立意图卡");return}
+ state.services[x.id]={current:val("currentService"),gap:val("serviceGap"),new:val("newService"),outcome:val("serviceOutcome"),ai:val("aiRole"),human:val("humanRole"),status:val("serviceStatus")};
+ renderPrompts();toast("服务方案已保存");
+}
+function loadService(){
+ const x=currentIntent(val("serviceIntentSelect"));const s=x?state.services[x.id]||{}:{};
+ setVal("currentService",s.current);setVal("serviceGap",s.gap);setVal("newService",s.new);setVal("serviceOutcome",s.outcome);setVal("aiRole",s.ai);setVal("humanRole",s.human);setVal("serviceStatus",s.status||"现有服务可以直接承接");
+}
+function saveValidation(){
+ const x=currentIntent(val("validateIntentSelect"));if(!x){toast("请先建立意图卡");return}
+ state.validations[x.id]={evidence:val("evidenceStrength"),urgency:val("urgency"),willingness:val("willingness"),alternatives:val("alternatives"),pilot:val("pilot"),metrics:val("metrics"),status:val("validationStatus")};
+ renderPrompts();toast("验证方案已保存");
+}
+function loadValidation(){
+ const x=currentIntent(val("validateIntentSelect"));const s=x?state.validations[x.id]||{}:{};
+ setVal("evidenceStrength",s.evidence);setVal("urgency",s.urgency);setVal("willingness",s.willingness);setVal("alternatives",s.alternatives);setVal("pilot",s.pilot);setVal("metrics",s.metrics);setVal("validationStatus",s.status||"待验证：证据不足");
+}
+function evidenceText(){return state.evidence.map((e,i)=>`${i+1}. 角色：${e.role}\n触发情境：${e.situation}\n客户原话/行为：${e.quote}\n当前做法：${e.workaround}\n来源：${e.source}；证据等级：${e.strength}`).join("\n\n")||"（尚未录入客户原声）"}
+function intentText(){return state.intents.map((x,i)=>`${i+1}. 客户角色：${x.role}\n触发情境：${x.trigger}\n客户原声：${x.quote}\n表面诉求：${x.surface}\n深层意图：${x.intent}\n核心任务：${x.job}\n期望结果：${x.outcome}\n当前替代方案：${x.workaround}\n主要障碍：${x.barrier}\n决策条件：${x.decision}\n潜在机会：${x.opportunity}\n证据状态：${x.evidence}`).join("\n\n")||"（尚未建立意图卡）"}
+function projectText(){syncProject();return `研究项目：${state.project.name}\n行业/业务：${state.project.industry}\n目标客户：${state.project.audience}\n重点角色：${state.project.roles}\n研究目标：${state.project.goal}\n资料来源：${state.project.sources}`}
+function promptMine(){return `你是一名资深客户意图研究专家。请基于客户材料开展外部意图挖掘。不要直接推荐产品，先识别客户在什么情境下、为什么产生需求，以及真正希望完成什么。\n\n【研究项目】\n${projectText()}\n\n【客户原声与证据】\n${evidenceText()}\n\n【分析步骤】\n1. 提取客户原声、问题、抱怨、期待和实际行为。\n2. 识别需求触发情境：时间、事件、业务阶段、紧迫性。\n3. 区分表面诉求与潜在意图，识别客户希望完成的任务和结果。\n4. 分析当前替代方案、反复出现的问题和未满足需求。\n5. 将相似需求聚类为独立客户意图。\n\n【输出字段】意图编号、客户角色、客户原声、触发情境、表面需求、潜在真实意图、希望实现的结果、当前解决方式、未满足需求、证据来源、可信程度。\n\n【约束】保留客户原话；区分明确表达、证据推断和待验证假设；材料不足就指出缺口；不得把AI功能当成客户需求；不得编造客户痛点。`;}
+function promptDecode(){return `你是一名客户需求洞察与商业机会分析专家。请对以下客户原声和意图线索进行深度解码。\n\n【研究项目】\n${projectText()}\n\n【客户原声】\n${evidenceText()}\n\n【当前意图卡】\n${intentText()}\n\n逐项分析：1.表面诉求；2.触发情境；3.客户真正想完成的核心任务；4.期望结果；5.当前替代方案及不满意原因；6.核心障碍；7.决策者、预算、时机和购买条件；8.潜在产品、服务或商业模式机会。\n\n请输出客户意图卡：客户角色、触发情境、客户原声、表面诉求、深层意图、核心任务、期望结果、当前替代方案、主要障碍、决策条件、潜在商业机会、待验证问题。\n\n严格区分事实、基于证据的推断、未经验证的假设。不要过度解读，不要为了凑机会而编造需求。`;}
+function promptEntry(){return `你是一名客户旅程与市场触点研究专家。请基于客户意图分析客户从产生需求到寻找方案、比较选择、决策购买的全过程。\n\n【研究项目】\n${projectText()}\n【客户意图】\n${intentText()}\n【现有触点记录】\n${state.entries.map((e,i)=>`${i+1}. 阶段：${e.stage}；客户想法/行为：${e.thought}；表达/搜索词：${e.keyword}；渠道/触点：${e.channel}；证据状态：${e.status}`).join("\n")||"暂无"}\n\n请回答：客户何时首次意识到问题？如何表达需求？会搜索什么关键词？向谁咨询？在哪里比较方案？在哪一步容易放弃？企业在哪些触点可以接触客户？\n\n输出《客户意图入口地图》：客户角色、触发情境、意图阶段、原始表达、搜索关键词、信息渠道、咨询决策触点、当前企业触达方式、入口缺口、建议入口。必须区分真实渠道证据与建议尝试的假设，不得把推测渠道写成事实。`;}
+function promptService(){return `你是一名企业产品创新与服务设计专家。请根据客户意图设计产品与服务承接方案。\n\n【研究项目】\n${projectText()}\n【客户意图】\n${intentText()}\n【已有服务设计】\n${JSON.stringify(state.services,null,2)}\n\n分析：1.哪些意图可由现有产品服务满足；2.现有服务缺口；3.值得新增或升级的产品服务；4.AI可独立完成、辅助完成的环节；5.必须由人工负责的环节；6.客户从表达意图到获得结果的体验路径。\n\n输出《客户意图—产品服务匹配矩阵》：客户意图、客户角色、当前服务、服务缺口、新产品/服务建议、AI承接方式、人工服务环节、交付结果、预期业务价值、服务状态（现有可承接/现有需升级/新业务探索/暂不承接）。\n\n不要因为技术可行就认定商业可行。以客户期望结果为中心，不要只罗列AI功能。`;}
+function promptValidate(){return `你是一名商业增长与市场验证专家。请针对客户意图和拟推出的服务设计验证方案。\n\n【研究项目】\n${projectText()}\n【客户意图】\n${intentText()}\n【服务方案】\n${JSON.stringify(state.services,null,2)}\n【当前验证记录】\n${JSON.stringify(state.validations,null,2)}\n\n评估：需求真实性、需求强度、不解决的损失、目标客户数量及重复性、付费意愿与决策者、竞争替代、试点客户、最小可行服务、验证周期、成功指标和失败条件。\n\n输出《商业机会验证报告》：机会名称、目标客户、核心意图、需求证据、需求强度、市场潜力（无数据时不估算）、竞争替代、产品服务方案、试点客户、验证动作、成功指标、失败条件、下一步建议。\n\n分类：A有证据支持可试点；B有潜力但需访谈；C证据不足暂不投入。禁止将推测的市场规模、付费意愿或转化率写成事实。`;}
+function promptFull(){return `你是一名客户意图研究、产品创新和商业增长顾问。请协助我完成一份完整的《外部客户意图地图与商业机会研究报告》。\n\n【研究项目】\n${projectText()}\n\n【客户原声与证据】\n${evidenceText()}\n\n【客户意图卡】\n${intentText()}\n\n【客户旅程与入口】\n${state.entries.map(e=>`${e.stage}｜${e.thought}｜${e.keyword}｜${e.channel}｜${e.status}`).join("\n")||"暂无"}\n\n【服务承接方案】\n${JSON.stringify(state.services,null,2)}\n\n【商业验证方案】\n${JSON.stringify(state.validations,null,2)}\n\n请按以下结构输出：\n一、研究范围与样本说明；二、客户原声与证据；三、客户意图分类；四、各意图的触发情境、表面诉求、深层意图、期望结果、替代方案和障碍；五、客户旅程与意图入口地图；六、意图—产品服务匹配矩阵；七、商业机会优先级及理由；八、试点验证计划；九、尚待补充的证据和研究问题。\n\n必须区分已确认事实、证据推断、待验证假设。不能用模型想象代替客户证据。没有数据的指标请标注待收集，不要编造。`;}
+function renderPrompts(){
+ const prompts={minePrompt:promptMine(),decodePrompt:promptDecode(),entryPrompt:promptEntry(),servicePrompt:promptService(),validatePrompt:promptValidate(),fullPrompt:promptFull()};
+ Object.entries(prompts).forEach(([id,t])=>{const el=document.getElementById(id);if(el)el.textContent=t});
+}
+function copyPrompt(id){const text=document.getElementById(id)?.textContent||"";navigator.clipboard?.writeText(text).then(()=>toast("提示词已复制")).catch(()=>fallbackCopy(text))}
+function fallbackCopy(t){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();toast("提示词已复制")}
+function renderAll(loadFields=true){
+ fillSelect("entryIntentSelect");fillSelect("serviceIntentSelect");fillSelect("validateIntentSelect");
+ renderEntries();
+ if(loadFields){loadService();loadValidation()}
+ renderPrompts();
+}
+function renderMap(){
+ syncProject();
+ document.getElementById("mapProjectTitle").textContent=state.project.name||"外部客户意图地图";
+ document.getElementById("mapProjectMeta").textContent=[state.project.industry,state.project.audience,state.project.roles].filter(Boolean).join(" · ")||"请在研究任务设置中补充研究范围";
+ document.getElementById("mapStats").innerHTML=`<div class="stat"><strong>${state.evidence.length}</strong><span>客户原声 / 证据</span></div><div class="stat"><strong>${state.intents.length}</strong><span>客户意图卡</span></div><div class="stat"><strong>${Object.keys(state.services).length}</strong><span>服务承接方案</span></div>`;
+ const visual=document.getElementById("intentMapVisual");
+ if(!state.intents.length){visual.innerHTML='<div class="empty">还没有客户意图卡。请返回第二步，新增至少一张意图卡。</div>'}
+ else{
+ visual.innerHTML=state.intents.map((x,i)=>{const s=state.services[x.id]||{};const v=state.validations[x.id]||{};return `<div style="margin:15px 0 20px">
+  <div class="between" style="margin-bottom:8px"><b>意图簇 ${i+1}：${esc(x.intent||"待命名意图")}</b><span class="pill ${x.evidence==="明确表达"?"green":x.evidence==="证据推断"?"blue":"amber"}">${esc(x.evidence)}</span></div>
+  <div class="map-flow">
+   <div class="map-node"><small>01 · 客户角色</small><strong>${esc(x.role||"待补充")}</strong><p>${esc(x.trigger||"触发情境待补充")}</p></div>
+   <div class="map-node"><small>02 · 客户原声</small><strong>${esc(x.quote||"待补充原声")}</strong><p>表面诉求：${esc(x.surface||"待分析")}</p></div>
+   <div class="map-node intent"><small>03 · 深层意图</small><strong>${esc(x.intent||"待解码")}</strong><p>期望结果：${esc(x.outcome||"待补充")}</p></div>
+   <div class="map-node opportunity"><small>04 · 服务承接</small><strong>${esc(s.new||x.opportunity||"待设计服务")}</strong><p>${esc(s.status||"服务状态待判断")}</p></div>
+   <div class="map-node"><small>05 · 商业验证</small><strong>${esc(v.status||"待验证")}</strong><p>${esc(v.pilot||"试点动作待设计")}</p></div>
+  </div></div>`}).join("");
+ }
+ document.getElementById("opportunityRows").innerHTML=state.intents.map(x=>{const s=state.services[x.id]||{},v=state.validations[x.id]||{};return `<tr><td>${esc(x.role||"—")}</td><td>${esc(x.trigger||"—")}</td><td>${esc(x.intent||"—")}</td><td>${esc(s.new||x.opportunity||"待设计")}</td><td>${esc(v.status||"待验证")}</td></tr>`}).join("")||'<tr><td colspan="5" style="text-align:center;color:#8794a5">暂无机会记录</td></tr>';
+ const checks=[
+  [state.project.name&&state.project.audience,"已定义研究项目和目标客户"],
+  [state.evidence.length>0,"已收集客户原声或行为证据"],
+  [state.intents.length>0,"已建立客户意图卡"],
+  [state.intents.some(x=>x.intent&&x.outcome),"至少一条意图明确描述了客户希望获得的结果"],
+  [state.entries.length>0,"已梳理客户旅程或意图入口"],
+  [Object.keys(state.services).length>0,"已设计至少一项产品或服务承接方案"],
+  [Object.keys(state.validations).length>0,"已设计至少一项商业验证动作"]
+ ];
+ document.getElementById("qualityChecks").innerHTML=checks.map(([ok,t])=>`<div class="checkline"><span class="pill ${ok?"green":"amber"}">${ok?"完成":"待补充"}</span><span>${t}</span></div>`).join("");
+ renderPrompts();
+}
+function loadDemo(){
+ setVal("projectName","企业 AI 转型客户意图研究");
+ setVal("industry","企业管理咨询与培训");
+ setVal("audience","正在启动或加速 AI 转型的中大型企业");
+ setVal("roles","CEO、业务负责人、HR/培训负责人、IT/数字化负责人");
+ setVal("researchGoal","识别企业客户在 AI 转型过程中的真实意图，发现培训之外的战略咨询、业务场景共创、数字员工和AI治理机会。");
+ setVal("sourceList","教学模拟客户访谈片段；后续应替换为真实客户访谈、销售沟通记录和项目复盘。");
+ state.evidence=[
+ {id:101,role:"CEO / 企业老板",situation:"公司开始讨论AI转型，但内部没有明确路线图",quote:"我们想做一次AI培训，但我更关心的是：AI到底能给公司带来什么变化？",workaround:"先安排通用培训，尚未形成整体规划",source:"模拟访谈材料",strength:"待验证假设"},
+ {id:102,role:"HR / 培训负责人",situation:"管理层要求员工普及AI，但培训后应用效果不明显",quote:"课大家上了，工具也注册了，可回到岗位上还是不知道怎么用。",workaround:"组织通识培训、发工具清单、收集学习反馈",source:"模拟访谈材料",strength:"待验证假设"},
+ {id:103,role:"业务负责人",situation:"销售线索增加，但有效商机少，团队跟进成本高",quote:"我不缺名单，我缺的是能判断谁值得销售继续跟进的高质量商机。",workaround:"销售人工筛选线索、电话核实、表格记录",source:"模拟访谈材料",strength:"待验证假设"},
+ {id:104,role:"IT / 数字化负责人",situation:"各部门开始尝试智能体，知识和权限管理变得分散",quote:"现在每个部门都在自己搭东西，我担心后面没人知道这些Agent怎么运行、谁能调用。",workaround:"人工协调工具接入、账号权限和知识库规范",source:"模拟访谈材料",strength:"待验证假设"}
+ ];
+ state.intents=[
+ {id:201,role:"CEO / 企业老板",trigger:"企业开始讨论AI转型，管理层需要明确方向和投入优先级",quote:"我们想做一次AI培训，但我更关心AI到底能给公司带来什么变化？",surface:"想组织一次AI培训",intent:"希望明确AI对企业经营和竞争力的实际价值，形成可执行的转型路线",job:"识别高价值业务机会，确定转型优先级和资源投入",outcome:"获得清晰的AI战略方向、优先场景和阶段路线图",workaround:"先安排通用培训或零散工具试用",barrier:"缺少业务价值判断依据；担心投入后没有结果",decision:"老板或经营班子决策；需要业务案例、投入产出和实施路径",opportunity:"AI战略诊断、企业AI机会地图、转型路线图",evidence:"待验证假设"},
+ {id:202,role:"HR / 培训负责人",trigger:"管理层要求员工普及AI，但培训后岗位应用不足",quote:"课大家上了，工具也注册了，可回到岗位上还是不知道怎么用。",surface:"希望增加AI培训",intent:"希望员工把AI能力迁移到真实岗位，产生可观察的工作成果",job:"让员工学会把岗位任务转化为AI可执行任务",outcome:"员工能独立完成真实业务练习，并形成可复用的数字员工",workaround:"通识培训、工具介绍、课后问卷",barrier:"缺少岗位案例、练习数据和课后辅导；效果难衡量",decision:"HR与业务负责人共同决策；需要学员产出和业务指标",opportunity:"岗位AI实战训练营、数字员工共创、课后陪跑",evidence:"待验证假设"},
+ {id:203,role:"业务负责人",trigger:"线索数量增加，但有效商机少，销售跟进成本高",quote:"我不缺名单，我缺的是能判断谁值得销售继续跟进的高质量商机。",surface:"想要智能外呼或线索筛选工具",intent:"希望更早识别高潜客户，把销售资源集中在高质量商机上",job:"对线索进行清洗、分层、验证和优先级排序",outcome:"提高有效商机率，降低无效外呼和销售跟进成本",workaround:"销售人工筛选、电话核实、Excel记录",barrier:"客户数据质量参差；判断标准不统一；业务系统可能未打通",decision:"销售负责人决策；看有效商机率、转化率和单条商机成本",opportunity:"商机清洗Agent、客户意图识别、销售工作台",evidence:"待验证假设"},
+ {id:204,role:"IT / 数字化负责人",trigger:"多个部门分别尝试Agent，工具、知识和权限逐渐分散",quote:"现在每个部门都在自己搭东西，我担心后面没人知道这些Agent怎么运行、谁能调用。",surface:"想统一AI平台或知识库",intent:"希望建立可复用、可治理、可审计的企业AI运行体系",job:"统一管理知识、Skill、工具、权限和Agent运行",outcome:"形成可持续维护、可控且能跨部门复用的AI能力底座",workaround:"人工管理账号、项目文档和零散知识库",barrier:"系统集成复杂；权限边界不清；缺少运维与评测机制",decision:"IT负责人牵头，业务和安全共同参与；看安全、复用率和运维成本",opportunity:"企业Skill体系、Harness工程、Agent治理与运营",evidence:"待验证假设"}
+ ];
+ state.entries=[];
+ state.services={};state.validations={};
+ renderEvidence();renderIntents();renderAll();goStep(1);toast("示例数据已载入：请注意这是一组模拟材料");
+}
+function clearAll(){
+ if(!confirm("确定清空当前练习数据？建议先导出已有成果。"))return;
+ state.evidence=[];state.intents=[];state.entries=[];state.services={};state.validations={};
+ ["projectName","industry","audience","roles","researchGoal","sourceList"].forEach(id=>setVal(id,""));
+ renderEvidence();renderIntents();renderAll();goStep(0);toast("已清空，可以开始真实项目");
+}
+function reportObject(){
+ syncProject();
+ return {project:state.project,evidence:state.evidence,intents:state.intents,journeyEntries:state.entries,serviceDesigns:state.services,validations:state.validations,generatedAt:new Date().toISOString()};
+}
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement("a");a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+}
+function exportJSON(){downloadFile("intent-map-research.json",JSON.stringify(reportObject(),null,2),"application/json;charset=utf-8");toast("JSON 已导出")}
+function exportMarkdown(){
+ syncProject();
+ let md=`# ${state.project.name||"外部客户意图地图研究报告"}\n\n`;
+ md+=`## 一、研究范围\n- 行业/业务：${state.project.industry}\n- 目标客户：${state.project.audience}\n- 重点角色：${state.project.roles}\n- 研究目标：${state.project.goal}\n- 材料来源：${state.project.sources}\n\n`;
+ md+="## 二、客户原声与证据\n";
+ state.evidence.forEach((e,i)=>md+=`\n### 证据 ${i+1}\n- 客户角色：${e.role}\n- 触发情境：${e.situation}\n- 客户原声：${e.quote}\n- 当前做法：${e.workaround}\n- 来源：${e.source}\n- 证据强度：${e.strength}\n`);
+ md+="\n## 三、客户意图卡\n";
+ state.intents.forEach((x,i)=>{md+=`\n### 意图 ${i+1}：${x.intent||"待命名"}\n`;md+=`- 客户角色：${x.role}\n- 触发情境：${x.trigger}\n- 客户原声：${x.quote}\n- 表面诉求：${x.surface}\n- 深层意图：${x.intent}\n- 核心任务：${x.job}\n- 期望结果：${x.outcome}\n- 当前替代方案：${x.workaround}\n- 主要障碍：${x.barrier}\n- 决策条件：${x.decision}\n- 潜在商业机会：${x.opportunity}\n- 证据状态：${x.evidence}\n`;const s=state.services[x.id]||{},v=state.validations[x.id]||{};md+=`- 当前服务：${s.current||""}\n- 服务缺口：${s.gap||""}\n- 新服务建议：${s.new||""}\n- AI承接：${s.ai||""}\n- 人工负责：${s.human||""}\n- 服务状态：${s.status||""}\n- 验证状态：${v.status||""}\n- 试点动作：${v.pilot||""}\n- 成功指标：${v.metrics||""}\n`;});
+ md+="\n## 四、客户旅程与意图入口\n";
+ state.entries.forEach(e=>md+=`- ${e.stage}：${e.thought}；关键词：${e.keyword}；渠道：${e.channel}；证据：${e.status}\n`);
+ md+="\n## 五、研究结论与下一步\n- 区分明确表达、证据推断和待验证假设。\n- 优先选择有真实证据、需求强度高、可以找到试点客户的机会。\n- 下一步应通过客户访谈、行为数据或付费试点验证，不将模拟数据当成真实市场结论。\n";
+ downloadFile("intent-map-research-report.md",md,"text/markdown;charset=utf-8");toast("研究报告已导出");
+}
+document.addEventListener("DOMContentLoaded",()=>{
+ renderEvidence();renderIntents();renderAll();
+});
+</script>
+</body>
+</html>
