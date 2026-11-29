@@ -1,9 +1,9 @@
 {
   "id": "pension-frontline",
-  "title": "养老险销售 AI 作战页｜黑吉辽三机构专场 · 五个动作 · A/B 双轨任务",
-  "shortTitle": "养老险销售作战页（黑吉辽）",
+  "title": "养老险销售 AI 作战页（已并入练习台）",
+  "shortTitle": "已并入练习台",
   "category": "金融保险与支付",
-  "description": "平安养老险黑吉辽三机构骨干 AI 应用专场配套页：按现场人群（三家机构一把手、办公室主任角色、销售骨干、人事行政财务）分 A／B／C 三档任务，覆盖企业年金与健康管理两条业务线的名单分层、拜访备卡、拜访纪要、异议应答、续期与年度对账五个动作，5 段可复制提示词、12 条模拟客户、8 条台账、8 道口径判断、45 分钟课堂实战与返岗 7 天双线行动，含设备降级路径与四道人工关口。",
+  "description": "本页内容已整体刷新到 pension-sales-lab（养老险销售 AI 练习台），访问会自动跳转。保留此路径只为旧链接不失效。",
   "tags": [
     "养老险",
     "保险销售",
@@ -27,11 +27,11 @@
     "课堂实战",
     "返岗行动"
   ],
-  "url": "https://xjtulijiagui-max.github.io/lijiagui/pension-frontline/",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/pension-sales-lab/",
   "type": "行业练习",
   "client": "平安养老险",
   "audience": "黑龙江、吉林、辽宁三机构骨干（销售条线＋人事行政财务）",
-  "status": "正常",
+  "status": "已合并",
   "featured": false,
   "updated": "2026-11-29",
   "topicCount": 5,
@@ -40,5 +40,6 @@
   "quizCount": 8,
   "source": "平安养老险黑吉辽三机构骨干 AI 应用专场（2026-11-30）课堂配套页；2026-11-29 依据现场会务筹备沟通刷新人群构成、业务线与设备条件",
   "path": "pension-frontline/",
-  "order": 1022
+  "order": 1022,
+  "redirectTo": "pension-sales-lab"
 }
