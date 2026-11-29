@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a4f44'/%3E%3Cpath d='M18 44V26h6v18h-6Zm11 0V20h6v24h-6Zm11 0v-9h6v9h-6Z' fill='white'/%3E%3C/svg%3E" />
 <title>养老险销售 AI 练习｜五个动作 · 五段提示词 · 四份练习数据</title>
-<meta name="description" content="养老险销售 AI 练习：名单分层、拜访准备、拜访纪要、异议应答、续期与对账五个动作，五段可复制提示词，四份可下载练习数据（客户名单、续期台账、客户沟通实录、三栏纪要模板）。">
+<meta name="description" content="养老险销售 AI 练习：名单分层、拜访准备、拜访纪要、异议应答、续期与对账五个动作，五段可复制可下载的提示词，四份可下载练习数据（客户名单、续期台账、客户沟通实录、三栏纪要模板）。">
 <style>
 :root{
   --bg:#f5f8f7; --surface:#fff; --ink:#12211e; --ink2:#2c3f3a; --muted:#56665f;
@@ -18,7 +18,7 @@ html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
   font-size:14px;line-height:1.75}
-.wrap{max-width:920px;margin:0 auto;padding:0 22px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
 
 /* 顶栏 */
 .top{background:var(--brand-deep);color:#fff}
@@ -29,10 +29,24 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .top .sp{flex:1}
 .top .meta{font-size:12px;opacity:.78;letter-spacing:.02em}
 
+/* 双栏骨架 */
+.shell{display:grid;grid-template-columns:194px minmax(0,1fr);gap:40px;align-items:start}
+.side{position:sticky;top:18px;padding-top:36px}
+.side .grp+.grp{margin-top:20px}
+.side-h{margin:0 0 8px;padding-left:9px;font-size:10.5px;font-weight:800;
+  letter-spacing:.16em;color:var(--muted)}
+.side nav{display:flex;flex-direction:column;gap:1px}
+.side a{display:flex;gap:8px;align-items:baseline;padding:6px 9px;border-radius:7px;
+  border-left:2px solid transparent;color:var(--ink2);text-decoration:none;font-size:12.8px;line-height:1.5}
+.side a i{font-family:var(--mono);font-style:normal;font-size:11.5px;color:var(--brand);flex:0 0 auto}
+.side a:hover{background:var(--pale2);color:var(--brand-deep)}
+.side a.on{background:var(--pale);border-left-color:var(--brand);color:var(--brand-deep);font-weight:700}
+.side a.on i{color:var(--brand-deep)}
+
 /* 头部 */
-.head{padding:34px 0 6px}
-h1{font-size:26px;line-height:1.35;margin:0 0 10px;letter-spacing:-.01em}
-.sub{margin:0;color:var(--muted);font-size:13.6px}
+.head{padding:36px 0 4px}
+h1{font-size:25px;line-height:1.35;margin:0 0 9px;letter-spacing:-.01em}
+.sub{margin:0;color:var(--muted);font-size:13.4px}
 
 /* 区块 */
 section{margin:30px 0}
@@ -40,17 +54,22 @@ h2{font-size:15px;margin:0 0 12px;display:flex;align-items:center;gap:9px;
   padding-bottom:9px;border-bottom:1px solid var(--line);font-weight:800}
 h2 .n{font-family:var(--mono);font-size:12px;color:var(--brand);background:var(--pale);
   border-radius:5px;padding:2px 7px;letter-spacing:.04em}
-.note{margin:-2px 0 12px;font-size:12.8px;color:var(--muted)}
+.note{margin:-2px 0 12px;font-size:12.6px;color:var(--muted)}
 
 /* 动作表 */
 .tblwrap{border:1px solid var(--line);border-radius:10px;overflow-x:auto;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:640px;font-size:13.4px}
+table{border-collapse:collapse;width:100%;min-width:600px;font-size:13.4px}
 th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
 th{background:var(--pale);color:var(--brand-deep);font-weight:700;font-size:12.6px;white-space:nowrap}
 tr:last-child td{border-bottom:0}
+tbody tr{scroll-margin-top:16px}
+tbody tr:target td{background:#eef8f4}
 .c-no{font-family:var(--mono);color:var(--brand);font-size:12.5px;white-space:nowrap}
 .c-name{font-weight:700;white-space:nowrap}
-.c-pm{font-family:var(--mono);color:var(--brand-deep);text-align:center;font-weight:700}
+.c-pm{text-align:center;white-space:nowrap}
+.c-pm a{display:inline-block;font-family:var(--mono);font-size:11.6px;font-weight:800;
+  color:#fff;background:var(--brand);border-radius:5px;padding:1px 8px;text-decoration:none}
+.c-pm a:hover{background:var(--brand-deep)}
 
 /* 下载 */
 .dl{
@@ -69,19 +88,21 @@ tr:last-child td{border-bottom:0}
   border:1px solid #cfe3dd;border-radius:7px;padding:6px 14px;white-space:nowrap}
 
 /* 提示词 */
-.pm{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:8px}
+.pm{border:1px solid var(--line);border-radius:10px;background:var(--surface);margin-bottom:8px;
+  scroll-margin-top:16px}
 .pm summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;
   list-style:none;user-select:none}
 .pm summary::-webkit-details-marker{display:none}
 .pm summary:hover{background:var(--pale2)}
 .pm .pn{font-family:var(--mono);font-size:12px;font-weight:800;color:#fff;background:var(--brand);
   border-radius:5px;padding:1px 7px}
-.pm .pt{flex:1;font-size:13.6px;font-weight:700}
+.pm .pt{flex:1;font-size:13.6px;font-weight:700;min-width:0}
 .pm .pt::after{content:"▾";display:inline-block;margin-left:7px;font-size:10px;color:var(--muted);
   transition:transform .18s ease;vertical-align:1px}
 details[open] .pm .pt::after{transform:rotate(180deg)}
+.pm .act{display:flex;gap:6px;flex:0 0 auto}
 .pm .copy{font-family:inherit;font-size:12px;color:var(--brand-deep);background:var(--pale);
-  border:1px solid #cfe3dd;border-radius:7px;padding:5px 12px;cursor:pointer}
+  border:1px solid #cfe3dd;border-radius:7px;padding:5px 12px;cursor:pointer;white-space:nowrap}
 .pm .copy:hover{background:var(--brand);color:#fff;border-color:var(--brand)}
 .pm .body{margin:0;padding:14px 16px;border-top:1px solid var(--line);background:#fcfefd;
   font-family:var(--mono);font-size:12.6px;line-height:1.85;color:var(--ink2);
@@ -93,34 +114,47 @@ footer{margin:40px 0 0;padding:18px 0 40px;border-top:1px solid var(--line);
   font-size:12.2px;color:var(--muted);line-height:1.85}
 footer p{margin:0 0 6px}
 
-@media (max-width:640px){
+@media (max-width:860px){
   .wrap{padding:0 16px}
   h1{font-size:21px}
   .top .meta{display:none}
 
-  /* 下载卡片：名称与按钮同行，说明在下 */
+  /* 侧栏改为横向滑动导航 */
+  .shell{display:block}
+  .side{position:static;padding:14px 0 12px;display:block;
+    border-bottom:1px solid var(--line)}
+  .side .grp+.grp{margin-top:7px}
+  .side-h{display:none}
+  .side nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  .side a{border:1px solid var(--line);background:#fff;border-radius:999px;
+    padding:5px 11px;align-items:center;white-space:nowrap}
+  .side a.on{border-color:var(--brand);background:var(--pale)}
+  .head{padding:22px 0 2px}
+
+  /* 下载卡片：名称与按钮同行 */
   .dl{grid-template-columns:1fr auto;gap:8px 10px;align-items:start}
   .dl .fmt{display:none}
   .dl-main{grid-column:1;grid-row:1}
   .dl-kb{grid-column:1;grid-row:2;justify-self:start}
   .dl-go{grid-column:2;grid-row:1;justify-self:end}
 
-  /* 动作表改为卡片式，避免横向裁切 */
+  /* 动作表改为卡片式 */
   .tblwrap{border:0;background:transparent;overflow:visible;border-radius:0}
   table{display:block;min-width:0;font-size:13px}
   thead{display:none}
   tbody{display:block}
-  tr{display:grid;grid-template-columns:auto 1fr;gap:3px 9px;
+  tr{display:grid;grid-template-columns:auto 1fr auto;gap:3px 9px;
      border:1px solid var(--line);border-radius:10px;background:#fff;
      padding:11px 13px;margin-bottom:8px}
   td{display:block;border:0;padding:0;grid-column:1/-1}
   td.c-no{grid-column:1;font-size:12px}
   td.c-name{grid-column:2;font-size:13.6px}
+  td.c-pm{grid-column:3;grid-row:1;text-align:right}
   td:nth-child(3),td:nth-child(4){color:var(--ink2);font-size:12.6px;line-height:1.65}
   td:nth-child(3)::before{content:"输入 · ";color:var(--muted);font-size:12px}
   td:nth-child(4)::before{content:"输出 · ";color:var(--muted);font-size:12px}
-  td.c-pm{grid-column:1/-1;text-align:left;font-size:11.5px;color:var(--muted);margin-top:2px}
-  td.c-pm::before{content:"提示词 ";font-weight:400}
+
+  .pm .copy{padding:5px 10px;font-size:11.6px}
 }
 </style>
 </head>
@@ -135,97 +169,123 @@ footer p{margin:0 0 6px}
   </div>
 </header>
 
-<main class="wrap">
-  <div class="head">
-    <h1>养老险销售 AI 练习</h1>
-    <p class="sub">五个销售动作，五段可复制提示词，四份练习数据。按动作顺序执行，每一步都有明确的输入与输出。</p>
-  </div>
+<div class="wrap shell">
 
-  <section>
-    <h2><span class="n">01</span>五个动作</h2>
-    <div class="tblwrap">
-      <table>
-        <thead>
-          <tr><th>编号</th><th>动作</th><th>输入</th><th>输出</th><th>提示词</th></tr>
-        </thead>
-        <tbody>
-            <tr>
+  <aside class="side">
+    <div class="grp">
+      <p class="side-h">任务</p>
+      <nav id="tasknav">
+        <a href="#t1" data-t="t1"><i>01</i>名单分层</a>
+        <a href="#t2" data-t="t2"><i>02</i>拜访准备</a>
+        <a href="#t3" data-t="t3"><i>03</i>拜访纪要</a>
+        <a href="#t4" data-t="t4"><i>04</i>异议应答</a>
+        <a href="#t5" data-t="t5"><i>05</i>续期与对账</a>
+      </nav>
+    </div>
+    <div class="grp">
+      <p class="side-h">资料</p>
+      <nav>
+        <a href="#data">练习数据</a>
+        <a href="#prompts">提示词</a>
+      </nav>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="head">
+      <h1>养老险销售 AI 练习</h1>
+      <p class="sub">五个销售动作，五段可复制、可下载的提示词，四份练习数据。按动作顺序执行，每一步都有明确的输入与输出。</p>
+    </div>
+
+    <section id="actions">
+      <h2><span class="n">01</span>五个动作</h2>
+      <div class="tblwrap">
+        <table>
+          <thead>
+            <tr><th>编号</th><th>动作</th><th>输入</th><th>输出</th><th>提示词</th></tr>
+          </thead>
+          <tbody>
+            <tr id="t1">
               <td class="c-no">01</td>
               <td class="c-name">名单分层</td>
               <td>客户名单（Excel）</td>
               <td>去重后的家数；重点、待核实、暂缓三档分类，每档附依据</td>
-              <td class="c-pm">A</td>
+              <td class="c-pm"><a href="#pA" data-open="pA">A</a></td>
             </tr>
-            <tr>
+            <tr id="t2">
               <td class="c-no">02</td>
               <td class="c-name">拜访准备</td>
               <td>企业名称、员工数、现有合作、最近联系</td>
               <td>一页作战卡：关键信息、分角色问题、待确认项</td>
-              <td class="c-pm">B</td>
+              <td class="c-pm"><a href="#pB" data-open="pB">B</a></td>
             </tr>
-            <tr>
+            <tr id="t3">
               <td class="c-no">03</td>
               <td class="c-name">拜访纪要</td>
               <td>沟通记录原文</td>
               <td>三栏纪要：事实、判断、待办（待办含责任人与日期）</td>
-              <td class="c-pm">C</td>
+              <td class="c-pm"><a href="#pC" data-open="pC">C</a></td>
             </tr>
-            <tr>
+            <tr id="t4">
               <td class="c-no">04</td>
               <td class="c-name">异议应答</td>
               <td>客户异议原话</td>
               <td>可答与不可答、依据出处、下一步动作</td>
-              <td class="c-pm">D</td>
+              <td class="c-pm"><a href="#pD" data-open="pD">D</a></td>
             </tr>
-            <tr>
+            <tr id="t5">
               <td class="c-no">05</td>
               <td class="c-name">续期与对账</td>
               <td>续期台账（Excel）</td>
               <td>分类清单：优先联系、先修数据、暂缓；附数据问题清单</td>
-              <td class="c-pm">E</td>
+              <td class="c-pm"><a href="#pE" data-open="pE">E</a></td>
             </tr>
-        </tbody>
-      </table>
-    </div>
-  </section>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-  <section>
-    <h2><span class="n">02</span>练习数据</h2>
-    <p class="note">四份文件，下载后在本机使用。名单与台账为 Excel，可直接编辑。</p>
-        <a class="dl" href="datasets/01-客户名单-12条.xlsx" download>
-          <span class="fmt">XLSX</span>
-          <span class="dl-main"><b>01-客户名单-12条.xlsx</b><small>12 条企业线索，8 个字段：编号、企业名称、城市、员工数、现有合作、最近联系、信息来源、备注</small></span>
-          <span class="dl-kb">6.5 KB</span>
-          <span class="dl-go">下载</span>
-        </a>
-        <a class="dl" href="datasets/02-续期与对账台账-8条.xlsx" download>
-          <span class="fmt">XLSX</span>
-          <span class="dl-main"><b>02-续期与对账台账-8条.xlsx</b><small>8 条台账，8 个字段：编号、客户、业务线、起期、到期／对账日、上年规模、负责人、最近服务</small></span>
-          <span class="dl-kb">5.9 KB</span>
-          <span class="dl-go">下载</span>
-        </a>
-        <a class="dl" href="datasets/03-客户沟通实录-3830字.md" download>
-          <span class="fmt">MD</span>
-          <span class="dl-main"><b>03-客户沟通实录-3830字.md</b><small>一次完整的客户沟通记录，含多个角色与多轮往来，用于拜访纪要练习</small></span>
-          <span class="dl-kb">14.5 KB</span>
-          <span class="dl-go">下载</span>
-        </a>
-        <a class="dl" href="datasets/04-三栏纪要模板.md" download>
-          <span class="fmt">MD</span>
-          <span class="dl-main"><b>04-三栏纪要模板.md</b><small>事实、判断、待办三栏空白模板，可直接填写</small></span>
-          <span class="dl-kb">1.7 KB</span>
-          <span class="dl-go">下载</span>
-        </a>
-  </section>
+    <section id="data">
+      <h2><span class="n">02</span>练习数据</h2>
+      <p class="note">四份文件，下载后在本机使用。名单与台账为 Excel，可直接编辑。</p>
+      <a class="dl" href="datasets/01-客户名单-12条.xlsx" download>
+        <span class="fmt">XLSX</span>
+        <span class="dl-main"><b>01-客户名单-12条.xlsx</b><small>12 条企业线索，8 个字段：编号、企业名称、城市、员工数、现有合作、最近联系、信息来源、备注</small></span>
+        <span class="dl-kb">6.5 KB</span>
+        <span class="dl-go">下载</span>
+      </a>
+      <a class="dl" href="datasets/02-续期与对账台账-8条.xlsx" download>
+        <span class="fmt">XLSX</span>
+        <span class="dl-main"><b>02-续期与对账台账-8条.xlsx</b><small>8 条台账，8 个字段：编号、客户、业务线、起期、到期／对账日、上年规模、负责人、最近服务</small></span>
+        <span class="dl-kb">5.9 KB</span>
+        <span class="dl-go">下载</span>
+      </a>
+      <a class="dl" href="datasets/03-客户沟通实录-3830字.md" download>
+        <span class="fmt">MD</span>
+        <span class="dl-main"><b>03-客户沟通实录-3830字.md</b><small>一次完整的客户沟通记录，含多个角色与多轮往来，用于拜访纪要练习</small></span>
+        <span class="dl-kb">14.5 KB</span>
+        <span class="dl-go">下载</span>
+      </a>
+      <a class="dl" href="datasets/04-三栏纪要模板.md" download>
+        <span class="fmt">MD</span>
+        <span class="dl-main"><b>04-三栏纪要模板.md</b><small>事实、判断、待办三栏空白模板，可直接填写</small></span>
+        <span class="dl-kb">1.7 KB</span>
+        <span class="dl-go">下载</span>
+      </a>
+    </section>
 
-  <section>
-    <h2><span class="n">03</span>提示词</h2>
-    <p class="note">整段复制使用。每段均含约束条件，删除后会降低输出质量。</p>
-      <details class="pm">
+    <section id="prompts">
+      <h2><span class="n">03</span>提示词</h2>
+      <p class="note">整段复制使用，也可下载成文件。每段均含约束条件，删除后会降低输出质量。</p>
+
+      <details class="pm" id="pA">
         <summary>
           <span class="pn">A</span>
           <span class="pt">客户名单分层与去重</span>
-          <button class="copy" type="button" data-i="0">复制</button>
+          <span class="act">
+            <button class="copy" type="button">复制</button>
+            <button class="copy dlp" type="button" data-file="提示词A-客户名单分层与去重.md">下载</button>
+          </span>
         </summary>
         <pre class="body">你是养老险销售支持助手。我会给你一份客户名单（表格）和一份分层规则。我的业务线是企业年金和健康管理，少量团险。请按下面 7 条执行。
 
@@ -250,11 +310,15 @@ footer p{margin:0 0 6px}
 - 不替我联系客户，不生成发给客户的任何消息。
 - 不把&quot;待核实&quot;改写成&quot;重点&quot;，不为了让表好看而补数据。</pre>
       </details>
-      <details class="pm">
+
+      <details class="pm" id="pB">
         <summary>
           <span class="pn">B</span>
           <span class="pt">拜访准备作战卡</span>
-          <button class="copy" type="button" data-i="1">复制</button>
+          <span class="act">
+            <button class="copy" type="button">复制</button>
+            <button class="copy dlp" type="button" data-file="提示词B-拜访准备作战卡.md">下载</button>
+          </span>
         </summary>
         <pre class="body">你是养老险客户经理的拜访准备助手，业务线是企业年金和健康管理。我提供三样东西：企业基本情况、上次沟通摘要、可用的批准资料清单（含版本与有效期）。
 
@@ -275,11 +339,15 @@ footer p{margin:0 0 6px}
 - 不生成销售话术，不写&quot;逼单&quot;话术，不替我做承诺。
 - 不编造客户的组织架构、决策链和集团关系。</pre>
       </details>
-      <details class="pm">
+
+      <details class="pm" id="pC">
         <summary>
           <span class="pn">C</span>
           <span class="pt">拜访纪要与跟进待办</span>
-          <button class="copy" type="button" data-i="2">复制</button>
+          <span class="act">
+            <button class="copy" type="button">复制</button>
+            <button class="copy dlp" type="button" data-file="提示词C-拜访纪要与跟进待办.md">下载</button>
+          </span>
         </summary>
         <pre class="body">你是养老险销售团队的拜访纪要助手。业务线是企业年金和健康管理。我给你一份沟通记录（口语，可能有错别字和相对时间），请把它整理成可执行的纪要。
 
@@ -301,11 +369,15 @@ footer p{margin:0 0 6px}
 - 不替客户做决定，不写&quot;客户已同意&quot;这类未发生的表述。
 - 不把销售自己的承诺说成客户的需求。</pre>
       </details>
-      <details class="pm">
+
+      <details class="pm" id="pD">
         <summary>
           <span class="pn">D</span>
           <span class="pt">异议应答与话术边界</span>
-          <button class="copy" type="button" data-i="3">复制</button>
+          <span class="act">
+            <button class="copy" type="button">复制</button>
+            <button class="copy dlp" type="button" data-file="提示词D-异议应答与话术边界.md">下载</button>
+          </span>
         </summary>
         <pre class="body">你是养老险销售的合规应答助手，业务线是企业年金和健康管理。我列出客户提出的异议（原话），请为每条给出&quot;可以说的&quot;和&quot;不能说的&quot;。
 
@@ -323,11 +395,15 @@ footer p{margin:0 0 6px}
 - 如果客户的话里有情绪（不满、着急、怀疑），先在&quot;顾虑&quot;一栏写清情绪来源，再给话术。
 - 全文不超过两页 A4，不写长篇大论。</pre>
       </details>
-      <details class="pm">
+
+      <details class="pm" id="pE">
         <summary>
           <span class="pn">E</span>
           <span class="pt">续期与年度对账</span>
-          <button class="copy" type="button" data-i="4">复制</button>
+          <span class="act">
+            <button class="copy" type="button">复制</button>
+            <button class="copy dlp" type="button" data-file="提示词E-续期与年度对账.md">下载</button>
+          </span>
         </summary>
         <pre class="body">你是养老险客户经理的续期与对账提醒助手，业务线是企业年金和健康管理。我给你一份台账（客户｜业务线｜起期｜到期或对账日｜上年规模｜负责人｜最近服务）和基准日期：2026-11-30。
 
@@ -350,8 +426,9 @@ footer p{margin:0 0 6px}
 - 不生成给客户的催缴或续保话术。
 - 不修改原始台账，只出建议。</pre>
       </details>
-  </section>
-</main>
+    </section>
+  </main>
+</div>
 
 <footer class="wrap">
   <p>数据说明：本页全部企业名称、人名、金额、日期与方案版本均为虚构，不对应任何真实客户，不代表任何机构的业务数据、制度或产品口径。</p>
@@ -359,24 +436,66 @@ footer p{margin:0 0 6px}
 </footer>
 
 <script>
-document.querySelectorAll('.pm .copy').forEach(function(btn){
-  btn.addEventListener('click', function(e){
-    e.preventDefault(); e.stopPropagation();
-    var pre = btn.closest('.pm').querySelector('.body');
-    var text = pre ? pre.textContent : '';
-    var done = function(){ btn.textContent='已复制'; setTimeout(function(){ btn.textContent='复制'; }, 1600); };
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
-    } else { fallback(text, done); }
+(function(){
+  /* 复制 */
+  document.querySelectorAll('.pm .copy:not(.dlp)').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var pre = btn.closest('.pm').querySelector('.body');
+      var text = pre ? pre.textContent : '';
+      var done = function(){ btn.textContent='已复制'; setTimeout(function(){ btn.textContent='复制'; }, 1600); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function(){ fallback(text, done); });
+      } else { fallback(text, done); }
+    });
   });
-});
-function fallback(text, done){
-  var ta=document.createElement('textarea');
-  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
-  document.body.appendChild(ta); ta.select();
-  try{ document.execCommand('copy'); done(); }catch(err){}
-  document.body.removeChild(ta);
-}
+  function fallback(text, done){
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); done(); }catch(err){}
+    document.body.removeChild(ta);
+  }
+
+  /* 下载单段提示词 */
+  document.querySelectorAll('.pm .dlp').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var pm = btn.closest('.pm');
+      var pre = pm.querySelector('.body');
+      var text = pre ? pre.textContent : '';
+      var name = btn.getAttribute('data-file') || '提示词.md';
+      var blob = new Blob([text], {type:'text/markdown;charset=utf-8'});
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      btn.textContent='已下载';
+      setTimeout(function(){ btn.textContent='下载'; }, 1600);
+      setTimeout(function(){ URL.revokeObjectURL(url); }, 4000);
+    });
+  });
+
+  /* 表格里的字母跳到对应提示词并展开 */
+  document.querySelectorAll('.c-pm a').forEach(function(a){
+    a.addEventListener('click', function(){
+      var id = a.getAttribute('data-open');
+      var d = document.getElementById(id);
+      if (d) d.open = true;
+    });
+  });
+
+  /* 侧栏：点击即高亮当前任务 */
+  var links = Array.prototype.slice.call(document.querySelectorAll('#tasknav a'));
+  links.forEach(function(a){
+    a.addEventListener('click', function(){
+      setOn(a.getAttribute('data-t'));
+    });
+  });
+  function setOn(id){
+    links.forEach(function(l){ l.classList.toggle('on', l.getAttribute('data-t') === id); });
+  }
+})();
 </script>
 </body>
 </html>
