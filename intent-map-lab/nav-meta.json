@@ -1,0 +1,30 @@
+{
+  "id": "intent-map-lab",
+  "title": "Intent Map Lab｜外部客户意图挖掘与商业机会发现",
+  "shortTitle": "客户意图地图实验室",
+  "category": "通用方法与沙盘",
+  "description": "五步外部客户意图研究工作台：从客户原声与证据出发，挖意图、译意图、建入口、接服务、验增长，把真实意图转化为产品服务与商业机会。内置 6 条可复制提示词、示例数据与研究报告导出，强调区分明确表达、证据推断与待验证假设。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/intent-map-lab/",
+  "tags": [
+    "客户意图",
+    "意图挖掘",
+    "客户原声",
+    "客户旅程",
+    "商业机会",
+    "产品服务设计",
+    "增长验证",
+    "意图地图",
+    "提示词",
+    "实战练习",
+    "企业AI转型",
+    "Voice of Customer",
+    "JTBD"
+  ],
+  "type": "实战练习",
+  "client": "通用",
+  "order": 1050,
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-11-29",
+  "source": "本地成品页面 intent-map-lab.html（李家贵自制教学工作台）"
+}
