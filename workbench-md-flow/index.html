@@ -1,0 +1,1615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>李家贵个人工作台 · Markdown (.md) 架构与流转全景图</title>
+<style>
+  :root {
+    --bg: #f4f6fb;
+    --surface: #ffffff;
+    --surface-soft: #f8fafd;
+    --border: #dfe5f0;
+    --border-strong: #c2cde0;
+    --text: #142038;
+    --text-muted: #5a6882;
+    --text-light: #8290a8;
+
+    --c-entry: #3b5bdb;
+    --c-entry-bg: #eef2ff;
+    --c-wiki: #7048e8;
+    --c-wiki-bg: #f3f0ff;
+    --c-hub: #0c8599;
+    --c-hub-bg: #e3fafc;
+    --c-route: #d9480f;
+    --c-route-bg: #fff4e6;
+    --c-domain: #2b8a3e;
+    --c-domain-bg: #ebfbee;
+    --c-write: #c2255c;
+    --c-write-bg: #fff0f6;
+
+    --shadow-sm: 0 2px 8px rgba(20, 32, 56, 0.05);
+    --shadow-md: 0 8px 24px rgba(20, 32, 56, 0.09);
+    --radius: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #0f1b33 0%, #1c315e 60%, #1d4e89 100%);
+    color: #fff;
+    padding: 20px 28px 18px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .title-wrap h1 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .title-badge {
+    font-size: 11px;
+    font-weight: 600;
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.28);
+    padding: 2px 9px;
+    border-radius: 999px;
+    color: #dbeafe;
+  }
+  .subtitle {
+    margin-top: 6px;
+    font-size: 13px;
+    color: #cbd5e1;
+    max-width: 900px;
+  }
+  .legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: center;
+    background: rgba(255,255,255,0.08);
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 12px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #e2e8f0;
+  }
+  .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* Scenario Toolbar */
+  .toolbar {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    box-shadow: 0 2px 10px rgba(20, 32, 56, 0.04);
+  }
+  .toolbar-label {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-right: 4px;
+    white-space: nowrap;
+  }
+  .scenario-btn {
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--text);
+    padding: 6px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    white-space: nowrap;
+  }
+  .scenario-btn:hover {
+    border-color: var(--c-entry);
+    color: var(--c-entry);
+    background: var(--c-entry-bg);
+  }
+  .scenario-btn.active {
+    background: var(--c-entry);
+    border-color: var(--c-entry);
+    color: #fff;
+    font-weight: 600;
+    box-shadow: 0 3px 10px rgba(59, 91, 219, 0.25);
+  }
+  .scenario-tip {
+    margin-left: auto;
+    font-size: 12px;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 5px 12px;
+    border-radius: 8px;
+  }
+
+  /* Main Layout */
+  .main {
+    display: grid;
+    grid-template-columns: 1fr 350px;
+    gap: 0;
+    flex: 1;
+    min-height: calc(100vh - 150px);
+  }
+
+  /* Diagram Canvas */
+  .canvas-wrap {
+    padding: 20px 24px 32px;
+    overflow-x: auto;
+  }
+  .scenario-banner {
+    background: #eef4ff;
+    border: 1px solid #c7d7fe;
+    border-left: 4px solid var(--c-entry);
+    border-radius: 10px;
+    padding: 10px 16px;
+    margin-bottom: 16px;
+    font-size: 13px;
+    color: #1e3a8a;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .scenario-banner strong { font-weight: 700; }
+
+  .board {
+    position: relative;
+    min-width: 980px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 20px 26px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* SVG Overlay for Arrows */
+  #flow-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .flow-path {
+    fill: none;
+    stroke: #b8c4d9;
+    stroke-width: 1.8;
+    transition: stroke 0.25s, stroke-width 0.25s, opacity 0.25s;
+  }
+  .flow-path.dashed {
+    stroke-dasharray: 5 4;
+  }
+  .flow-path.dimmed {
+    opacity: 0.14;
+  }
+  .flow-path.active {
+    stroke-width: 2.8;
+    opacity: 1;
+    stroke-dasharray: 8 4;
+    animation: dashFlow 1.1s linear infinite;
+  }
+  @keyframes dashFlow {
+    to { stroke-dashoffset: -24; }
+  }
+
+  /* Stage Lanes */
+  .stages {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+  }
+  .lane {
+    border: 1px dashed var(--border-strong);
+    border-radius: 13px;
+    padding: 14px 16px 16px;
+    background: rgba(248, 250, 253, 0.72);
+    position: relative;
+  }
+  .lane-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+  }
+  .lane-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .lane-step {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
+  .lane-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+  }
+
+  .nodes-row {
+    display: grid;
+    gap: 14px;
+  }
+  .cols-4 { grid-template-columns: repeat(4, 1fr); }
+  .cols-3 { grid-template-columns: repeat(3, 1fr); }
+  .cols-5 { grid-template-columns: repeat(5, 1fr); }
+  .cols-6 { grid-template-columns: repeat(6, 1fr); }
+  .cols-entry { grid-template-columns: 1.55fr 1fr 1fr 1fr; }
+  .cols-boot { grid-template-columns: 1.25fr 1.15fr 1.15fr 1.15fr; }
+
+  /* Node Card */
+  .node {
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: 11px;
+    padding: 11px 13px;
+    cursor: pointer;
+    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease, opacity 0.2s ease;
+    position: relative;
+    box-shadow: 0 1px 4px rgba(20, 32, 56, 0.04);
+  }
+  .node:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+  }
+  .node.selected {
+    box-shadow: 0 0 0 3px rgba(59, 91, 219, 0.22), var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .node.dimmed {
+    opacity: 0.25;
+  }
+  .node.highlighted {
+    opacity: 1;
+  }
+
+  /* Category Themes */
+  .node[data-cat="entry"] { border-top: 3.5px solid var(--c-entry); }
+  .node[data-cat="entry"].selected, .node[data-cat="entry"].highlighted { border-color: var(--c-entry); background: #f8faff; }
+
+  .node[data-cat="wiki"] { border-top: 3.5px solid var(--c-wiki); }
+  .node[data-cat="wiki"].selected, .node[data-cat="wiki"].highlighted { border-color: var(--c-wiki); background: #faf8ff; }
+
+  .node[data-cat="hub"] { border-top: 3.5px solid var(--c-hub); }
+  .node[data-cat="hub"].selected, .node[data-cat="hub"].highlighted { border-color: var(--c-hub); background: #f3fcfd; }
+
+  .node[data-cat="route"] { border-top: 3.5px solid var(--c-route); }
+  .node[data-cat="route"].selected, .node[data-cat="route"].highlighted { border-color: var(--c-route); background: #fffaf5; }
+
+  .node[data-cat="domain"] { border-top: 3.5px solid var(--c-domain); }
+  .node[data-cat="domain"].selected, .node[data-cat="domain"].highlighted { border-color: var(--c-domain); background: #f4fdf6; }
+
+  .node[data-cat="write"] { border-top: 3.5px solid var(--c-write); }
+  .node[data-cat="write"].selected, .node[data-cat="write"].highlighted { border-color: var(--c-write); background: #fff6fa; }
+
+  .node-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 5px;
+  }
+  .node-tag {
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  .tag-entry { background: var(--c-entry-bg); color: var(--c-entry); }
+  .tag-wiki { background: var(--c-wiki-bg); color: var(--c-wiki); }
+  .tag-hub { background: var(--c-hub-bg); color: var(--c-hub); }
+  .tag-route { background: var(--c-route-bg); color: var(--c-route); }
+  .tag-domain { background: var(--c-domain-bg); color: var(--c-domain); }
+  .tag-write { background: var(--c-write-bg); color: var(--c-write); }
+
+  .rw-pill {
+    font-size: 10px;
+    color: var(--text-muted);
+    background: #eef2f7;
+    padding: 1px 6px;
+    border-radius: 4px;
+    white-space: nowrap;
+  }
+  .node-name {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--text);
+    word-break: break-all;
+  }
+  .node-sub {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    margin-top: 3px;
+    line-height: 1.4;
+  }
+  .step-badge {
+    position: absolute;
+    top: -9px;
+    right: 10px;
+    background: var(--c-entry);
+    color: #fff;
+    font-size: 10.5px;
+    font-weight: 700;
+    padding: 1px 7px;
+    border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(59,91,219,0.35);
+    display: none;
+  }
+  .node.show-step .step-badge { display: inline-block; }
+
+  /* Right Inspector Panel */
+  .inspector {
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    padding: 20px 20px 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    position: sticky;
+    top: 57px;
+    height: calc(100vh - 57px);
+    overflow-y: auto;
+  }
+  .inspector-head {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+  }
+  .inspector-kicker {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--text-light);
+  }
+  .inspector-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-top: 4px;
+    color: var(--text);
+  }
+  .inspector-path {
+    margin-top: 6px;
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: 11.5px;
+    background: #f1f5f9;
+    color: #334155;
+    padding: 6px 9px;
+    border-radius: 7px;
+    word-break: break-all;
+    border: 1px solid #e2e8f0;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .meta-box {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 10px;
+  }
+  .meta-box span {
+    display: block;
+    font-size: 10.5px;
+    color: var(--text-light);
+  }
+  .meta-box strong {
+    font-size: 12.5px;
+    color: var(--text);
+  }
+  .section-box h3 {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .section-box p, .section-box li {
+    font-size: 12.5px;
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .section-box ul {
+    padding-left: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .link-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .chip {
+    font-size: 11.5px;
+    padding: 4px 9px;
+    border-radius: 6px;
+    border: 1px solid var(--border-strong);
+    background: var(--surface-soft);
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .chip:hover {
+    border-color: var(--c-entry);
+    color: var(--c-entry);
+    background: var(--c-entry-bg);
+  }
+  .rule-callout {
+    background: #fff9db;
+    border: 1px solid #ffe066;
+    border-radius: 9px;
+    padding: 10px 12px;
+    font-size: 12px;
+    color: #5c4400;
+  }
+  .rule-callout strong { display: block; margin-bottom: 3px; }
+
+  /* Bottom 6-Layer Memory Strip */
+  .memory-strip {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 16px 18px;
+    box-shadow: var(--shadow-sm);
+  }
+  .memory-strip h2 {
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    color: var(--text);
+  }
+  .layers-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+  }
+  .layer-card {
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 9px 11px;
+  }
+  .layer-card .lv {
+    font-size: 11px;
+    font-weight: 800;
+    color: var(--c-hub);
+  }
+  .layer-card .lt {
+    font-size: 12px;
+    font-weight: 700;
+    margin: 2px 0;
+  }
+  .layer-card .lp {
+    font-size: 11px;
+    color: var(--text-muted);
+    word-break: break-all;
+  }
+
+  @media (max-width: 1200px) {
+    .main { grid-template-columns: 1fr; }
+    .inspector {
+      position: static;
+      height: auto;
+      border-left: none;
+      border-top: 1px solid var(--border);
+    }
+    .layers-grid { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="title-wrap">
+      <h1>
+        李家贵个人工作台 · .md 文件流转全景图
+        <span class="title-badge">Memory Hub 架构</span>
+        <span class="title-badge" style="background:rgba(43,138,62,0.35);border-color:rgba(134,239,172,0.5);color:#dcfce7;">2026-11-29 已瘦身 · 体检 31 PASS / 0 FAIL</span>
+      </h1>
+      <p class="subtitle">
+        回答核心问题：是的——所有 Agent 都是从 <strong>AGENTS.md</strong>（或对应端薄入口）进入，先按顺序<strong>只读加载记忆底座（Obsidian 启动索引 + 00-文件夹）</strong>，再路由到<strong>具体业务领域规范与 Skill</strong>，最后将成果与状态<strong>回写闭环</strong>。
+      </p>
+    </div>
+    <div class="legend">
+      <div class="legend-item"><span class="dot" style="background:var(--c-entry)"></span>多端入口</div>
+      <div class="legend-item"><span class="dot" style="background:var(--c-wiki)"></span>Obsidian 跨项目记忆</div>
+      <div class="legend-item"><span class="dot" style="background:var(--c-hub)"></span>L0/L1/L2 核心底座</div>
+      <div class="legend-item"><span class="dot" style="background:var(--c-route)"></span>路由与横切规范</div>
+      <div class="legend-item"><span class="dot" style="background:var(--c-domain)"></span>四大业务执行域</div>
+      <div class="legend-item"><span class="dot" style="background:var(--c-write)"></span>收尾回写闭环</div>
+    </div>
+  </div>
+</header>
+
+<div class="toolbar">
+  <span class="toolbar-label">流转场景模拟：</span>
+  <button class="scenario-btn active" data-scenario="all">全景架构</button>
+  <button class="scenario-btn" data-scenario="boot">① 刚进工作台（启动读取顺序）</button>
+  <button class="scenario-btn" data-scenario="outline">② 做课程大纲</button>
+  <button class="scenario-btn" data-scenario="ppt">③ 做授课 PPT</button>
+  <button class="scenario-btn" data-scenario="ip">④ 做 IP 内容 / 获客</button>
+  <button class="scenario-btn" data-scenario="close">⑤ 任务收尾与记忆回写</button>
+  <button class="scenario-btn" data-scenario="lint">⑥ 只读体检与防腐化</button>
+  <span class="scenario-tip">提示：点击任意卡片查看职责、路径与上下游</span>
+</div>
+
+<div class="main">
+  <div class="canvas-wrap">
+    <div class="scenario-banner" id="scenario-banner">
+      <div><strong>全景架构模式：</strong>展示从入口 .md → 渐进式启动加载 → 规范/导航路由 → 四大业务域执行 → 收尾回写的完整闭环。</div>
+    </div>
+
+    <div class="board" id="board">
+      <svg id="flow-svg"></svg>
+
+      <div class="stages">
+        <!-- Lane 1: Entry -->
+        <div class="lane">
+          <div class="lane-header">
+            <div class="lane-title">
+              <span class="lane-step" style="background:var(--c-entry)">1</span>
+              入口层（Runtime Entry）—— 每次对话的起点
+            </div>
+            <div class="lane-desc">只放启动路由与强制底线，不保存项目流水</div>
+          </div>
+          <div class="nodes-row cols-entry">
+            <div class="node" id="n-agents" data-cat="entry">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-entry">主入口</span>
+                <span class="rw-pill">只读启动</span>
+              </div>
+              <div class="node-name">AGENTS.md</div>
+              <div class="node-sub">Codex / Antigravity 主入口；定义 4 步读取顺序、任务路由与交付底线</div>
+            </div>
+            <div class="node" id="n-claude" data-cat="entry">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-entry">薄入口</span>
+                <span class="rw-pill">已对齐相对路径</span>
+              </div>
+              <div class="node-name">CLAUDE.md</div>
+              <div class="node-sub">Claude Code 入口（27行）；对齐先读启动索引，红线统一指向 00-文件夹</div>
+            </div>
+            <div class="node" id="n-workbuddy" data-cat="entry">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-entry">薄入口</span>
+                <span class="rw-pill">已对齐相对路径</span>
+              </div>
+              <div class="node-name">WORKBUDDY.md</div>
+              <div class="node-sub">WorkBuddy 入口（27行）；承接日更自动化，旧桌面路径与重复正文已清理</div>
+            </div>
+            <div class="node" id="n-opencode" data-cat="entry">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-entry">薄入口</span>
+                <span class="rw-pill">已对齐相对路径</span>
+              </div>
+              <div class="node-name">OPENCODE.md</div>
+              <div class="node-sub">OpenCode 入口（29行）；共享统一 Memory Hub、写作规范与 Skill 源</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 2: Progressive Boot & Memory Base -->
+        <div class="lane">
+          <div class="lane-header">
+            <div class="lane-title">
+              <span class="lane-step" style="background:var(--c-hub)">2</span>
+              渐进式加载层（L0 / L1 / 跨项目 Wiki）—— 搞清“为谁做、有什么、在哪改”
+            </div>
+            <div class="lane-desc">严格按顺序少量读取；禁止全盘扫描 Workspace 或 raw</div>
+          </div>
+          <div class="nodes-row cols-boot">
+            <div class="node" id="n-obsidian" data-cat="wiki">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-wiki">跨项目 Wiki</span>
+                <span class="rw-pill">33行轻量版</span>
+              </div>
+              <div class="node-name">Codex记忆/启动索引.md</div>
+              <div class="node-sub">按业务目的分流 AI交付 / IP获客；10月旧批次已无损归档至历史归档页</div>
+            </div>
+            <div class="node" id="n-lijiagui" data-cat="hub">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-hub">L0 身份底座</span>
+                <span class="rw-pill">长期事实</span>
+              </div>
+              <div class="node-name">lijiagui.md</div>
+              <div class="node-sub">唯一正式身份、商业目标、商务口径与表达边界（我是为谁工作）</div>
+            </div>
+            <div class="node" id="n-index" data-cat="hub">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-hub">L1 世界地图</span>
+                <span class="rw-pill">154行/29.8KB</span>
+              </div>
+              <div class="node-name">00-文件夹/索引.md</div>
+              <div class="node-sub">当前活跃地图（单次可读完）；242行旧流水已迁至 历史索引归档_2026-11-29.md</div>
+            </div>
+            <div class="node" id="n-rules" data-cat="hub">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-hub">L1 操作系统</span>
+                <span class="rw-pill">路由总纲</span>
+              </div>
+              <div class="node-name">00-文件夹/规则.md</div>
+              <div class="node-sub">六层记忆分工、任务分级、归档优先级、Skill 演化与安全边界</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 3: Routing, Standards & Navigation -->
+        <div class="lane">
+          <div class="lane-header">
+            <div class="lane-title">
+              <span class="lane-step" style="background:var(--c-route)">3</span>
+              路由、规范与资产导航层 —— 按任务按需加载（不一次全读）
+            </div>
+            <div class="lane-desc">先命中原项目真源，再按需加载业务规范、思考层公理、语言层写作红线与 Skill 导航</div>
+          </div>
+          <div class="nodes-row cols-6">
+            <div class="node" id="n-project" data-cat="hub">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-hub">L2 项目真源</span>
+                <span class="rw-pill">续作优先</span>
+              </div>
+              <div class="node-name">README / WORKBENCH.md</div>
+              <div class="node-sub">原客户/课程/任务目录；读取最新成果、反馈与验收，不新建平级目录</div>
+            </div>
+            <div class="node" id="n-delivery" data-cat="route">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-route">业务总规范</span>
+                <span class="rw-pill">按章读取</span>
+              </div>
+              <div class="node-name">00-文件夹/业务交付规范.md</div>
+              <div class="node-sub">四大默认工作流正文：课程大纲、授课PPT、内容曝光、中文资源发布</div>
+            </div>
+            <div class="node" id="n-skillnav" data-cat="route">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-route">L3 能力路由</span>
+                <span class="rw-pill">查表选Skill</span>
+              </div>
+              <div class="node-name">00-文件夹/Skill调用导航.md</div>
+              <div class="node-sub">462 名称组速查表，指向唯一源 .skillhub/skills/ 中的单个 SKILL.md</div>
+            </div>
+            <div class="node" id="n-axioms" data-cat="route">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-route">思考层校准</span>
+                <span class="rw-pill">40条公理</span>
+              </div>
+              <div class="node-name">00-文件夹/李家贵判断公理.md</div>
+              <div class="node-sub">管思考深度与立场（A01–A40）；内容与课纲产出前先校准观点，防平庸</div>
+            </div>
+            <div class="node" id="n-writing" data-cat="route">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-route">语言层红线</span>
+                <span class="rw-pill">全文字生效</span>
+              </div>
+              <div class="node-name">00-文件夹/写作规范.md</div>
+              <div class="node-sub">反 AI 腔调十条禁令；成稿后删装饰词，与判断公理成对生效</div>
+            </div>
+            <div class="node" id="n-decision" data-cat="route">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-route">决策与资料</span>
+                <span class="rw-pill">按需触发</span>
+              </div>
+              <div class="node-name">决策与证据维护.md / 核心资料快速索引.md</div>
+              <div class="node-sub">重要决策/判断复核模板 + 课纲/PPT模块/录音库/图库快速入口</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 4: 4 Business Domains -->
+        <div class="lane">
+          <div class="lane-header">
+            <div class="lane-title">
+              <span class="lane-step" style="background:var(--c-domain)">4</span>
+              四大业务执行域 —— 真正干活的专业规范、素材库与 Skill
+            </div>
+            <div class="lane-desc">不同领域进入不同专有 .md 与素材库，互不污染</div>
+          </div>
+          <div class="nodes-row cols-4">
+            <div class="node" id="n-dom-outline" data-cat="domain">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-domain">AI 交付域</span>
+                <span class="rw-pill">工作流 01</span>
+              </div>
+              <div class="node-name">课程大纲流</div>
+              <div class="node-sub">必先定向查 01-录音知识库/ → 课程大纲-ima-lijiagui专用/SKILL.md → MD+Word</div>
+            </div>
+            <div class="node" id="n-dom-ppt" data-cat="domain">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-domain">AI 交付域</span>
+                <span class="rw-pill">工作流 02</span>
+              </div>
+              <div class="node-name">授课 PPT 流</div>
+              <div class="node-sub">强制先读 授课PPT统一生成规范.md + PPT母版.pptx + 原页模块库 + lijiagui-ppt</div>
+            </div>
+            <div class="node" id="n-dom-ip" data-cat="domain">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-domain">IP 获客域</span>
+                <span class="rw-pill">工作流 03</span>
+              </div>
+              <div class="node-name">内容曝光与 IP 流</div>
+              <div class="node-sub">IP知识库 wiki + 案例采集 + moments / 公众号 / 刘润版视频 / GEO Skill</div>
+            </div>
+            <div class="node" id="n-dom-web" data-cat="domain">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-domain">发布与咨询域</span>
+                <span class="rw-pill">工作流 04</span>
+              </div>
+              <div class="node-name">中文资源发布 / 咨询</div>
+              <div class="node-sub">github-publisher/SKILL.md → 主站子路径 + /list/；咨询沿用客户工作台</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Lane 5: Closeout & Write-back -->
+        <div class="lane">
+          <div class="lane-header">
+            <div class="lane-title">
+              <span class="lane-step" style="background:var(--c-write)">5</span>
+              收尾、记忆回写与只读体检 —— 让下次对话无缝接力且不腐化
+            </div>
+            <div class="lane-desc">“只分析、先出方案”不触发写入；正式交付后按 4 步回写，并可随时跑 Linter 体检</div>
+          </div>
+          <div class="nodes-row cols-5">
+            <div class="node" id="n-output" data-cat="write">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-write">正式交付</span>
+                <span class="rw-pill">落盘验收</span>
+              </div>
+              <div class="node-name">原项目 02-输出/</div>
+              <div class="node-sub">交付最终成果（PPT需全页渲染目检，网页需桌面/手机实显验收），保留原件</div>
+            </div>
+            <div class="node" id="n-wb-readme" data-cat="write">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-write">L2 回写</span>
+                <span class="rw-pill">覆盖更新</span>
+              </div>
+              <div class="node-name">更新项目 README / FACTS</div>
+              <div class="node-sub">写清六项交接要素：目标、决策、路径、验收证据、未完成项与下一步</div>
+            </div>
+            <div class="node" id="n-wb-log" data-cat="write">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-write">L1 + L5 回写</span>
+                <span class="rw-pill">状态+追加</span>
+              </div>
+              <div class="node-name">索引.md + 日志.md</div>
+              <div class="node-sub">索引.md 只更新当前最新状态（保持轻量）；日志.md 采用 append-only 追加</div>
+            </div>
+            <div class="node" id="n-wb-wiki" data-cat="write">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-write">跨项目沉淀</span>
+                <span class="rw-pill">增量+每日01:00</span>
+              </div>
+              <div class="node-name">AI / IP Wiki + 启动索引.md</div>
+              <div class="node-sub">按交付归AI、获客归IP沉淀摘要并链接真源；历史批次定期迁入归档页</div>
+            </div>
+            <div class="node" id="n-linter" data-cat="write">
+              <span class="step-badge"></span>
+              <div class="node-top">
+                <span class="node-tag tag-write">硬校验 Linter</span>
+                <span class="rw-pill">31 PASS / 0 FAIL</span>
+              </div>
+              <div class="node-name">00-文件夹/工作台体检.ps1</div>
+              <div class="node-sub">纯只读体检：自动查体积红线、旧路径残留、19项核心断链、降级与未验收欠账</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6-Layer Memory Strip -->
+    <div class="memory-strip">
+      <h2>附：工作台六层记忆落盘速查（来自 00-文件夹/规则.md）</h2>
+      <div class="layers-grid">
+        <div class="layer-card">
+          <div class="lv">L0 · 身份与长期事实</div>
+          <div class="lt">我是谁、服务谁</div>
+          <div class="lp">00-文件夹/李家贵数字分身/lijiagui.md</div>
+        </div>
+        <div class="layer-card">
+          <div class="lv">L1 · 系统记忆</div>
+          <div class="lt">地图、规则与规范</div>
+          <div class="lp">00-文件夹/（索引、规则、交付规范、写作规范）</div>
+        </div>
+        <div class="layer-card">
+          <div class="lv">L2 · 工作台记忆</div>
+          <div class="lt">单项目真源与进展</div>
+          <div class="lp">各项目 README / WORKBENCH / FACTS.md</div>
+        </div>
+        <div class="layer-card">
+          <div class="lv">L3 · Skill 方法库</div>
+          <div class="lt">稳定可复用能力</div>
+          <div class="lp">~/.skillhub/skills/*/SKILL.md</div>
+        </div>
+        <div class="layer-card">
+          <div class="lv">L4 · Automation</div>
+          <div class="lt">运行与去重状态</div>
+          <div class="lp">各 Automation 自身目录（不灌入 00）</div>
+        </div>
+        <div class="layer-card">
+          <div class="lv">L5 · 历史日志</div>
+          <div class="lt">重要变化时间线</div>
+          <div class="lp">00-文件夹/日志.md（append-only）</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right Inspector -->
+  <aside class="inspector" id="inspector">
+    <div class="inspector-head">
+      <div class="inspector-kicker" id="ins-cat">核心主入口</div>
+      <div class="inspector-title" id="ins-title">AGENTS.md</div>
+      <div class="inspector-path" id="ins-path">AGENTS.md</div>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-box">
+        <span>记忆层级 / 角色</span>
+        <strong id="ins-layer">入口路由层</strong>
+      </div>
+      <div class="meta-box">
+        <span>读写策略</span>
+        <strong id="ins-rw">启动必读（只读）</strong>
+      </div>
+    </div>
+
+    <div class="section-box">
+      <h3>核心职责</h3>
+      <p id="ins-desc"></p>
+    </div>
+
+    <div class="section-box">
+      <h3>关键流转要点</h3>
+      <ul id="ins-points"></ul>
+    </div>
+
+    <div class="section-box">
+      <h3>上游来源（谁指向它）</h3>
+      <div class="link-chips" id="ins-up"></div>
+    </div>
+
+    <div class="section-box">
+      <h3>下游流向（它指向谁）</h3>
+      <div class="link-chips" id="ins-down"></div>
+    </div>
+
+    <div class="rule-callout" id="ins-rule-box">
+      <strong>强制底线 / 注意事项</strong>
+      <span id="ins-rule"></span>
+    </div>
+  </aside>
+</div>
+
+<script>
+const NODES = {
+  'n-agents': {
+    cat: '多端入口 · 主入口',
+    title: 'AGENTS.md',
+    path: 'AGENTS.md',
+    layer: 'Runtime 总入口',
+    rw: '启动必读（低频维护）',
+    desc: '所有会话进入本工作台的“总前台”。它本身不记录项目流水，只干两件事：规定启动读取顺序（1→2→3→4），以及卡死必须遵守的交付底线。',
+    points: [
+      '第 1 步先读 Obsidian 启动索引.md（只读，不触发同步）',
+      '第 2 步读 lijiagui.md、索引.md、规则.md',
+      '第 3 步进入匹配的原项目 README/WORKBENCH/FACTS',
+      '第 4 步按任务读 业务交付规范.md、写作规范.md 及对应 Skill'
+    ],
+    rule: '禁止扫描整个 Workspace 或 raw；“只提方案/只分析”时不修改、不发布、不同步。'
+  },
+  'n-claude': {
+    cat: '多端入口 · 薄入口（27行）',
+    title: 'CLAUDE.md',
+    path: 'CLAUDE.md',
+    layer: 'Claude Code 入口',
+    rw: '只读启动（2026-11-29已清理）',
+    desc: '供 Claude Code 启动时自动加载的薄入口文件。2026-11-29 已清理失效的旧桌面路径和重复抄录的写作正文，统一对齐先读 Obsidian 启动索引。',
+    points: [
+      '全部相对路径以工作台根目录解析，不再出现 Desktop 旧路径',
+      '反 AI 腔调十条清单统一指向 00-文件夹/写作规范.md',
+      '保留授课 PPT 母版与渲染目检最高红线'
+    ],
+    rule: '重要变化必须写回统一 Memory Hub，避免多端规则分叉。'
+  },
+  'n-workbuddy': {
+    cat: '多端入口 · 薄入口（27行）',
+    title: 'WORKBUDDY.md',
+    path: 'WORKBUDDY.md',
+    layer: 'WorkBuddy 入口',
+    rw: '只读启动（2026-11-29已清理）',
+    desc: 'WorkBuddy 端的薄入口，承接朋友圈、口播日更自动化与部分课程能力。2026-11-29 已清除旧桌面路径与重复正文，对齐统一启动顺序。',
+    points: [
+      '朋友圈和视频口播日更保留在 WorkBuddy 端运行',
+      '统一指向根目录 授课PPT统一生成规范.md、PPT母版.pptx 与 00-文件夹/写作规范.md',
+      '与 Codex 共享 lijiagui.md 与统一 Skill Hub (.skillhub)'
+    ],
+    rule: 'WorkBuddy 原有自动化与 Memory 保留原位，不搬迁、不重写。'
+  },
+  'n-opencode': {
+    cat: '多端入口 · 薄入口（29行）',
+    title: 'OPENCODE.md',
+    path: 'OPENCODE.md',
+    layer: 'OpenCode 入口',
+    rw: '只读启动（2026-11-29已清理）',
+    desc: 'OpenCode 端的薄入口，2026-11-29 已清除旧桌面路径和重复正文，确保切换不同客户端时上下文、身份口径与工作流完全一致。',
+    points: [
+      '统一第 1 步先读 Obsidian 启动索引.md',
+      '指向 00-文件夹 统一规则、索引与写作规范',
+      '通过软连接共享 ~/.skillhub/skills/'
+    ],
+    rule: '不单独复制第二套 Skill 或个人简介。'
+  },
+  'n-obsidian': {
+    cat: '跨项目记忆 · Obsidian（33行轻量版）',
+    title: 'Codex记忆/启动索引.md',
+    path: '~/Documents/Obsidian Vault/Codex记忆/启动索引.md',
+    layer: '跨项目记忆入口',
+    rw: '启动只读 / 收尾增量',
+    desc: '跨项目长期记忆的总导航。2026-11-29 已从 141 行瘦身至 33 行（3.5KB），10 月已完成批次流水已完整归档至 启动索引_历史归档_2026-10.md。',
+    points: [
+      'AI 知识库 wiki：课程、课件、咨询方案、方法、工具与实施',
+      'IP 知识库 wiki：定位、客户、渠道、选题、公众号与短视频传播',
+      '仅保留当前仍生效的长期规则与 10 月下旬至 11 月增量，记忆规则正文见 Codex协作与记忆规则_2026-10-04_V1.md'
+    ],
+    rule: '任务开始时只读，绝不启动同步或扫描 raw；仅在核验原话冲突时才追溯 raw。'
+  },
+  'n-lijiagui': {
+    cat: '核心底座 · L0',
+    title: 'lijiagui.md',
+    path: '00-文件夹/李家贵数字分身/lijiagui.md',
+    layer: 'L0 身份与长期事实',
+    rw: '几乎只读（极少变更）',
+    desc: '唯一正式的身份与长期事实底座，回答“我在为谁工作”。包含公开简介口径、事业与目标客户、长期目标与商务合作口径。',
+    points: [
+      '对外人设：专业、实战、能落地',
+      '统一公开数据口径（18年深耕、400+天授课、50000+学员、100+企业咨询）',
+      '所有端（Codex/Claude/WorkBuddy/OpenCode）共同读取'
+    ],
+    rule: '只放半年后仍值得保留的长期事实；推断和过程信息严禁写入 L0。'
+  },
+  'n-index': {
+    cat: '核心底座 · L1（154行 / 29.8KB）',
+    title: '00-文件夹/索引.md',
+    path: '00-文件夹/索引.md',
+    layer: 'L1 当前世界地图',
+    rw: '启动必读 / 收尾更新状态',
+    desc: '工作台的“实时花名册”，回答“现在有什么、在哪里、状态是什么”。2026-11-29 已从 63.4KB / 384 行瘦身至 29.8KB / 154 行，单次可读完不被截断。',
+    points: [
+      '原 242 行历史交付流水已无损迁入 00-文件夹/历史索引归档_2026-11-29.md',
+      '记录活跃工作台、Skill、Automation、永久连接状态与近期重点',
+      '由 工作台体检.ps1 监控体积红线（阈值 <=220行 / <=42KB）'
+    ],
+    rule: '只保留当前状态，绝不把索引写成历史流水账（历史放日志.md 或定期迁入归档）。'
+  },
+  'n-rules': {
+    cat: '核心底座 · L1',
+    title: '00-文件夹/规则.md',
+    path: '00-文件夹/规则.md',
+    layer: 'L1 操作系统总纲',
+    rw: '启动必读（稳定）',
+    desc: '跨 Agent Memory Hub 的操作系统规范：定义六层记忆、任务路由与分级、文件归档结构、Skill 演化规则与安全边界。',
+    points: [
+      '收到需求按 6 步路由：简单问答 / 续作 / 默认工作流 / 建工作台 / 临时任务区 / 收尾回写',
+      '新任务默认落盘结构：00-输入 / 01-过程 / 02-输出 + README.md',
+      '明确六项长任务交接要素与安全红线'
+    ],
+    rule: '不删除原件、不无提示覆盖正式成果、未经授权不公开发布或群发。'
+  },
+  'n-project': {
+    cat: '项目真源 · L2',
+    title: 'README / WORKBENCH / FACTS.md',
+    path: '11-任务工作区/<项目>/README.md 或客户独立目录/WORKBENCH.md',
+    layer: 'L2 工作台记忆',
+    rw: '先读后写（唯一真源）',
+    desc: '具体客户、课程、咨询或内容项目的现场真源。保存该项目的目标、最新成果、客户反馈、决策依据、验收记录与下一步。',
+    points: [
+      '续作任务必须先读它，禁止另建平级目录',
+      'Obsidian wiki 项目页只存摘要并链接回这里，不复制整份状态表',
+      '复杂任务规划直接写在这里，不另建零散 MEMORY.md'
+    ],
+    rule: '客户原话、已确认事实、判断和待核验项必须严格分开。'
+  },
+  'n-delivery': {
+    cat: '规范路由 · 业务正文',
+    title: '00-文件夹/业务交付规范.md',
+    path: '00-文件夹/业务交付规范.md',
+    layer: 'L1 业务执行规范',
+    rw: '按任务读对应章节',
+    desc: '把四大高频业务的详细操作步骤从 AGENTS.md 抽离出来集中维护，避免每次对话都加载全部细节，节省上下文。',
+    points: [
+      '第 4 节：课程大纲（任务卡、录音库必查、四轮审核）',
+      '第 5 节：授课 PPT（母版优先级、高记忆策略、渲染目检门槛）',
+      '第 6 节：内容曝光引擎（朋友圈/口播/长文/GEO 共享去重）',
+      '第 6-1 节：中文资源发布（github-publisher 与 /list/ 维护）'
+    ],
+    rule: '按本次任务只读对应章节；文档内所有相对路径以工作台根目录解析。'
+  },
+  'n-skillnav': {
+    cat: '能力路由 · L3 导航',
+    title: '00-文件夹/Skill调用导航.md',
+    path: '00-文件夹/Skill调用导航.md',
+    layer: 'L3 Skill 路由表',
+    rw: '按需查表',
+    desc: '本机 462 个 Skill 名称组的“科室分诊台”。根据用户任务直接定位主入口 Skill、配合能力与边界，避免误调同名分支。',
+    points: [
+      '所有本地可维护 Skill 的唯一真源在 ~/.skillhub/skills/',
+      '明确区分授课 PPT (lijiagui-ppt) vs 引流 PPT (lijiagui-lead-ppt) vs 每日选题 PPT',
+      '明确区分案例采集 (lijiagui-case-capture) 与多平台分发 (multi-platform-publisher)'
+    ],
+    rule: '查表后只读选中的单个 SKILL.md，严禁为选 Skill 一次性载入全部正文。'
+  },
+  'n-axioms': {
+    cat: '横切校准 · 思考层（Axioms V1.0）',
+    title: '00-文件夹/李家贵判断公理.md',
+    path: '00-文件夹/李家贵判断公理.md',
+    layer: 'L1 思考层校准底座',
+    rw: '内容与课纲产出前必查（253行 / 29.9KB）',
+    desc: '2026-11-29 新建的思考层校准底座，含 7 组 40 条判断公理（A01–A40）。与 写作规范.md（管语言层）成对使用，防止“语言干净了但观点平庸”。',
+    points: [
+      '先选公理再搭提纲：按主题挑 2–4 条相关公理，对照“普通 AI 默认答法”排雷，再用“李家贵判断”定立意',
+      '高管/战略查第一、四、七组（A01–A06、A22–A28、A37–A40）；场景/ROI 查第二组；知识库/Agent/Skill 查第三组',
+      'GEO/营销查第五组（A29–A32）；内训/咨询交付查第六组（A33–A36）',
+      '先按本文件立住观点，再用 写作规范.md 删掉空话与装饰词'
+    ],
+    rule: '只做校准，不硬凑条数；一条内容讲透 1–2 条公理即可。当前为 V1.0 初稿，待李家贵逐条审定增删。'
+  },
+  'n-writing': {
+    cat: '横切约束 · 语言层（全文字生效）',
+    title: '00-文件夹/写作规范.md',
+    path: '00-文件夹/写作规范.md',
+    layer: 'L1 语言层红线',
+    rw: '产出文字必读/必检',
+    desc: '核心指令：Remove all mannered prose。与 李家贵判断公理.md 成对使用——公理立观点，本文件管语言。所有文章、方案、大纲、讲稿、备注、朋友圈和口播交付前都必须过这 10 条清单。',
+    points: [
+      '禁用套路开场（“在当今……背景下”）与空洞词（赋能、抓手、闭环、重塑）',
+      '禁用模糊归因（“研究表明”），用具体事实、数字、人名、时间替代形容词',
+      '交付前逐句问“删掉会损失什么”，答不上来就整句删'
+    ],
+    rule: '无条件适用于工作台内所有中文/英文文字产出。'
+  },
+  'n-decision': {
+    cat: '专项维护与素材导航',
+    title: '决策与证据维护.md / 核心资料快速索引.md',
+    path: '00-文件夹/决策与证据维护.md & 根目录/核心资料快速索引.md',
+    layer: 'L1 专项规范 & 索引',
+    rw: '按需读取',
+    desc: '两个高频辅助入口：前者规范重要决策、判断复核与交付证据的轻量模板；后者按“我要找什么”直达大纲、PPT模块、微信发言、图片视频与录音库。',
+    points: [
+      '决策模板含记录 ID、选项取舍、支持证据、反证、复核条件与替代关系',
+      '核心资料索引直达 21 个有效资产入口，避免盲目搜索磁盘'
+    ],
+    rule: '简单问答不套决策表；记录来源只能证明“有这份材料”，不能自动证明主张成立。'
+  },
+  'n-dom-outline': {
+    cat: '业务执行域 · 工作流 01',
+    title: '课程大纲流',
+    path: '业务交付规范.md(第4节) + 01-录音知识库/ + 课程大纲-ima-lijiagui专用/SKILL.md',
+    layer: 'AI 交付域',
+    rw: '读素材 → 产出 MD+Word',
+    desc: '处理客户培训需求、内训、公开课与培训方案的标准化生产线。',
+    points: [
+      '强制先在 01-录音知识库/ 定向检索相关录音原文并记录文件名/ID',
+      '默认调用 课程大纲-ima-lijiagui专用（明确要求 WorkBuddy 版时走 course-outline-ima）',
+      '输出任务卡、需求-模块映射、学习路径、高记忆点，保留 Markdown 与模板 Word'
+    ],
+    rule: '录音库未命中必须如实记录“本次未发现相关录音上下文”；IMA 不可用不得假装成功。'
+  },
+  'n-dom-ppt': {
+    cat: '业务执行域 · 工作流 02',
+    title: '授课 PPT 流',
+    path: '根目录/授课PPT统一生成规范.md + PPT母版.pptx + 高记忆文档策略.txt + lijiagui-ppt',
+    layer: 'AI 交付域（最高铁律）',
+    rw: '先复用原页 → 补缺 → 全页渲染目检',
+    desc: '所有授课 PPT 生成、刷新、重做、美化的强制流水线。',
+    points: [
+      '动手前必须完整读取根目录 授课PPT统一生成规范.md',
+      '母版优先级：本次新母版 > 客户指定母版 > 根目录 PPT母版.pptx',
+      '先从 原页PPT模块库 组装成熟页面，真实缺口才按母版与高记忆策略新增',
+      '调用 lijiagui-ppt 统一版式，复用大纲阶段的录音映射'
+    ],
+    rule: '必须经 PowerPoint 全页渲染并逐页视觉目检，按第九节清单验收；无法渲染必须明示“未完成视觉验收”。'
+  },
+  'n-dom-ip': {
+    cat: '业务执行域 · 工作流 03',
+    title: '内容曝光与 IP 流',
+    path: 'IP知识库 wiki + 业务交付规范.md(第6节) + moments / 公众号 / 视频 / 案例采集 Skill',
+    layer: 'IP 获客域',
+    rw: '共享事实 → 查重 → 分渠道产出',
+    desc: '覆盖朋友圈、公众号、短视频（原版/刘润版/电影版）、GEO 与课后案例采集，所有渠道共享同一套真实工作台事实。',
+    points: [
+      '课后复盘/客户故事先走 lijiagui-case-capture 区分课堂实践、阶段成果与客户成效',
+      '朋友圈走 moments-lijiagui；深度公众号走 baoyu-post-to-wechat-deep',
+      '跨平台分发走 multi-platform-publisher + yixiaoer（每日每平台最多 10 条，风控停机）'
+    ],
+    rule: '即使主题是 AI，只要目的是获客传播，记忆归 IP 知识库；无真实素材禁止虚构填数。'
+  },
+  'n-dom-web': {
+    cat: '业务执行域 · 工作流 04',
+    title: '中文资源发布 / 咨询交付',
+    path: 'github-publisher/SKILL.md + 主站 /list/ + 客户咨询工作台',
+    layer: '发布与咨询域',
+    rw: '去隐私 → 发布 → 实显验收',
+    desc: '处理独立的中文资源/提示词/练习页发布到 GitHub Pages 或飞书妙搭，以及企业 AI 咨询方案交付。',
+    points: [
+      '独立提交的来源链接/文件默认触发 github-publisher，自动中文化并收录 /list/',
+      '飞书妙搭 HTML 默认公开访问（除非用户要求限制）',
+      '咨询方案沿用原客户工作台，区分顾问共创与客户内部责任边界'
+    ],
+    rule: '公开页必须去除隐私、本机路径与后台制作说明，并验证桌面/手机实际显示与交互。'
+  },
+  'n-output': {
+    cat: '收尾闭环 · 成果落盘',
+    title: '原项目 02-输出/',
+    path: '原项目目录/02-输出/ 或 11-任务工作区/YYYY-MM-DD_任务简称/02-输出/',
+    layer: '交付物落盘',
+    rw: '只新增版本，不覆盖原件',
+    desc: '所有可直接交付给客户或对外使用的最终文件统一落盘位置。',
+    points: [
+      '原件放 00-输入/，临时脚本和中间稿放 01-过程/，最终交付物放 02-输出/',
+      '同名不同内容用日期或版本号区分（如 V1.0 / V1.1）',
+      '上传、草稿、定时、发表状态分别凭真实证据记录'
+    ],
+    rule: '不能把计划当执行、把生成当验收、把打包当上线。'
+  },
+  'n-wb-readme': {
+    cat: '收尾闭环 · L2 更新',
+    title: '更新项目 README / FACTS',
+    path: '当前项目 README.md / WORKBENCH.md / FACTS.md',
+    layer: 'L2 真源回写',
+    rw: '增量更新',
+    desc: '任务结束或换会话前，把本次真实产出、决策依据与验收结果写回项目真源，确保下次续作零信息损耗。',
+    points: [
+      '六项必备交接要素：目标与授权、已确认决策、成果路径、验证证据、未完成与阻塞、下一步',
+      '大纲/PPT/练习页修改后同步核对一致性'
+    ],
+    rule: '只写已验证事实，未做的测试或人工试听必须明确标出。'
+  },
+  'n-wb-log': {
+    cat: '收尾闭环 · L1 + L5 更新',
+    title: '00-文件夹/索引.md + 日志.md',
+    path: '00-文件夹/索引.md & 00-文件夹/日志.md',
+    layer: 'L1 状态 + L5 历史',
+    rw: '索引覆写状态 / 日志仅追加',
+    desc: '同步更新全局工作台地图的最新状态，并在日志中留下一条客观的时间线记录。',
+    points: [
+      '索引.md：更新该项目的“状态、当前目标、下一步”',
+      '日志.md：append-only 追加日期、变化与关键路径',
+      '顺便判断是否需要把重复流程固化或升级为 Skill'
+    ],
+    rule: '日志只留关键证据与路径，不写流水账，不存敏感密钥。'
+  },
+  'n-wb-wiki': {
+    cat: '收尾闭环 · 跨项目沉淀',
+    title: 'AI / IP 知识库 Wiki + 启动索引.md',
+    path: '~/Documents/Obsidian Vault/李家贵AI知识库|IP知识库/wiki/',
+    layer: '跨项目长期记忆',
+    rw: '收尾增量 + 每日 01:00 复盘',
+    desc: '把具有跨项目价值的长期规划、方法论、偏好、纠正意见与重要交付摘要沉淀到 Obsidian，形成下次任务的起点，完成闭环。',
+    points: [
+      '交付沉淀进 AI 知识库 wiki，获客沉淀进 IP 知识库 wiki；混合项目拆条目互链',
+      '同步登记分库 记忆入口.md 与 Codex记忆/启动索引.md',
+      '每日 01:00 由 obsidian 自动化做前一自然日复盘查重'
+    ],
+    rule: 'wiki 项目页只写带日期的摘要并链接原真源；新写内容须回读核验后才报完成。'
+  },
+  'n-linter': {
+    cat: '系统守护 · 只读硬校验',
+    title: '00-文件夹/工作台体检.ps1',
+    path: '00-文件夹/工作台体检.ps1',
+    layer: '防腐化 Linter',
+    rw: '纯只读巡检（随时可跑）',
+    desc: '2026-11-29 新增的机器级硬校验脚本，弥补“光靠 AI 自觉守纪律容易熵增”的短板。兼容 Windows PowerShell 5.1 / 7，最新实跑 31 PASS / 2 WARN / 0 FAIL。',
+    points: [
+      '核验 19 个核心入口与长期资产是否存在（防断链）',
+      '监控 AGENTS / 薄入口 / 索引.md / 启动索引.md 的行数与 KB 红线（防膨胀截断）',
+      '扫描核心规则文件是否残留失效的旧桌面路径（Desktop\\李家贵个人工作台）',
+      '汇总索引中的 DEGRADED / 待配置项，以及未验收欠账提醒'
+    ],
+    rule: '纯只读，不修改任何文件；运行命令：powershell -ExecutionPolicy Bypass -File .\\00-文件夹\\工作台体检.ps1'
+  }
+};
+
+// Directed edges: [from, to, type, scenarios]
+const EDGES = [
+  // Entry -> Boot
+  { from: 'n-agents', to: 'n-obsidian', color: '#3b5bdb', scenarios: ['all','boot','outline','ppt','ip'] },
+  { from: 'n-agents', to: 'n-lijiagui', color: '#3b5bdb', scenarios: ['all','boot','outline','ppt','ip'] },
+  { from: 'n-agents', to: 'n-index', color: '#3b5bdb', scenarios: ['all','boot','outline','ppt','ip'] },
+  { from: 'n-agents', to: 'n-rules', color: '#3b5bdb', scenarios: ['all','boot'] },
+  { from: 'n-claude', to: 'n-lijiagui', color: '#868e96', dashed: true, scenarios: ['all'] },
+  { from: 'n-workbuddy', to: 'n-index', color: '#868e96', dashed: true, scenarios: ['all'] },
+  { from: 'n-opencode', to: 'n-rules', color: '#868e96', dashed: true, scenarios: ['all'] },
+
+  // Boot -> Route & Project
+  { from: 'n-obsidian', to: 'n-project', color: '#7048e8', scenarios: ['all','boot','ip'] },
+  { from: 'n-index', to: 'n-project', color: '#0c8599', scenarios: ['all','boot','outline','ppt','ip'] },
+  { from: 'n-rules', to: 'n-delivery', color: '#0c8599', scenarios: ['all','boot','outline','ppt','ip'] },
+  { from: 'n-rules', to: 'n-skillnav', color: '#0c8599', scenarios: ['all','outline','ppt','ip'] },
+  { from: 'n-lijiagui', to: 'n-axioms', color: '#0c8599', scenarios: ['all','boot','outline','ppt','ip'] },
+  { from: 'n-lijiagui', to: 'n-writing', color: '#0c8599', dashed: true, scenarios: ['all','outline','ppt','ip'] },
+  { from: 'n-rules', to: 'n-decision', color: '#0c8599', dashed: true, scenarios: ['all','outline','ppt'] },
+
+  // Route -> Domains
+  { from: 'n-project', to: 'n-dom-outline', color: '#d9480f', scenarios: ['all','outline'] },
+  { from: 'n-delivery', to: 'n-dom-outline', color: '#d9480f', scenarios: ['all','outline'] },
+  { from: 'n-skillnav', to: 'n-dom-outline', color: '#d9480f', scenarios: ['all','outline'] },
+  { from: 'n-axioms', to: 'n-dom-outline', color: '#d9480f', scenarios: ['all','outline'] },
+  { from: 'n-writing', to: 'n-dom-outline', color: '#d9480f', dashed: true, scenarios: ['all','outline'] },
+
+  { from: 'n-project', to: 'n-dom-ppt', color: '#d9480f', scenarios: ['all','ppt'] },
+  { from: 'n-delivery', to: 'n-dom-ppt', color: '#d9480f', scenarios: ['all','ppt'] },
+  { from: 'n-skillnav', to: 'n-dom-ppt', color: '#d9480f', scenarios: ['all','ppt'] },
+  { from: 'n-axioms', to: 'n-dom-ppt', color: '#d9480f', dashed: true, scenarios: ['all','ppt'] },
+  { from: 'n-decision', to: 'n-dom-ppt', color: '#d9480f', dashed: true, scenarios: ['all','ppt'] },
+
+  { from: 'n-obsidian', to: 'n-dom-ip', color: '#7048e8', dashed: true, scenarios: ['all','ip'] },
+  { from: 'n-delivery', to: 'n-dom-ip', color: '#d9480f', scenarios: ['all','ip'] },
+  { from: 'n-skillnav', to: 'n-dom-ip', color: '#d9480f', scenarios: ['all','ip'] },
+  { from: 'n-axioms', to: 'n-dom-ip', color: '#d9480f', scenarios: ['all','ip'] },
+  { from: 'n-writing', to: 'n-dom-ip', color: '#d9480f', scenarios: ['all','ip'] },
+
+  { from: 'n-delivery', to: 'n-dom-web', color: '#d9480f', scenarios: ['all'] },
+  { from: 'n-skillnav', to: 'n-dom-web', color: '#d9480f', scenarios: ['all'] },
+
+  // Domains -> Closeout
+  { from: 'n-dom-outline', to: 'n-output', color: '#2b8a3e', scenarios: ['all','outline','close'] },
+  { from: 'n-dom-ppt', to: 'n-output', color: '#2b8a3e', scenarios: ['all','ppt','close'] },
+  { from: 'n-dom-ip', to: 'n-output', color: '#2b8a3e', scenarios: ['all','ip','close'] },
+  { from: 'n-dom-web', to: 'n-output', color: '#2b8a3e', scenarios: ['all','close'] },
+
+  // Closeout chain
+  { from: 'n-output', to: 'n-wb-readme', color: '#c2255c', scenarios: ['all','outline','ppt','ip','close'] },
+  { from: 'n-wb-readme', to: 'n-wb-log', color: '#c2255c', scenarios: ['all','outline','ppt','ip','close'] },
+  { from: 'n-wb-log', to: 'n-wb-wiki', color: '#c2255c', scenarios: ['all','outline','ppt','ip','close'] },
+  { from: 'n-wb-wiki', to: 'n-linter', color: '#c2255c', dashed: true, scenarios: ['all','close','lint'] }
+];
+
+const SCENARIOS = {
+  all: {
+    banner: '<strong>全景架构模式：</strong>多端从 <code>AGENTS.md</code>（或薄入口）进来 → 渐进读取跨项目 Wiki 与 00-文件夹底座 → 按任务路由到规范与 Skill → 执行交付并 4 步回写闭环。',
+    nodes: Object.keys(NODES),
+    steps: {}
+  },
+  boot: {
+    banner: '<strong>① 启动读取顺序（只读）：</strong>进入工作台先读 <code>AGENTS.md</code> → <code>启动索引.md</code>（不触发同步）→ <code>lijiagui.md / 索引.md / 规则.md</code> → 定位原项目 <code>README.md</code> → 按需读 <code>业务交付规范.md</code>、<code>李家贵判断公理.md</code> 与 <code>写作规范.md</code>。',
+    nodes: ['n-agents','n-obsidian','n-lijiagui','n-index','n-rules','n-project','n-delivery','n-axioms'],
+    steps: {
+      'n-agents': '入口',
+      'n-obsidian': '第 1 步',
+      'n-lijiagui': '第 2a 步',
+      'n-index': '第 2b 步',
+      'n-rules': '第 2c 步',
+      'n-project': '第 3 步',
+      'n-delivery': '第 4a 步',
+      'n-axioms': '第 4b 步'
+    }
+  },
+  outline: {
+    banner: '<strong>② 做课程大纲流转：</strong>从 <code>AGENTS.md</code> 启动 → 定位原客户项目与 <code>业务交付规范.md</code>(第4节) → 先按 <code>李家贵判断公理.md</code> 校准观点 → 必查 <code>01-录音知识库/</code> 并调大纲 Skill → 过 <code>写作规范.md</code> → 输出 MD+Word 并回写闭环。',
+    nodes: ['n-agents','n-obsidian','n-lijiagui','n-index','n-rules','n-project','n-delivery','n-skillnav','n-axioms','n-writing','n-decision','n-dom-outline','n-output','n-wb-readme','n-wb-log','n-wb-wiki'],
+    steps: {
+      'n-agents': '1. 入口',
+      'n-project': '2. 查原客户',
+      'n-axioms': '3. 校准观点',
+      'n-dom-outline': '4. 查录音+生成',
+      'n-output': '5. 交付MD/Word'
+    }
+  },
+  ppt: {
+    banner: '<strong>③ 做授课 PPT 流转（最高铁律）：</strong>进入原项目复用大纲与录音映射 → 按 <code>李家贵判断公理.md</code> 立住每页判断 → <strong>强制完整读取根目录 <code>授课PPT统一生成规范.md</code></strong> → 查原页模块库并套 <code>PPT母版.pptx</code> + <code>lijiagui-ppt</code> → PowerPoint 全页渲染目检。',
+    nodes: ['n-agents','n-obsidian','n-lijiagui','n-index','n-rules','n-project','n-delivery','n-skillnav','n-axioms','n-writing','n-decision','n-dom-ppt','n-output','n-wb-readme','n-wb-log','n-wb-wiki'],
+    steps: {
+      'n-agents': '1. 入口',
+      'n-project': '2. 进原课目录',
+      'n-axioms': '3. 公理定立意',
+      'n-dom-ppt': '4. 规范+母版+渲染',
+      'n-output': '5. 目检验收交付'
+    }
+  },
+  ip: {
+    banner: '<strong>④ 做 IP 内容 / 获客流转：</strong>从 <code>启动索引.md</code> 进 <strong>IP 知识库 wiki</strong> → 先按 <code>李家贵判断公理.md</code>（思考层）挑 2–4 条定立意排雷 → 查 <code>Skill调用导航.md</code> 选朋友圈/公众号/视频 Skill → 成稿过 <code>写作规范.md</code>（语言层）→ 沉淀到 IP Wiki。',
+    nodes: ['n-agents','n-obsidian','n-lijiagui','n-index','n-rules','n-project','n-delivery','n-skillnav','n-axioms','n-writing','n-dom-ip','n-output','n-wb-readme','n-wb-log','n-wb-wiki'],
+    steps: {
+      'n-agents': '1. 入口',
+      'n-obsidian': '2. 进IP知识库',
+      'n-axioms': '3. 思考层立意',
+      'n-writing': '4. 语言层去AI味',
+      'n-dom-ip': '5. 查重产出'
+    }
+  },
+  close: {
+    banner: '<strong>⑤ 任务收尾与记忆回写闭环：</strong>正式交付物先入 <code>02-输出/</code> → 更新原项目 <code>README/FACTS</code> → 更新 <code>索引.md</code> 当前状态并追加 <code>日志.md</code> → 增量沉淀到 <code>AI / IP Wiki</code> → 可随时跑 <code>工作台体检.ps1</code> 防止体系腐化。',
+    nodes: ['n-dom-outline','n-dom-ppt','n-dom-ip','n-dom-web','n-output','n-wb-readme','n-wb-log','n-wb-wiki','n-linter'],
+    steps: {
+      'n-output': '第 1 步 落盘',
+      'n-wb-readme': '第 2 步 写真源',
+      'n-wb-log': '第 3 步 索引+日志',
+      'n-wb-wiki': '第 4 步 沉淀Wiki',
+      'n-linter': '第 5 步 只读体检'
+    }
+  },
+  lint: {
+    banner: '<strong>⑥ 只读体检与防腐化（2026-11-29新增）：</strong><code>工作台体检.ps1</code> 定期只读扫描四大入口、<code>启动索引.md</code>、<code>索引.md</code>、<code>规则.md</code>、<code>业务交付规范.md</code> 等 19 项核心文件，实测 <strong>31 PASS / 2 WARN / 0 FAIL</strong>。',
+    nodes: ['n-agents','n-claude','n-workbuddy','n-opencode','n-obsidian','n-lijiagui','n-index','n-rules','n-delivery','n-skillnav','n-writing','n-decision','n-wb-log','n-wb-wiki','n-linter'],
+    steps: {
+      'n-linter': '体检引擎',
+      'n-index': '体积达标',
+      'n-obsidian': '体积达标',
+      'n-claude': '0旧路径',
+      'n-workbuddy': '0旧路径',
+      'n-opencode': '0旧路径'
+    }
+  }
+};
+
+let currentScenario = 'all';
+let selectedNodeId = 'n-agents';
+
+function drawEdges() {
+  const svg = document.getElementById('flow-svg');
+  const board = document.getElementById('board');
+  const bRect = board.getBoundingClientRect();
+  svg.setAttribute('viewBox', `0 0 ${board.scrollWidth} ${board.scrollHeight}`);
+  svg.innerHTML = '';
+
+  // Defs for arrowheads
+  const defs = document.createElementNS('http://www.w3.org/2000/svg', 'defs');
+  const colors = ['#3b5bdb', '#7048e8', '#0c8599', '#d9480f', '#2b8a3e', '#c2255c', '#868e96', '#b8c4d9'];
+  colors.forEach(c => {
+    const id = 'arrow-' + c.replace('#', '');
+    const marker = document.createElementNS('http://www.w3.org/2000/svg', 'marker');
+    marker.setAttribute('id', id);
+    marker.setAttribute('viewBox', '0 0 10 10');
+    marker.setAttribute('refX', '8');
+    marker.setAttribute('refY', '5');
+    marker.setAttribute('markerWidth', '6');
+    marker.setAttribute('markerHeight', '6');
+    marker.setAttribute('orient', 'auto-start-reverse');
+    const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    p.setAttribute('d', 'M 0 1.5 L 8.5 5 L 0 8.5 z');
+    p.setAttribute('fill', c);
+    marker.appendChild(p);
+    defs.appendChild(marker);
+  });
+  svg.appendChild(defs);
+
+  const isScenarioAll = currentScenario === 'all';
+
+  EDGES.forEach(edge => {
+    const fromEl = document.getElementById(edge.from);
+    const toEl = document.getElementById(edge.to);
+    if (!fromEl || !toEl) return;
+
+    const r1 = fromEl.getBoundingClientRect();
+    const r2 = toEl.getBoundingClientRect();
+
+    const sameRow = Math.abs(r1.top - r2.top) < 40;
+    let x1, y1, x2, y2, d;
+
+    if (sameRow) {
+      // Horizontal connection (e.g., Closeout chain)
+      x1 = r1.right - bRect.left;
+      y1 = r1.top + r1.height / 2 - bRect.top;
+      x2 = r2.left - bRect.left - 3;
+      y2 = r2.top + r2.height / 2 - bRect.top;
+      const mx = (x1 + x2) / 2;
+      d = `M ${x1} ${y1} C ${mx} ${y1}, ${mx} ${y2}, ${x2} ${y2}`;
+    } else {
+      // Vertical top-to-bottom connection
+      x1 = r1.left + r1.width / 2 - bRect.left;
+      y1 = r1.bottom - bRect.top;
+      x2 = r2.left + r2.width / 2 - bRect.left;
+      y2 = r2.top - bRect.top - 3;
+      const dy = Math.max(26, (y2 - y1) * 0.48);
+      d = `M ${x1} ${y1} C ${x1} ${y1 + dy}, ${x2} ${y2 - dy}, ${x2} ${y2}`;
+    }
+
+    const activeInScenario = edge.scenarios.includes(currentScenario);
+    const touchesSelected = (edge.from === selectedNodeId || edge.to === selectedNodeId);
+
+    const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    path.setAttribute('d', d);
+
+    let cls = 'flow-path';
+    let strokeColor = '#b8c4d9';
+
+    if (!isScenarioAll) {
+      if (activeInScenario) {
+        cls += ' active';
+        strokeColor = edge.color;
+      } else {
+        cls += ' dimmed';
+      }
+    } else {
+      if (edge.dashed) cls += ' dashed';
+      if (touchesSelected) {
+        cls += ' active';
+        strokeColor = edge.color;
+      } else {
+        strokeColor = '#c5d0e2';
+      }
+    }
+
+    path.setAttribute('class', cls);
+    path.style.stroke = strokeColor;
+    path.setAttribute('marker-end', `url(#arrow-${strokeColor.replace('#', '')})`);
+    svg.appendChild(path);
+  });
+}
+
+function applyScenario(key) {
+  currentScenario = key;
+  const sc = SCENARIOS[key];
+  document.getElementById('scenario-banner').innerHTML = `<div>${sc.banner}</div>`;
+
+  document.querySelectorAll('.scenario-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.scenario === key);
+  });
+
+  document.querySelectorAll('.node').forEach(el => {
+    const id = el.id;
+    const inSc = sc.nodes.includes(id);
+    el.classList.remove('dimmed', 'highlighted', 'show-step');
+    if (key !== 'all') {
+      el.classList.add(inSc ? 'highlighted' : 'dimmed');
+    }
+    const badge = el.querySelector('.step-badge');
+    if (sc.steps && sc.steps[id]) {
+      badge.textContent = sc.steps[id];
+      el.classList.add('show-step');
+    } else {
+      badge.textContent = '';
+    }
+  });
+
+  drawEdges();
+}
+
+function selectNode(id) {
+  if (!NODES[id]) return;
+  selectedNodeId = id;
+
+  document.querySelectorAll('.node').forEach(el => {
+    el.classList.toggle('selected', el.id === id);
+  });
+
+  const data = NODES[id];
+  document.getElementById('ins-cat').textContent = data.cat;
+  document.getElementById('ins-title').textContent = data.title;
+  document.getElementById('ins-path').textContent = data.path;
+  document.getElementById('ins-layer').textContent = data.layer;
+  document.getElementById('ins-rw').textContent = data.rw;
+  document.getElementById('ins-desc').textContent = data.desc;
+  document.getElementById('ins-rule').textContent = data.rule;
+
+  const ul = document.getElementById('ins-points');
+  ul.innerHTML = '';
+  data.points.forEach(pt => {
+    const li = document.createElement('li');
+    li.textContent = pt;
+    ul.appendChild(li);
+  });
+
+  // Upstream & Downstream chips
+  const upIds = [...new Set(EDGES.filter(e => e.to === id).map(e => e.from))];
+  const downIds = [...new Set(EDGES.filter(e => e.from === id).map(e => e.to))];
+
+  const renderChips = (containerId, ids, emptyText) => {
+    const wrap = document.getElementById(containerId);
+    wrap.innerHTML = '';
+    if (ids.length === 0) {
+      wrap.innerHTML = `<span style="font-size:12px;color:#8290a8">${emptyText}</span>`;
+      return;
+    }
+    ids.forEach(targetId => {
+      const chip = document.createElement('button');
+      chip.className = 'chip';
+      chip.textContent = NODES[targetId].title;
+      chip.onclick = () => selectNode(targetId);
+      wrap.appendChild(chip);
+    });
+  };
+
+  renderChips('ins-up', upIds, '用户对话直接触发 / 最上游入口');
+  renderChips('ins-down', downIds, '回流至下次会话的「启动索引.md」');
+
+  drawEdges();
+}
+
+// Init events
+document.querySelectorAll('.node').forEach(el => {
+  el.addEventListener('click', () => selectNode(el.id));
+});
+
+document.querySelectorAll('.scenario-btn').forEach(btn => {
+  btn.addEventListener('click', () => applyScenario(btn.dataset.scenario));
+});
+
+window.addEventListener('resize', () => {
+  requestAnimationFrame(drawEdges);
+});
+
+// Initial render
+selectNode('n-agents');
+applyScenario('all');
+setTimeout(drawEdges, 80);
+</script>
+</body>
+</html>

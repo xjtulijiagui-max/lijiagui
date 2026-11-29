@@ -1,0 +1,31 @@
+{
+  "id": "workbench-md-flow",
+  "title": "个人工作台 Markdown 流转全景图｜六层记忆架构与启动路由",
+  "shortTitle": "工作台 MD 流转全景图",
+  "category": "通用方法与沙盘",
+  "description": "用一张可交互架构图讲清个人 AI 工作台的 .md 文件如何流转：多端入口（AGENTS.md、CLAUDE.md、WORKBUDDY.md、OPENCODE.md）→ 渐进式启动加载（Obsidian 启动索引、L0 身份底座、L1 索引与规则）→ 规范与 Skill 路由 → 四大业务执行域（课程大纲、授课 PPT、内容曝光、资源发布）→ 收尾回写（L2 项目真源、索引与 append-only 日志、跨项目 Wiki）→ 只读 Linter 体检防腐化。含 6 个流转场景模拟与六层记忆落盘速查表，适合搭建个人或团队级知识工作台时对照参考。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/workbench-md-flow/",
+  "path": "workbench-md-flow/",
+  "tags": [
+    "工作台",
+    "记忆",
+    "Memory Hub",
+    "六层记忆",
+    "Markdown",
+    "知识管理",
+    "渐进式加载",
+    "任务路由",
+    "Skill",
+    "AGENTS.md",
+    "Agent 协作",
+    "工作台体检",
+    "架构图"
+  ],
+  "type": "方法论",
+  "client": "通用",
+  "status": "正常",
+  "featured": true,
+  "updated": "2026-11-29",
+  "source": "李家贵个人工作台 00-文件夹/工作台MD流转全景图.html（2026-11-29 生成，本机绝对路径已脱敏）",
+  "order": 1060
+}
