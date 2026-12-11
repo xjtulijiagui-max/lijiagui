@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="特发信息（000070.SZ）产品格局与市场竞争格局专题分析：四大业务板块、产品矩阵、全球光纤五强、国内集采格局与竞争坐标研判。">
+  <title>特发信息产品格局与市场竞争格局分析 · 专题</title>
+  <style>
+    :root{
+      color-scheme: dark;
+      --surface-primary:#08090a;
+      --surface-secondary:#0f1011;
+      --surface-elevated:#191a1b;
+      --surface-inset:#111316;
+      --text-primary:#f7f8f8;
+      --text-secondary:#d0d6e0;
+      --text-muted:#8a8f98;
+      --border-subtle:rgba(255,255,255,0.06);
+      --border-standard:rgba(255,255,255,0.10);
+      --accent-primary:#7170ff;
+      --accent-hover:#8585ff;
+      --accent-teal:#2dd4bf;
+      --accent-amber:#f7b955;
+      --accent-blue:#5b9dff;
+      --status-error:#ff7979;
+      --radius-card:10px;
+      --radius-control:7px;
+      --sp1:4px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:20px;--sp6:24px;--sp8:32px;--sp10:40px;--sp12:48px;--sp16:64px;
+      --font-sans:"Microsoft YaHei","PingFang SC",system-ui,-apple-system,"Segoe UI",sans-serif;
+      --font-mono:"Cascadia Mono",Consolas,monospace;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 500px at 80% -5%, rgba(113,112,255,0.10), transparent 60%),
+        linear-gradient(180deg, rgba(113,112,255,0.06), transparent 380px),
+        var(--surface-primary);
+      color:var(--text-primary);
+      font-family:var(--font-sans);
+      font-size:16px;line-height:1.7;
+      -webkit-font-smoothing:antialiased;
+    }
+    a{color:inherit;text-decoration:none;overflow-wrap:anywhere}
+    h1,h2,h3,h4,p{margin:0}
+    .shell{width:min(100%,1480px);margin:0 auto;padding:var(--sp6);display:grid;grid-template-columns:288px minmax(0,1fr);gap:var(--sp6)}
+    /* ---------- 左侧目录 ---------- */
+    .rail{position:sticky;top:var(--sp6);align-self:start;max-height:calc(100dvh - 48px);overflow-y:auto;
+      border:1px solid var(--border-subtle);border-radius:var(--radius-card);background:rgba(15,16,17,0.6);
+      padding:var(--sp3)}
+    .rail-title{padding:var(--sp2) var(--sp2) var(--sp3);border-bottom:1px solid var(--border-subtle);margin-bottom:var(--sp3)}
+    .rail-title strong{display:block;font-size:15px;line-height:1.45;font-weight:700}
+    .rail-title span{color:var(--text-muted);display:block;margin-top:var(--sp1);font-size:12px}
+    .nav-list{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+    .nav-item{display:grid;grid-template-columns:32px 1fr;align-items:center;gap:var(--sp2);
+      min-height:40px;padding:6px 10px;border-radius:var(--radius-control);
+      border:1px solid transparent;color:var(--text-secondary);font-size:13.5px;transition:all .16s ease}
+    .nav-item:hover{background:rgba(255,255,255,0.035);border-color:var(--border-subtle);transform:translateX(2px);color:var(--text-primary)}
+    .nav-item.active{background:rgba(113,112,255,0.12);border-color:rgba(113,112,255,0.35);color:var(--text-primary)}
+    .nav-index{font-family:var(--font-mono);font-size:11px;color:var(--accent-primary);opacity:.9}
+    .rail-note{margin-top:var(--sp3);padding:var(--sp3);border:1px solid var(--border-subtle);border-radius:var(--radius-control);
+      background:var(--surface-inset);font-size:12px;color:var(--text-muted);line-height:1.65}
+    .rail-note b{color:var(--text-secondary)}
+    /* ---------- 主内容 ---------- */
+    main{min-width:0;display:grid;gap:var(--sp6)}
+    .hero,.section{min-width:0}
+    .hero,.section{border:1px solid var(--border-subtle);border-radius:var(--radius-card);
+      background:rgba(15,16,17,0.76);padding:clamp(24px,3.4vw,40px);scroll-margin-top:24px}
+    .kicker{display:inline-flex;align-items:center;min-height:28px;padding:0 12px;border-radius:999px;
+      border:1px solid rgba(113,112,255,0.4);background:rgba(113,112,255,0.1);
+      color:var(--accent-hover);font-size:12.5px;font-weight:600;letter-spacing:.02em}
+    .hero h1{font-size:clamp(26px,3.4vw,40px);line-height:1.2;font-weight:800;margin:14px 0 12px;letter-spacing:-.01em}
+    .hero h1 .grad{background:linear-gradient(90deg,#8b8bff,#2dd4bf);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--text-secondary);font-size:16.5px;max-width:760px;margin-bottom:var(--sp5)}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:var(--sp3)}
+    .btn{border:1px solid var(--border-standard);border-radius:var(--radius-control);min-height:42px;padding:0 18px;
+      display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,0.04);color:var(--text-primary);
+      font-size:14px;font-weight:600;cursor:pointer;transition:all .16s ease;text-decoration:none}
+    .btn:hover{transform:translateY(-1px);border-color:rgba(113,112,255,0.65);background:rgba(113,112,255,0.14)}
+    .btn.primary{background:var(--accent-primary);border-color:var(--accent-primary);color:#fff}
+    .btn.primary:hover{background:var(--accent-hover)}
+    .hero-meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:var(--sp5);padding-top:var(--sp4);
+      border-top:1px solid var(--border-subtle);font-size:12.5px;color:var(--text-muted)}
+    .tag{display:inline-flex;align-items:center;gap:6px;min-height:24px;padding:0 10px;border-radius:999px;
+      font-size:11.5px;font-weight:600;border:1px solid var(--border-standard)}
+    .tag.fact{color:#7fd7c9;border-color:rgba(45,212,191,0.4);background:rgba(45,212,191,0.08)}
+    .tag.judge{color:#f7c878;border-color:rgba(247,185,85,0.4);background:rgba(247,185,85,0.08)}
+    /* 章节头 */
+    .section-head{max-width:840px;margin-bottom:var(--sp5)}
+    .section-head h2{font-size:clamp(20px,2.4vw,26px);font-weight:750;line-height:1.35;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+    .section-head h2 .num{font-family:var(--font-mono);font-size:14px;color:var(--accent-primary);font-weight:700;
+      border:1px solid rgba(113,112,255,0.35);border-radius:6px;padding:2px 8px;background:rgba(113,112,255,0.1)}
+    .section-head p{color:var(--text-secondary);margin-top:10px;font-size:14.5px}
+    /* KPI 卡 */
+    .kpi-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp3)}
+    .kpi{border:1px solid var(--border-subtle);border-radius:var(--radius-card);background:var(--surface-inset);padding:18px 18px 16px}
+    .kpi .v{font-size:26px;font-weight:800;letter-spacing:-.01em;color:var(--text-primary)}
+    .kpi .v small{font-size:14px;font-weight:600;color:var(--accent-blue)}
+    .kpi .l{font-size:12px;color:var(--text-muted);margin-top:4px;line-height:1.5}
+    .kpi .v .up{color:#5ad2b0}
+    /* 图表通用 */
+    .chart-wrap{border:1px solid var(--border-subtle);border-radius:var(--radius-card);background:var(--surface-inset);padding:20px}
+    .chart-title{font-size:13px;font-weight:700;color:var(--text-secondary);margin-bottom:16px;display:flex;justify-content:space-between;align-items:baseline}
+    .chart-title .u{font-size:11px;color:var(--text-muted);font-weight:500}
+    /* 纵向柱状（营收） */
+    .col-chart{display:flex;align-items:flex-end;gap:22px;height:220px;padding:0 6px;border-bottom:1px solid var(--border-standard)}
+    .col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+    .col .bar{width:70%;max-width:74px;border-radius:6px 6px 0 0;background:linear-gradient(180deg,#8b8bff,#5b4fd6);position:relative;transition:height .5s ease}
+    .col .bar.peak{background:linear-gradient(180deg,#33e0c8,#1f9c8a)}
+    .col .val{font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px}
+    .col .x{font-size:12px;color:var(--text-muted);margin-top:8px}
+    /* 堆叠横条 */
+    .stack{display:flex;height:44px;border-radius:8px;overflow:hidden;border:1px solid var(--border-subtle)}
+    .stack span{display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#0a0a0a;overflow:hidden;white-space:nowrap}
+    .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin-top:16px}
+    .legend .li{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--text-secondary)}
+    .legend .dot{width:11px;height:11px;border-radius:3px;flex:none}
+    .legend .li b{color:var(--text-primary)}
+    .legend .li small{color:var(--text-muted);margin-left:auto;font-family:var(--font-mono);font-size:11px}
+    /* 横向条（份额） */
+    .hbar{display:grid;gap:13px}
+    .hbar .row{display:grid;grid-template-columns:96px 1fr 54px;align-items:center;gap:12px;font-size:12.5px}
+    .hbar .name{color:var(--text-secondary);text-align:right}
+    .hbar .track{height:22px;border-radius:6px;background:rgba(255,255,255,0.05);overflow:hidden}
+    .hbar .fill{height:100%;border-radius:6px;background:linear-gradient(90deg,#5b4fd6,#8585ff)}
+    .hbar .fill.hi{background:linear-gradient(90deg,#1f9c8a,#33e0c8)}
+    .hbar .fill.mid{background:linear-gradient(90deg,#3a5a9e,#5b9dff)}
+    .hbar .val{font-family:var(--font-mono);font-size:12px;color:var(--text-primary);font-weight:600}
+    /* 表格 */
+    .tbl-scroll{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:var(--radius-card);min-width:0}
+    .tbl{width:100%;min-width:560px;border-collapse:collapse;font-size:13.5px;border:1px solid var(--border-subtle);border-radius:var(--radius-card);overflow:hidden}
+    .tbl th,.tbl td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--border-subtle);vertical-align:middle}
+    .tbl thead th{background:rgba(113,112,255,0.1);color:var(--text-primary);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+    .tbl tbody tr:last-child td{border-bottom:none}
+    .tbl tbody tr:hover{background:rgba(255,255,255,0.025)}
+    .tbl td:first-child{color:var(--text-primary);font-weight:650;white-space:nowrap}
+    .tbl td{color:var(--text-secondary)}
+    /* 卡片网格 */
+    .card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp3)}
+    .card{border:1px solid var(--border-subtle);border-radius:var(--radius-card);background:rgba(255,255,255,0.035);padding:18px;min-width:0}
+    .card .c-num{font-size:22px;font-weight:800;color:var(--accent-teal);letter-spacing:-.01em}
+    .card h4{font-size:15px;font-weight:700;margin:6px 0 8px}
+    .card ul{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+    .card li{font-size:12.5px;color:var(--text-secondary);padding-left:16px;position:relative;line-height:1.55}
+    .card li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--accent-primary);opacity:.8}
+    /* 梯队 */
+    .tier{display:grid;gap:12px}
+    .tier .row{display:grid;grid-template-columns:190px 1fr;gap:16px;align-items:center;
+      border:1px solid var(--border-subtle);border-radius:var(--radius-card);padding:14px 16px;background:var(--surface-inset)}
+    .tier .row.hot{border-color:rgba(247,185,85,0.45);background:rgba(247,185,85,0.06)}
+    .tier .lab{font-size:14px;font-weight:750;display:flex;flex-direction:column;gap:3px}
+    .tier .lab small{font-size:11px;color:var(--text-muted);font-weight:500}
+    .tier .desc{font-size:13px;color:var(--text-secondary);line-height:1.6}
+    .tier .row.hot .desc{color:#f7d9a6}
+    /* SWOT */
+    .swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp3)}
+    .swot .q{border:1px solid var(--border-subtle);border-radius:var(--radius-card);background:var(--surface-inset);padding:16px}
+    .swot .q h4{font-size:14px;font-weight:750;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+    .swot .q .k{width:24px;height:24px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:#0a0a0a}
+    .q.s .k{background:var(--accent-teal)} .q.w .k{background:var(--accent-amber)}
+    .q.o .k{background:#5b9dff} .q.t .k{background:var(--status-error)}
+    .swot .q ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+    .swot .q li{font-size:12.5px;color:var(--text-secondary);padding-left:15px;position:relative;line-height:1.55}
+    .swot .q li::before{content:"";position:absolute;left:0;top:8px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:.7}
+    .q.s li::before{color:var(--accent-teal)} .q.w li::before{color:var(--accent-amber)}
+    .q.o li::before{color:#5b9dff} .q.t li::before{color:var(--status-error)}
+    /* 备注/来源 */
+    .note{margin-top:var(--sp4);font-size:12px;color:var(--text-muted);line-height:1.65;padding:12px 14px;border-left:2px solid var(--accent-primary);background:rgba(113,112,255,0.05);border-radius:0 8px 8px 0}
+    .note b{color:var(--text-secondary)}
+    .src{margin-top:10px;font-size:11.5px;color:var(--text-muted);line-height:1.6}
+    .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp4);align-items:start}
+    .grid-11{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,0.9fr);gap:var(--sp4);align-items:start}
+    footer{padding:var(--sp5) 0 8px;font-size:12px;color:var(--text-muted);line-height:1.8;border-top:1px solid var(--border-subtle);margin-top:var(--sp2)}
+    footer b{color:var(--text-secondary)}
+    @media (max-width:1100px){
+      .shell{grid-template-columns:minmax(0,1fr);padding:var(--sp4)}
+      .rail{position:relative;top:auto;max-height:none}
+      .nav-list{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .kpi-grid,.card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .grid-2,.grid-11{grid-template-columns:1fr}
+    }
+    @media (max-width:720px){
+      .shell{padding:var(--sp3)}
+      .nav-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .kpi-grid,.card-grid,.swot{grid-template-columns:1fr}
+      .tier .row{grid-template-columns:1fr;gap:6px}
+      .legend{grid-template-columns:1fr}
+      .hero h1{font-size:24px}
+      .col-chart{gap:12px}
+      .hbar .row{grid-template-columns:76px 1fr 46px;gap:8px}
+    }
+    @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" aria-label="章节目录">
+    <div class="rail-title">
+      <strong>特发信息 · 格局分析专题</strong>
+      <span>产品格局 × 市场竞争格局</span>
+    </div>
+    <nav aria-label="章节导航">
+      <ol class="nav-list">
+        <li><a class="nav-item" href="#overview"><span class="nav-index">01</span><span>公司概览</span></a></li>
+        <li><a class="nav-item" href="#portfolio"><span class="nav-index">02</span><span>产品格局</span></a></li>
+        <li><a class="nav-item" href="#products"><span class="nav-index">03</span><span>产品矩阵</span></a></li>
+        <li><a class="nav-item" href="#engines"><span class="nav-index">04</span><span>增长引擎</span></a></li>
+        <li><a class="nav-item" href="#industry"><span class="nav-index">05</span><span>行业大盘</span></a></li>
+        <li><a class="nav-item" href="#global"><span class="nav-index">06</span><span>全球五强</span></a></li>
+        <li><a class="nav-item" href="#domestic"><span class="nav-index">07</span><span>国内集采</span></a></li>
+        <li><a class="nav-item" href="#position"><span class="nav-index">08</span><span>竞争坐标</span></a></li>
+        <li><a class="nav-item" href="#swot"><span class="nav-index">09</span><span>优劣势研判</span></a></li>
+      </ol>
+    </nav>
+    <div class="rail-note">
+      <b>阅读提示</b><br>本页基于特发信息 2025 年报、2026 半年报及 CRU、东兴证券等公开信息整理。
+      <span class="tag fact" style="margin-top:8px">事实</span> 指公司公告与权威机构口径；
+      <span class="tag judge" style="margin-top:8px">研判</span> 为基于公开数据的分析判断。
+    </div>
+  </aside>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="page-title">
+      <span class="kicker">通信与网络运营 · 企业分析</span>
+      <h1 id="page-title">特发信息<br><span class="grad">产品格局与市场竞争格局</span></h1>
+      <p class="lead">
+        从一根光纤到算力互联——梳理特发信息（000070.SZ）的四大业务板块、产品矩阵与竞争坐标，
+        对照全球光纤五强与国内集采格局，看清这家深圳国资光通信企业处在什么位置、往哪里增长。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="assets/tefa-product-competitive-analysis-2026-12.pptx" download>下载完整分析 PPT</a>
+        <a class="btn" href="#overview">从公司概览开始</a>
+        <a class="btn" href="#position">直达竞争坐标</a>
+      </div>
+      <div class="hero-meta">
+        <span>股票代码 000070.SZ · 深交所主板</span>
+        <span>数据截至 2026 年半年报</span>
+        <span>整理 · 2026 年 12 月</span>
+      </div>
+    </section>
+
+    <!-- 01 概览 -->
+    <section class="section" id="overview" aria-labelledby="s1">
+      <div class="section-head">
+        <h2 id="s1"><span class="num">01</span>公司概览：营收企稳，拐点显现</h2>
+        <p>深圳国资（特发集团）控股、国家高新技术企业，深耕光通信三十余年。2025 年营收稳、利润受减值拖累；2026 上半年净利大幅转正，业绩拐点确立。</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="v">44.17<small>亿元</small></div><div class="l">2025 年营业收入 · 同比 +0.16%</div></div>
+        <div class="kpi"><div class="v">76.94<small>亿元</small></div><div class="l">2025 年末总资产</div></div>
+        <div class="kpi"><div class="v">600<small>+ 项</small></div><div class="l">累计有效专利 · 发明专利 193 项</div></div>
+        <div class="kpi"><div class="v"><span class="up">+1007.52%</span></div><div class="l">2026 上半年归母净利同比增幅</div></div>
+        <div class="kpi"><div class="v">19<small>年</small></div><div class="l">连续入选中国光通信最具综合竞争力十强</div></div>
+        <div class="kpi"><div class="v">行业四强</div><div class="l">电力光缆行业地位</div></div>
+      </div>
+      <div style="height:var(--sp4)"></div>
+      <div class="grid-11">
+        <div class="chart-wrap">
+          <div class="chart-title"><span>营业收入走势</span><span class="u">单位：亿元</span></div>
+          <div class="col-chart">
+            <div class="col"><div class="val">41.92</div><div class="bar" style="height:63%"></div><div class="x">2022</div></div>
+            <div class="col"><div class="val">49.37</div><div class="bar peak" style="height:78%"></div><div class="x">2023</div></div>
+            <div class="col"><div class="val">44.09</div><div class="bar" style="height:68%"></div><div class="x">2024</div></div>
+            <div class="col"><div class="val">44.17</div><div class="bar" style="height:68%"></div><div class="x">2025</div></div>
+          </div>
+          <div class="src">注：柱高按数值近似比例呈现，用于趋势示意，非精确坐标。</div>
+        </div>
+        <div class="card" style="background:var(--surface-inset)">
+          <h4 style="margin-top:0">2026 上半年 · 业绩拐点</h4>
+          <ul>
+            <li>营收 <b style="color:#7fd7c9">23.55 亿元</b>，同比 <b style="color:#7fd7c9">+19.41%</b></li>
+            <li>归母净利 <b style="color:#7fd7c9">6206.67 万元</b>，同比 <b style="color:#7fd7c9">+1007.52%</b></li>
+            <li>2025 年亏损主因：资产减值与商誉减值等非经营性因素</li>
+            <li>减值出清后盈利修复，主业韧性显现</li>
+          </ul>
+        </div>
+      </div>
+      <div class="src">来源：特发信息 2025 年年度报告摘要（上海证券报，2026-04-22）、2026 年半年报、同花顺财经。营收柱高为趋势示意。</div>
+    </section>
+
+    <!-- 02 产品格局 -->
+    <section class="section" id="portfolio" aria-labelledby="s2">
+      <div class="section-head">
+        <h2 id="s2"><span class="num">02</span>产品格局：四大板块，线缆为绝对主业</h2>
+        <p>公司形成线缆、智慧服务、融合、物业资产经营四大板块。2025 年线缆板块是绝对主力，同比增长 20.17%；智慧服务与融合板块收入回落，资源向主业与算力相关业务集中。</p>
+      </div>
+      <div class="chart-wrap">
+        <div class="chart-title"><span>2025 年收入结构（占营收比重）</span><span class="u">合计 44.17 亿元</span></div>
+        <div class="stack" role="img" aria-label="线缆79.74%，智慧服务10.43%，融合4.94%，物业及其他4.89%">
+          <span style="width:79.74%;background:linear-gradient(90deg,#8b8bff,#5b4fd6);color:#fff">79.7%</span>
+          <span style="width:10.43%;background:#33e0c8;color:#062">10.4%</span>
+          <span style="width:4.94%;background:#5b9dff;color:#012"></span>
+          <span style="width:4.89%;background:#2a3550;color:#cfd9ee"></span>
+        </div>
+        <div class="legend">
+          <div class="li"><span class="dot" style="background:linear-gradient(90deg,#8b8bff,#5b4fd6)"></span><b>线缆板块</b><small>79.74% · 同比 +20.17%</small></div>
+          <div class="li"><span class="dot" style="background:#33e0c8"></span><b>智慧服务</b><small>10.43% · 同比 -49.79%</small></div>
+          <div class="li"><span class="dot" style="background:#5b9dff"></span><b>融合板块</b><small>4.94% · 同比 -42.57%</small></div>
+          <div class="li"><span class="dot" style="background:#2a3550"></span><b>物业及其他</b><small>4.89% · 基本持平</small></div>
+        </div>
+      </div>
+      <div class="note">
+        <b>结构解读【研判】</b>：线缆板块 2025 年收入 35.22 亿元，是拉动整体营收的核心主力；智慧服务、融合板块明显收缩，反映公司资源进一步向线缆主业与算力相关业务集中。
+      </div>
+      <div class="src">来源：特发信息 2025 年年报；同花顺财经《特发信息 2025 年营收 44.17 亿》（2026-04-22）。</div>
+    </section>
+
+    <!-- 03 产品矩阵 -->
+    <section class="section" id="products" aria-labelledby="s3">
+      <div class="section-head">
+        <h2 id="s3"><span class="num">03</span>产品矩阵：光纤光缆 + 电力传输 + 综合布线 + 光电组件</h2>
+        <p>线缆板块构建完整产业链体系，产品覆盖从光纤到光缆及配套组件，服务运营商、电网、专网、设备商与海外五大市场。</p>
+      </div>
+      <div class="tbl-scroll">
+      <table class="tbl">
+        <thead>
+          <tr><th>产品族</th><th>核心产品</th><th>主要应用市场</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>光纤光缆</td><td>光纤、光缆、特种光缆、空芯光纤（研发）</td><td>运营商、数据中心、骨干网</td></tr>
+          <tr><td>电力传输</td><td>电力光缆 OPGW、金具、架空裸导地线、特高压导线</td><td>国网、南网、特高压工程</td></tr>
+          <tr><td>综合布线</td><td>馈线电缆、数据线缆、ODN 配线产品</td><td>运营商、专网、数据中心</td></tr>
+          <tr><td>光电组件</td><td>高端 MPO 光纤连接器、光器件</td><td>数据中心、AI 算力、海外</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="note"><b>产业链协同【事实】</b>：协同主体覆盖深圳光纤、东莞光纤、光网科技、光电公司、特发华银、重庆光缆、特发光源等，具备从光纤到光缆及配套组件的完整制造能力。</div>
+      <div class="grid-2" style="margin-top:var(--sp4)">
+        <div class="card"><h4 style="margin-top:0">五大市场布局</h4><ul>
+          <li>运营商：深度参与“双千兆”，移动/电信馈线、数据电缆成增量</li>
+          <li>电网：电力光缆及金具份额居前，特高压 OPGW 稳定应用</li>
+          <li>专网：石油、广电、公路、铁路、国防通信</li>
+          <li>设备商：ODN 配线、光网络终端、交换机、定制服务器</li>
+          <li>海外：越南基地价值凸显，高端连接器批量生产</li>
+        </ul></div>
+        <div class="card"><h4 style="margin-top:0">产能与研发</h4><ul>
+          <li>深圳、东莞、重庆、常州、赣州、枣庄及越南海防多基地</li>
+          <li>光纤光缆产能超千万芯公里，华南领先研发生产基地</li>
+          <li>国家认定企业技术中心、博士后创新实践基地、CNAS 检测中心</li>
+          <li>研发聚焦全系列线缆、特高压电力传输、AI 高速互联</li>
+        </ul></div>
+      </div>
+      <div class="src">来源：特发信息 2025 年年度报告摘要、新浪财经研报《特发信息：信息赋能 数字未来》。</div>
+    </section>
+
+    <!-- 04 增长引擎 -->
+    <section class="section" id="engines" aria-labelledby="s4">
+      <div class="section-head">
+        <h2 id="s4"><span class="num">04</span>三大增长引擎：AI 算力 · 军工信息化 · 海外制造</h2>
+        <p>增长逻辑正从“运营商网络建设周期”向“算力互联 + 军工 + 出海”多轮驱动切换。</p>
+      </div>
+      <div class="card-grid">
+        <div class="card"><div class="c-num">+</div><h4>AI 算力互联</h4><ul>
+          <li>高端 MPO 光纤连接器份额居前</li>
+          <li>中标鹏城云脑 III 等国家级算力项目</li>
+          <li>2025 全球数据中心光纤光缆需求 +75.9%</li></ul></div>
+        <div class="card"><div class="c-num">+316.39%</div><h4>军工信息化</h4><ul>
+          <li>2025 年营收同比增长 316.39%</li>
+          <li>6.26 亿元军品采购框架协议</li>
+          <li>特殊机构客户订单规模翻倍</li></ul></div>
+        <div class="card"><div class="c-num">+96.92%</div><h4>海外制造</h4><ul>
+          <li>2025 年海外收入 11.17 亿元</li>
+          <li>越南海防基地产能释放</li>
+          <li>高端连接器实现规模化生产</li></ul></div>
+      </div>
+      <div class="note"><b>研判</b>：海外与算力相关业务弹性最大，但可靠性依赖越南产能爬坡与 AI 资本开支持续性；军工信息化基数小、增速高，需关注订单落地节奏。</div>
+      <div class="src">来源：2025 年年报、公司官网、同花顺财经；数据中心需求为 CRU 口径。</div>
+    </section>
+
+    <!-- 05 行业大盘 -->
+    <section class="section" id="industry" aria-labelledby="s5">
+      <div class="section-head">
+        <h2 id="s5"><span class="num">05</span>行业大盘：AI 改写需求，光通信量价齐升</h2>
+        <p>全球光缆需求温和复苏，AI 算力中心建设成为最强增量；国内普通光缆仍面临产能过剩与量增价跌压力，海外景气度显著高于国内。</p>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi"><div class="v">5.49<small>亿芯公里</small></div><div class="l">2025 全球光缆需求 · 同比 +3.9%</div></div>
+        <div class="kpi"><div class="v">5.77<small>亿芯公里</small></div><div class="l">2026 全球需求预测 · 同比 +5%</div></div>
+        <div class="kpi"><div class="v"><span class="up">+75.9%</span></div><div class="l">2025 全球数据中心光纤光缆需求增速</div></div>
+        <div class="kpi"><div class="v" style="color:#f7c878">+418%</div><div class="l">G.652D 裸纤现货价 2026 年 3 月同比涨幅</div></div>
+        <div class="kpi"><div class="v">1.83<small>亿芯公里</small></div><div class="l">2025 三大运营商集采，创近三年新高</div></div>
+        <div class="kpi"><div class="v">+156%</div><div class="l">G.654.E 超高速光纤集采量同比</div></div>
+      </div>
+      <div class="src">来源：CRU、东兴证券、中国经营报、证券时报（2026 年）。</div>
+    </section>
+
+    <!-- 06 全球五强 -->
+    <section class="section" id="global" aria-labelledby="s6">
+      <div class="section-head">
+        <h2 id="s6"><span class="num">06</span>全球竞争格局：康宁领先，中国四强紧随</h2>
+        <p>2025 年全球光纤市场份额，美国康宁以 19.5% 居首，长飞、中天、亨通、烽火分列第二至第五；中国厂商合计占全球近一半份额。</p>
+      </div>
+      <div class="grid-11">
+        <div class="chart-wrap">
+          <div class="chart-title"><span>2025 全球光纤市场份额</span><span class="u">单位：%</span></div>
+          <div class="hbar">
+            <div class="row"><span class="name">康宁（美）</span><span class="track"><span class="fill hi" style="width:100%"></span></span><span class="val">19.5</span></div>
+            <div class="row"><span class="name">长飞光纤</span><span class="track"><span class="fill" style="width:74.9%"></span></span><span class="val">14.6</span></div>
+            <div class="row"><span class="name">中天科技</span><span class="track"><span class="fill mid" style="width:58.5%"></span></span><span class="val">11.4</span></div>
+            <div class="row"><span class="name">亨通光电</span><span class="track"><span class="fill mid" style="width:57.4%"></span></span><span class="val">11.2</span></div>
+            <div class="row"><span class="name">烽火通信</span><span class="track"><span class="fill mid" style="width:52.3%"></span></span><span class="val">10.2</span></div>
+          </div>
+          <div class="src">条形长度按份额相对最大值（19.5%）近似比例呈现。</div>
+        </div>
+        <div class="card" style="background:var(--surface-inset)">
+          <h4 style="margin-top:0">结构信号</h4><ul>
+            <li>亨通光电 2025 年光缆出货量跃居全球第一</li>
+            <li>长飞掌握 PCVD/OVD/VAD 三大制棒技术，新型光纤站位领先</li>
+            <li>国内企业在高端光纤领域与康宁仍有差距【研判】</li>
+            <li><b style="color:#f7c878">特发信息未列全球前五</b>，其定位见第 08 节竞争坐标</li>
+          </ul></div>
+      </div>
+      <div class="src">来源：东兴证券、CRU，转引自证券时报、中国经营报（2026 年）。</div>
+    </section>
+
+    <!-- 07 国内集采 -->
+    <section class="section" id="domestic" aria-labelledby="s7">
+      <div class="section-head">
+        <h2 id="s7"><span class="num">07</span>国内集采格局：四巨头合计约 60%</h2>
+        <p>中国移动 2025 年普通光缆集采中，中天、亨通、长飞、烽火四家合计约 60%；前十大厂商合计约 93%，集中度处于制造业高位。</p>
+      </div>
+      <div class="grid-11">
+        <div class="chart-wrap">
+          <div class="chart-title"><span>中国移动 2025 普缆集采份额</span><span class="u">单位：%</span></div>
+          <div class="hbar">
+            <div class="row"><span class="name">中天科技</span><span class="track"><span class="fill" style="width:96.8%"></span></span><span class="val">19.36</span></div>
+            <div class="row"><span class="name">亨通光电</span><span class="track"><span class="fill" style="width:77.4%"></span></span><span class="val">15.48</span></div>
+            <div class="row"><span class="name">长飞光纤</span><span class="track"><span class="fill mid" style="width:67.8%"></span></span><span class="val">13.55</span></div>
+            <div class="row"><span class="name">烽火通信</span><span class="track"><span class="fill mid" style="width:58.1%"></span></span><span class="val">11.61</span></div>
+            <div class="row"><span class="name">其他厂商</span><span class="track"><span class="fill" style="width:100%;opacity:.45"></span></span><span class="val">39.99</span></div>
+          </div>
+          <div class="src">“其他厂商”为集采剩余份额合计，条形按满值示意。</div>
+        </div>
+        <div class="card" style="background:var(--surface-inset)">
+          <h4 style="margin-top:0">集中度与门槛</h4><ul>
+            <li>四家合计约 60%，对应约 5930 万芯公里</li>
+            <li>前十大厂商合计约 93%，集中度高</li>
+            <li>电网市场准入门槛降低，新增供方加剧竞争</li>
+            <li>全年呈“量增价跌”、毛利率下降态势</li>
+            <li><b style="color:#f7c878">特发信息不在集采前四</b>，以电力光缆、连接器等细分市场见长</li>
+          </ul></div>
+      </div>
+      <div class="src">来源：中国移动 2025 年普通光缆集采数据、CRU、三个皮匠行业报告。</div>
+    </section>
+
+    <!-- 08 竞争坐标 -->
+    <section class="section" id="position" aria-labelledby="s8">
+      <div class="section-head">
+        <h2 id="s8"><span class="num">08</span>竞争坐标：第二梯队中的“细分龙头”<span class="tag judge" style="font-size:11px">研判</span></h2>
+        <p>规模并非特发信息的比较优势。其护城河集中在电力光缆、高端连接器、军工信息化与海外制造等细分赛道，竞争策略更接近“错位竞争”。</p>
+      </div>
+      <div class="tier">
+        <div class="row">
+          <div class="lab">第一梯队 · 规模龙头<small>规模与份额领先</small></div>
+          <div class="desc">长飞 / 中天 / 亨通 / 烽火（康宁为全球龙头），主导普缆集采与新型光纤技术代际。</div>
+        </div>
+        <div class="row hot">
+          <div class="lab">第二梯队 · 细分强者<small>特发信息所处位置</small></div>
+          <div class="desc">电力光缆行业四强、高端 MPO 连接器份额居前、连续 19 年光通信十强，以高壁垒、高毛利的细分市场建立局部领先。</div>
+        </div>
+        <div class="row">
+          <div class="lab">长尾厂商<small>局部竞争</small></div>
+          <div class="desc">中小厂商以低价策略参与局部项目竞争，加剧普通光缆价格压力。</div>
+        </div>
+      </div>
+      <div class="note"><b>研判结论</b>：不与龙头拼普缆规模，而在电力光缆、高端连接器、军工信息化、海外制造做深做透，是特发信息更现实的竞争路径。梯队划分为分析判断，不代表官方排名。</div>
+      <div class="src">来源：CRU、中国移动集采数据、公司年报与官网。</div>
+    </section>
+
+    <!-- 09 SWOT -->
+    <section class="section" id="swot" aria-labelledby="s9">
+      <div class="section-head">
+        <h2 id="s9"><span class="num">09</span>优劣势研判：SWOT 一览</h2>
+        <p>综合规模、细分优势、增长动能与外部风险，给出四象限对照。</p>
+      </div>
+      <div class="swot">
+        <div class="q s"><h4><span class="k">S</span>优势</h4><ul>
+          <li>电力光缆行业四强，特高压 OPGW 稳定应用</li>
+          <li>高端 MPO 连接器份额前列</li>
+          <li>全产业链制造 + 越南海外基地</li>
+          <li>国资背景与 19 年十强品牌</li></ul></div>
+        <div class="q w"><h4><span class="k">W</span>短板</h4><ul>
+          <li>规模不及第一梯队龙头</li>
+          <li>连续三年亏损，盈利仍在修复</li>
+          <li>智慧服务/融合板块收入回落</li>
+          <li>普通光缆面临量增价跌压力</li></ul></div>
+        <div class="q o"><h4><span class="k">O</span>机会</h4><ul>
+          <li>AI 算力带动高速互联需求爆发</li>
+          <li>海外高景气 + 出口高增长</li>
+          <li>军工信息化订单放量</li>
+          <li>特高压与新型电力系统建设</li></ul></div>
+        <div class="q t"><h4><span class="k">T</span>威胁</h4><ul>
+          <li>行业周期“涨价—扩产—过剩”惯性</li>
+          <li>电网门槛降低、竞争加剧</li>
+          <li>高端光纤与国际龙头仍有差距</li>
+          <li>减值风险与需求波动</li></ul></div>
+      </div>
+      <div class="note"><b>一句话结论</b>：特发信息是一家以线缆为主业、在电力光缆与高端连接器等细分赛道具备优势、并借 AI 算力与海外制造打开增长空间的国资光通信企业。</div>
+      <div class="src">来源：综合 2025 年年报、券商研报与行业公开数据；SWOT 为分析研判，供参考，不构成投资建议。</div>
+    </section>
+
+    <footer>
+      <b>数据来源与声明</b><br>
+      事实部分：特发信息 2025 年年度报告摘要（上海证券报，2026-04-22）及 2026 年半年报、公司官网（sdg.com.cn）、新浪财经研报、同花顺财经、CRU、东兴证券、中国经营报、证券时报、中国移动 2025 年集采公开数据。<br>
+      研判部分：标记为【研判】的内容为基于公开信息的分析判断，不代表公司官方观点，不构成投资建议或对外承诺。竞争格局排名为第三方机构口径，不同口径可能存在差异。<br>
+      整理 · 2026 年 12 月
+    </footer>
+  </main>
+</div>
+
+<script>
+  (function () {
+    // 左侧目录高亮当前章节
+    var links = Array.prototype.slice.call(document.querySelectorAll('.nav-item'));
+    var sections = links.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+    function onScroll() {
+      var pos = window.scrollY + 140;
+      var current = sections[0];
+      sections.forEach(function (sec) { if (sec.offsetTop <= pos) current = sec; });
+      links.forEach(function (a) {
+        a.classList.toggle('active', a.getAttribute('href') === '#' + current.id);
+      });
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    // 平滑定位（兼容 reduced motion 已由 CSS 控制）
+    links.forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        var t = document.querySelector(a.getAttribute('href'));
+        if (t) { e.preventDefault(); t.scrollIntoView({ behavior: 'smooth', block: 'start' }); history.replaceState(null, '', a.getAttribute('href')); }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
