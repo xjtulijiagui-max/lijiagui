@@ -1,0 +1,31 @@
+{
+  "id": "tefa-scene",
+  "title": "光纤光缆与智慧服务 AI 场景训练操作台｜特发信息",
+  "shortTitle": "特发信息场景",
+  "category": "制造与装备",
+  "description": "面向特发信息集采投标、研发工艺、供应链与多基地生产、质量检测、系统集成项目交付与运维岗位。围绕线缆制造（集采中标→排产→齐套→生产→检测→发运）与智慧服务（设计→施工→验收→运维）两条主线，四步完成流程生成、AI 介入、场景湖与高 ROI 评分，含四个可编辑提示词与三份 Excel 模板。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/tefa-scene/",
+  "path": "tefa-scene/",
+  "tags": [
+    "特发信息",
+    "光纤光缆",
+    "线缆制造",
+    "智慧服务",
+    "系统集成",
+    "集采投标",
+    "齐套分析",
+    "质量检测",
+    "数据中心",
+    "算力",
+    "场景创新",
+    "Mermaid",
+    "ROI"
+  ],
+  "type": "实战练习",
+  "client": "特发信息",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-11",
+  "source": "基于本站 scene-suite 三件套框架生成（光纤光缆制造与智慧服务/特发信息）",
+  "order": 120
+}
