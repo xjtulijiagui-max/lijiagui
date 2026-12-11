@@ -1,0 +1,31 @@
+{
+  "id": "tefa-spec",
+  "title": "特发信息｜PRD + Spec 标准 → Workspace → 工作台 · 两步练习",
+  "shortTitle": "特发信息 Workspace 两步练习",
+  "category": "制造与装备",
+  "description": "特发信息齐套与缺料预警场景的两步练习：第一步把关键原材料齐套与缺料预警 IPO 定义书与《Spec Workspace 初始化标准 v2.0》一起交给 AI，生成候选 Workspace 输入包；第二步选专家「工作台搭建师」把规格变成可点的工作台。附齐套预警 IPO Word、通用标准包 ZIP 与两段可复制提示词。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/tefa-spec/",
+  "path": "tefa-spec/",
+  "tags": [
+    "特发信息",
+    "光纤光缆",
+    "多基地齐套",
+    "缺料预警",
+    "供应链",
+    "IPO",
+    "PRD",
+    "Spec",
+    "Workspace",
+    "规格驱动",
+    "工作台搭建师",
+    "提示词",
+    "课堂练习"
+  ],
+  "type": "课堂练习",
+  "client": "特发信息",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-11",
+  "source": "基于本站 scene-suite 三件套框架生成（光纤光缆制造与智慧服务/特发信息）",
+  "order": 122
+}
