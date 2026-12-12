@@ -1,0 +1,31 @@
+{
+  "id": "guangxu",
+  "title": "光序 V2.0 · AI 创作工作台",
+  "shortTitle": "光序视频工作台",
+  "category": "AI工具与开发",
+  "description": "用浏览器完成短视频选题、口播写稿、提词录制、字幕校对、分镜剪辑和成片导出。内置四份练习稿，可按需启用千问写稿和中文语音识别。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/guangxu/",
+  "tags": [
+    "光序",
+    "GuangXu",
+    "短视频",
+    "口播",
+    "自媒体",
+    "视频剪辑",
+    "提词器",
+    "字幕",
+    "分镜",
+    "批量制作",
+    "千问",
+    "SenseVoice",
+    "浏览器"
+  ],
+  "type": "工具平台",
+  "client": "通用",
+  "order": 735,
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-12",
+  "source": "光序 · AI 创作工作台 V2.0 浏览器版",
+  "path": "guangxu/"
+}
