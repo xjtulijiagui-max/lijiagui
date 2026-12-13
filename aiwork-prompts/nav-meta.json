@@ -1,0 +1,42 @@
+{
+  "id": "aiwork-prompts",
+  "title": "爱工作提示词库｜办公模板、GEO 写作与岗位专家",
+  "shortTitle": "爱工作提示词库",
+  "category": "AI场景与智能体",
+  "description": "10 份平台模板、7 条现场输入和一套 20 节的 GEO 写作教练。可搜索、编辑、复制，另含 3 个岗位专家公开包、访谈模板与 4 段个性化记忆参考。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/aiwork-prompts/",
+  "tags": [
+    "爱工作",
+    "提示词",
+    "岗位专家",
+    "GEO 写作",
+    "个性化记忆",
+    "保险",
+    "客户经营",
+    "企业年金",
+    "销售",
+    "办公",
+    "AI 搜索优化",
+    "访谈模板",
+    "产品设计",
+    "数据分析"
+  ],
+  "type": "提示词库",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-13",
+  "sourceFile": "爱工作提示词库.html",
+  "source": "爱工作提示词库.html",
+  "sources": [
+    "爱工作提示词库.html",
+    "enterprise-annuity-product-expert.zip",
+    "group-insurance-sales-director.zip",
+    "insurance-customer-management-expert.zip"
+  ],
+  "promptCount": 18,
+  "sectionCount": 5,
+  "expertCount": 3,
+  "geoSectionCount": 20,
+  "memoryCount": 4
+}
