@@ -4174,7 +4174,10 @@
     }
 
     document.querySelector('.rf-note').hidden = category!=='all' || !!terms.length;
-    for (const group of groups) group.hidden = (category !== 'all' && group.id !== category) || !counts[group.id];
+    for (const group of groups) {
+      group.hidden = (category !== 'all' && group.id !== category) || !counts[group.id];
+      group.querySelector('.category-count').textContent = counts[group.id] + ' 个工作台';
+    }
 
     for (const link of links) {
 

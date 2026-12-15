@@ -36,6 +36,9 @@
  @media(min-width:900px){main>div:has(>#content){display:flex;gap:22px}main aside{display:block!important;width:185px;flex:none}}
  @media(max-width:899px){main aside{display:none!important}}
  @media(max-width:650px){#content .cards{grid-template-columns:1fr}.topbar>div,main{padding-left:14px;padding-right:14px}.topbar>div{font-size:12px}main h1{font-size:22px}main>p{font-size:14px}#q{flex-basis:100%}#content .prompt-card{padding:15px}}
+ </style><style>
+ #catnav .category-link,#catnav .category-link .cnt{color:#304c6b}#catnav .category-link:hover,#catnav .category-link:focus{background:#dfeaff;border-radius:6px;color:#153f83}
+ #catnav .category-link[hidden]{display:none!important}#catnav .category-link .cnt{font-variant-numeric:tabular-nums}
  </style></head>
 <body>
 <header class="topbar">
@@ -411,7 +414,8 @@
   function apply() {
     var kw = q.value.trim().toLowerCase(), typ = tf.value, n = 0;
     cards.forEach(function(c) {
-      var okQ = !kw || (c.getAttribute('data-search') || '').toLowerCase().indexOf(kw) >= 0;
+      var text=(c.getAttribute('data-search') || '').toLowerCase();
+      var okQ=kw.split(/\s+/).every(function(part){return text.includes(part)});
       var okT = !typ || c.getAttribute('data-type') === typ;
       var show = okQ && okT;
       c.hidden = !show; if (show) n++;
@@ -419,6 +423,9 @@
     secs.forEach(function(s) {
       var vis = Array.prototype.slice.call(s.querySelectorAll('.prompt-card')).some(function(c) { return !c.hidden; });
       s.hidden = !vis;
+      var count=s.querySelectorAll('.prompt-card:not([hidden])').length, a=document.querySelector('#catnav [href="#'+s.id+'"]');
+      s.querySelector('h2 span').textContent=count;
+      if(a){a.hidden=!vis;a.querySelector('.cnt').textContent=count;}
     });
     cnt.textContent = n + ' 个条目';
     empty.hidden = n > 0;
