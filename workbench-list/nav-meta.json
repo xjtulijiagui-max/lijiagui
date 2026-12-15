@@ -1,9 +1,9 @@
 {
   "id": "workbench-list",
-  "title": "Workbench List｜企业 AI 培训工作台成果库（32 个）",
+  "title": "Workbench List｜企业 AI 培训工作台成果库（42 个）",
   "shortTitle": "工作台成果库",
   "category": "培训与组织",
-  "description": "从四批次培训作业中提取的 32 个 WorkBuddy 工作台成果：覆盖研发与供应链、质量与合规、绩效与考核、营销与获客、培训与教学、规划与项目管理、知识库管理、综合业务 8 大类。每条含来源批次、小组与打开入口，按分类导航、全文搜索，一键直达工作台。",
+  "description": "共 42 个工作台，分 13 类。支持按企业、组别和功能检索。日丰实训新增应收、SKU、库存、快递、工程档案与 GEO 看板 6 项，快递保留员工端和管理端。",
   "url": "https://xjtulijiagui-max.github.io/lijiagui/workbench-list/",
   "path": "workbench-list/",
   "tags": [
@@ -18,13 +18,90 @@
     "日丰",
     "内训师",
     "分类导航",
-    "企业AI培训"
+    "企业AI培训",
+    "日丰实训",
+    "应收管理",
+    "SKU",
+    "库存管理",
+    "智能快递",
+    "工程档案",
+    "GEO"
   ],
   "type": "教学资料",
   "client": "多客户",
   "status": "正常",
   "featured": false,
-  "updated": "2026-11-14",
+  "updated": "2026-12-15",
   "source": "用户 2026-11-14 提供的资料库发布页（企业 AI 培训作业案例与链接总览，295 条作业、34 条工作台链接，去重后 32 条）",
-  "order": 281
+  "order": 281,
+  "sources": [
+    {
+      "date": "2026-12-15",
+      "source": "日丰实训 · 小组演示",
+      "groups": "第一组",
+      "title": "应收管理平台",
+      "origin": [
+        "https://从事业部入口查看家装、建工和市政应收，演练逾期审核、签收开票与客户对账。使用本地模拟数据。.app.workbuddy.host/"
+      ],
+      "path": "workbench-apps/rifeng-receivables.html",
+      "type": "交互演示"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "日丰实训 · 小组演示",
+      "groups": "第二组",
+      "title": "单 SKU 生命周期跟踪",
+      "origin": [
+        "https://按数据截止月查看单品销售、目标进度与预警，跟踪改善方案。保留分享版数据快照，上传和入账需回到原系统。.app.workbuddy.host/"
+      ],
+      "path": "workbench-apps/rifeng-sku.html",
+      "type": "只读演示"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "日丰实训 · 小组演示",
+      "groups": "第三组、第四组",
+      "title": "库存经营管理与策略优化",
+      "origin": [
+        "https://从经营驾驶舱切换到库存结构、改善机会、需求风险等.app.workbuddy.host/",
+        "https://12.app.workbuddy.host/",
+        "https://个模块。快照使用合成数据，筛选、测算和提交已停用。.app.workbuddy.host/"
+      ],
+      "path": "workbench-apps/rifeng-inventory.html",
+      "type": "静态快照"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "日丰实训 · 小组演示",
+      "groups": "第五组",
+      "title": "AI 智能快递管理",
+      "origin": [
+        "https://员工端演练寄件，管理端查看寄件台账、费用归集、智能对账和管理驾驶舱。两端共用同一份模拟数据。.app.workbuddy.host/"
+      ],
+      "path": "workbench-apps/rifeng-express.html",
+      "type": "交互演示"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "日丰实训 · 小组演示",
+      "groups": "第六组",
+      "title": "工程产品数字档案",
+      "origin": [
+        "https://从商机备案、样品封样到供货检验，按角色查看项目台账、产品变更与异常记录。客户和人员均为示例。.app.workbuddy.host/"
+      ],
+      "path": "workbench-apps/rifeng-archive.html",
+      "type": "交互演示"
+    },
+    {
+      "date": "2026-12-15",
+      "source": "日丰实训 · 小组演示",
+      "groups": "第七组",
+      "title": "GEO 平台 · 数据看板",
+      "origin": [
+        "日丰 GEO 内网看板（栏目与流程）"
+      ],
+      "path": "workbench-apps/rifeng-geo.html",
+      "type": "模拟重建"
+    }
+  ]
 }
