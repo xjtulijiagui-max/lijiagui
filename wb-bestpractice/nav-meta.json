@@ -1,0 +1,38 @@
+{
+  "id": "wb-bestpractice",
+  "title": "WorkBuddy 最佳实践｜技能、专家与记忆",
+  "shortTitle": "WorkBuddy 最佳实践",
+  "category": "AI场景与智能体",
+  "description": "用会议纪要练习三种 Skill 创建方法，配套四个元 Skill、换稿测试、岗位专家与个性化记忆。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/wb-bestpractice/",
+  "tags": [
+    "WorkBuddy",
+    "会议纪要",
+    "Skill",
+    "元技能",
+    "女娲",
+    "仓颉",
+    "find-skills",
+    "grill-me",
+    "岗位专家",
+    "个性化记忆",
+    "提示词"
+  ],
+  "type": "提示词库",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-16",
+  "sourceFile": "aiwork-prompts/index.html",
+  "source": "https://xjtulijiagui-max.github.io/lijiagui/aiwork-prompts/",
+  "sources": [
+    "https://xjtulijiagui-max.github.io/lijiagui/aiwork-prompts/",
+    "三种 Skill 创建方法与四个元 Skill 教学图"
+  ],
+  "sectionCount": 5,
+  "expertCount": 3,
+  "memoryCount": 4,
+  "sourceCommit": "6e9fbeb5c572975518d8967455dda5e386eab0e7",
+  "skillPromptCount": 3,
+  "metaSkillCount": 4
+}
