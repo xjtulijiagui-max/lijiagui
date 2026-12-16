@@ -3,7 +3,7 @@
   "title": "部门 AI 场景挖掘五步法",
   "shortTitle": "部门场景挖掘",
   "category": "通用方法与沙盘",
-  "description": "从部门职责拆出高频工作，找 AI 机会点，用 Grill Me 逐轮质疑，细化场景湖并筛选试点。含 5 条可编辑提示词和 3 份 Excel 模板。",
+  "description": "从部门职责中寻找 AI 机会点。用 Grill Me 和马斯克五步法审视现有流程，发现新增机会，再细化场景并筛选试点。含周报互动示例、5 条提示词和 3 份 Excel 模板。",
   "url": "https://xjtulijiagui-max.github.io/lijiagui/department-scene/",
   "tags": [
     "部门职责",
@@ -14,7 +14,10 @@
     "需求质疑",
     "场景湖",
     "ROI",
-    "试点筛选"
+    "试点筛选",
+    "马斯克五步法",
+    "流程重构",
+    "新增机会"
   ],
   "type": "实战练习",
   "client": "通用",
@@ -26,9 +29,11 @@
   "sources": [
     "https://xjtulijiagui-max.github.io/lijiagui/scene/",
     "部门负责人版五步练习",
-    "https://github.com/mattpocock/skills"
+    "https://github.com/mattpocock/skills",
+    "马斯克五步法（企业课堂改编）"
   ],
   "sourceCommit": "99ed27cc74360a7d7f0fff24dca24035b517477a",
   "promptCount": 5,
-  "templateCount": 3
+  "templateCount": 3,
+  "previousCommit": "83c43893a6087b3ddaa93a663da323fb540fe0bf"
 }
