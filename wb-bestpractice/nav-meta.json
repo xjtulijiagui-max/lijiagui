@@ -1,9 +1,9 @@
 {
   "id": "wb-bestpractice",
-  "title": "WorkBuddy 最佳实践｜技能、专家与记忆",
+  "title": "WorkBuddy 最佳实践｜技能、工作台、专家与记忆",
   "shortTitle": "WorkBuddy 最佳实践",
   "category": "AI场景与智能体",
-  "description": "用会议纪要练习三种 Skill 创建方法，配套四个元 Skill、换稿测试、岗位专家与个性化记忆。",
+  "description": "用会议纪要练习三种 Skill 创建方法，从灵感做同款或选择专家「工作台搭建师」搭建工作台，含四个元 Skill、换稿测试、岗位专家与个性化记忆。",
   "url": "https://xjtulijiagui-max.github.io/lijiagui/wb-bestpractice/",
   "tags": [
     "WorkBuddy",
@@ -16,7 +16,11 @@
     "grill-me",
     "岗位专家",
     "个性化记忆",
-    "提示词"
+    "提示词",
+    "工作台",
+    "灵感",
+    "工作台搭建师",
+    "做同款"
   ],
   "type": "提示词库",
   "client": "通用",
@@ -27,12 +31,14 @@
   "source": "https://xjtulijiagui-max.github.io/lijiagui/aiwork-prompts/",
   "sources": [
     "https://xjtulijiagui-max.github.io/lijiagui/aiwork-prompts/",
-    "三种 Skill 创建方法与四个元 Skill 教学图"
+    "三种 Skill 创建方法与四个元 Skill 教学图",
+    "https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Ispiration"
   ],
-  "sectionCount": 5,
+  "sectionCount": 6,
   "expertCount": 3,
   "memoryCount": 4,
   "sourceCommit": "6e9fbeb5c572975518d8967455dda5e386eab0e7",
   "skillPromptCount": 3,
-  "metaSkillCount": 4
+  "metaSkillCount": 4,
+  "workbenchCount": 2
 }
