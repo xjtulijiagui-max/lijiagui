@@ -1,0 +1,30 @@
+{
+  "id": "securities-lab",
+  "title": "证券营业部 AI 实战练习",
+  "shortTitle": "证券营业部实训",
+  "category": "金融保险与支付",
+  "description": "从持仓诊断、专业数据解读、综合金融方案跟踪，到年终述职与合规自查。五个案例提供模拟工作簿、分步提示词和自检参考。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/securities-lab/",
+  "tags": [
+    "证券营业部",
+    "持仓诊断",
+    "客户沟通",
+    "Wind Alice",
+    "DeepSeek",
+    "综合金融",
+    "WorkBuddy",
+    "年终述职",
+    "合规自查",
+    "模拟数据"
+  ],
+  "type": "课堂练习",
+  "client": "证券营业部",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-25",
+  "source": "证券营业部课堂案例 A–E（授课材料节选，练习数据与提示词为教学改编）",
+  "caseCount": 5,
+  "promptCount": 15,
+  "datasetCount": 23,
+  "rowCount": 105
+}
