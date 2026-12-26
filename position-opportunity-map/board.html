@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><title>岗位 AI 化进程看板｜岗位 AI 机会点图谱</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 "Microsoft YaHei","PingFang SC",sans-serif;color:#12333b;background:#edf4f2}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.1vw,36px);letter-spacing:-.035em;line-height:1.35;margin:12px 0 6px}h2{font-size:22px}h3{font-size:17px}a{color:inherit;text-underline-offset:4px}header{background:#102e38;color:#fff;padding:23px 0 30px}header p{color:#c0d9dc;font-size:14px}header a{color:#a5ecd8;font-size:14px}.wrap{margin:auto;width:min(1130px,92%)}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.tools,.tabs{display:flex;gap:8px;align-items:center;flex-wrap:wrap}button,select,input,textarea{font:inherit;color:inherit;background:white;border:1px solid #b3c7c7;border-radius:8px;padding:8px 12px;min-width:0}input,textarea,select{width:100%}button,select,summary{cursor:pointer}button{font-size:14px;color:#13544f;font-weight:600}button:hover{background:#dbefe7}.accent,button[aria-pressed=true]{background:#09685e;color:white;border-color:#09685e}.accent:hover,button[aria-pressed=true]:hover{background:#09554d}header .accent{background:#a2ead7;color:#123f39;border-color:#a2ead7}header .accent:hover{background:#c4f3e6}header button:not(.accent){background:transparent;color:#d3eee9;border-color:#66938d}header button:not(.accent):hover{background:#285053}button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #cd8627;outline-offset:3px}
+.badge{font-size:13px;padding:3px 9px;border-radius:6px;display:inline-block;font-weight:bold;line-height:1.6;color:#724512;background:#ffe2a7;white-space:nowrap}.blue{background:#e4ecf7;color:#294a71}.teal{background:#d6f3e9;color:#09574c}section,.stat,article,dialog{background:white;border:1px solid #d0e0db;border-radius:15px}article{padding:17px 20px;margin-bottom:13px}section{padding:20px 24px;margin-bottom:18px}.stats{display:grid;gap:14px;grid-template-columns:repeat(4,minmax(0,1fr));margin:22px auto}.stat{padding:15px 19px;display:flex;justify-content:space-between;align-items:center;gap:10px;color:#455e65;font-size:14px}.stat b{color:#095d53;font-size:25px;line-height:1.3;font-variant-numeric:tabular-nums}
+.nav{margin:18px 0}.nav select{width:auto;max-width:100%;font-size:14px}small,.small,footer,label{color:#50636d;font-size:13px}.small{margin:4px 0 10px}#source{color:#acf3dd;font-size:13px}main,section,article,dialog,.cell,.wrap{overflow-wrap:anywhere}.trail{margin:14px 0 0;display:grid;grid-template-columns:1fr 1.25fr 1.35fr 1fr;align-items:stretch;gap:20px;padding-top:13px;border-top:1px solid #deebe7}.cell{position:relative;border-radius:9px;background:#f2f6f7;padding:11px 14px;min-width:0;display:flex;flex-direction:column;justify-content:center}.cell:last-child{background:#e4f5ee}.cell b{font-weight:600;display:block}.cell small{display:block;margin-bottom:3px;color:#46636d}.cell:not(:last-child):after{position:absolute;right:-18px;top:calc(50% - 12px);content:'→';color:#648580}.cell button{border:0;padding:0;text-align:left;background:none;color:#09594c;text-decoration:underline;text-underline-offset:3px}.audit{margin:8px 0 0;color:#496470;font-size:13px}.audit p{margin:5px 0}.audit summary{color:#0b6659;font-weight:600}.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;margin-top:12px}.task{border-left:3px solid #92bfb0;padding:8px 12px;background:#f5f9f8}.task strong,.task small{display:block}.task small{margin-top:3px}.task.used{border-color:#117b6b;background:#e7f6f0}
+.fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:14px}.fields label{display:block}.fields label.long{grid-column:span 2}label input,label select,textarea{margin-top:4px;color:#153a3e;font-size:14px}textarea{resize:vertical;min-height:88px;line-height:1.6}.picker{margin:14px 0}.picker p{margin-bottom:7px}dialog{color:inherit;max-height:90vh;width:min(830px,94%);padding:22px;margin:auto}dialog::backdrop{background:#092734a8}.dialoggrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#error{color:#80411b;font-weight:600;margin:5px 0}#notice{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 17px;background:#133c42;color:white;max-width:94vw;width:max-content;border-radius:10px;z-index:20}footer{padding-bottom:24px}.hint{color:#764f13;background:#fff6df;padding:10px 15px;margin:12px 0;font-size:14px;border-radius:8px}.quiet{color:#52717a;font-weight:500}.tight{margin:12px 0}.line{color:#425d65;font-size:14px}.tabhead{margin-bottom:12px}.viewtag{font-weight:600;line-height:1.5;color:#0b635a}
+@media(max-width:800px){.stat{flex-direction:column-reverse;gap:4px;padding:12px 5px;font-size:13px}.stats{gap:8px}.trail{grid-template-columns:1fr 1fr;gap:8px}.cell:not(:last-child):after{display:none}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}.dialoggrid{grid-template-columns:1fr}.cell{font-size:14px}header{padding:17px 0 21px}.wrap{width:94%}h2{font-size:19px}section,article,dialog{padding:15px}.mini{grid-template-columns:1fr 1fr}.stats{margin-top:15px;margin-bottom:12px}.nav{margin:12px 0}.tools{gap:6px}.nav select{width:100%}.cell,.task{padding:9px}.task{font-size:14px}header p{font-size:13px}}
+@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.stat{flex-direction:row;padding:8px 13px}.stat b{font-size:22px}.mini{grid-template-columns:1fr}input,textarea,select,label input,label select{font-size:16px}button{padding:8px 10px;font-size:13px}header .tools{margin-top:5px}}[hidden]{display:none!important}
+@media print{header{color:#14333a;background:white}header p,header #source{color:#14333a}button,.tools,.nav,footer{display:none}article,section{break-inside:avoid}.cell button{display:block}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="row"><a href="https://xjtulijiagui-max.github.io/lijiagui/position-opportunity-map/#priority" target="_blank" rel="noopener">← 岗位 AI 机会点图谱练习</a><div class="tools"><button id="import">粘贴工作表</button><button id="save" class="accent">导出 HTML 看板 ↓</button></div></div>
+<h1>岗位 AI 化进程看板</h1><p><span id="source"></span>　按编号查看任务和 Skill 的对应关系，切换到开发进程更新计划。</p></div></header>
+<main class="wrap"><div class="stats" id="stats" aria-live="polite"></div>
+<div class="row nav"><div class="tabs"><button id="map" aria-pressed="true">机会点图谱</button><button id="plan" aria-pressed="false">Skill 开发进程</button></div><select id="filter" aria-label="筛选关联任务或开发进度"></select></div>
+<div id="view"></div></main>
+<footer class="wrap">本页仅在当前浏览器中处理数据。修改后请导出 HTML 保留进度，重新打开导出的文件可以继续填写。导出内容含你粘贴的表格数据。</footer>
+<dialog id="entry" aria-labelledby="entryTitle"><div class="row"><h2 id="entryTitle">从 Excel 粘贴表格</h2><button id="close" aria-label="关闭">关闭</button></div>
+<p class="small">复制工作簿第 7 行列名及下方数据，从 B 列开始，保留中间的空列。只粘贴 S3 也可以生成图谱，S1 和 S2 用于显示任务名称，S4 用于还原开发计划。</p>
+<div class="dialoggrid"><label>S1　岗位任务清单<textarea aria-label="S1 岗位任务清单" id="in0" rows="3" placeholder="从 B 到 J 列，共 9 列"></textarea></label><label>S2　子任务拆解<textarea aria-label="S2 子任务拆解" id="in1" rows="3" placeholder="从 B 到 J 列，共 9 列"></textarea></label><label>S3　机会点与 Skill · 必填<textarea aria-label="S3 机会点与 Skill · 必填" id="in2" rows="3" placeholder="从 B 到 J 列，共 9 列"></textarea></label><label>S4　评估与开发进程<textarea aria-label="S4 评估与开发进程" id="in3" rows="3" placeholder="从 B 到 L 列，共 11 列"></textarea></label></div>
+<div class="row"><div class="tools"><button id="demo">填入模拟样例</button><button id="clear">清空输入</button></div><button class="accent" id="load">生成看板</button></div>
+<div class="hint">生成后将替换当前看板。若要保留已修改的计划，请先导出 HTML。</div>
+<p id="error" role="alert"></p></dialog>
+<dialog id="fallback"><div class="row"><h2>请手动复制 S4 表格</h2><button id="done">关闭</button></div><textarea rows="8" readonly aria-label="S4 完整表格"></textarea></dialog>
+<div id="notice" role="status" hidden></div>
+<script type="application/json" id="saved">null</script>
+<script>
+'use strict';
+const headings=[["任务编号","岗位名称","所需能力","工作任务","触发条件","主要交付物","关联任务与关系","下游接收人","确认状态"],["子任务编号","任务编号","子任务","输入","处理动作","输出","交付标准","接手人","异常处理"],["机会点编号","子任务编号","机会点","实现方式","AI 负责","人工负责","Skill 编号","Skill 名称","验证指标"],["Skill 编号","Skill 名称","关联机会点编号","评估依据","VCR 评估结果","优先级","负责人","计划完成日","开发进度","验收标准","下一步"]],example=[[["T01","销售运营专员","收集和核对数据","汇总经销商周报","每周一收取上周报表","周报汇总表","完成后并行启动 T02 和 T03","销售运营专员","已确认"],["T02","销售运营专员","核查差异","经销商周报异常跟进","收到周报汇总表","异常跟进台账","与 T03 并行，结果交 T04","区域经理","已确认"],["T03","销售运营专员","分析销售数据","更新区域销量简报","收到已确认的销量","区域销量简报","与 T02 并行，结果交 T04","区域经理","已确认"],["T04","销售运营专员","协调跟进","汇总周会待办","收到台账和简报","周会待办清单","汇合 T02、T03，单列未结异常","区域经理","已确认"]],[["T02-01","T02","核算库存差异","期初、到货、售出和实报期末库存","实报期末减去预计期末，只跟进非零差异","库存差异行","保留经销商、品名、单位和差异正负号","销售运营专员","缺数据先补齐，不能按零处理"],["T02-02","T02","核查备注依据","库存差异行和周报备注","摘录原话，标明已知事实和缺失凭证","异常核查卡","每条事实附出处，原因未核实需标明","销售运营专员","缺证时保留待核状态"],["T02-03","T02","发起补证问询","异常核查卡","列出追问，专员审阅后发送","问询记录","问清调拨方向、数量和单号","经销商联络人","联系不上时交区域经理协调"],["T02-04","T02","核对回函并更新台账","经销商回函和附件","核对原问题与凭证，记录仍待核实的事项","异常跟进台账","专员核验凭证后决定是否结案","区域经理","缺单据继续跟进，不能调账"]],[["O01","T02-01","核算库存差异","普通规则","无需 AI","设置 Excel 公式，核对计量单位","","","与人工复算一致"],["O02","T02-02","从备注提取异常依据","AI 辅助","摘录“单据待补”，列出缺少的单据","核对原文，不将差异归因为调拨","K01","异常证据整理","事实可追溯，缺件不遗漏"],["O03","T02-03","起草补证问题","AI 辅助","根据核查卡拟询问清单","核对措辞和收件人，确认后发送","K02","补证问询起草","问题完整，无预设原因"],["O04","T02-04","从回函核对未决项","AI 辅助","提取调出数量，标记确认单未到","核查凭证，决定是否调账和结案","K01","异常证据整理","缺证时仍标为待核"]],[["K01","异常证据整理","O02、O04","待补备注与回函样本、人工核查用时","待评","待评","待定","","未开始","事实有出处，缺确认单时保留待核状态","收集脱敏样本并核实 VCR 规则"],["K02","补证问询起草","O03","待补历史问询、补问次数及返工记录","待评","待评","待定","","未开始","问清方向、数量和单号，不预设原因","复核历史追问，核实 VCR 规则"]]];
+const original='<!doctype html>\n'+document.documentElement.outerHTML;
+
+const $=id=>document.getElementById(id);
+const set=(tag,parent,text,cl)=>{const el=document.createElement(tag);if(cl)el.className=cl;if(text!==undefined)el.textContent=text;parent.append(el);return el};
+const statusList=['未开始','开发中','测试中','待验收','已完成','暂缓'],levels=['待评','P0','P1'];
+const modes=['流程改进','普通规则','AI 辅助','人工判断','待确认'];
+function tsv(rows){return rows.map(r=>r.map(s=>String(s??'').replace(/[\t\r\n]+/g,' ').replace(/^[=+\-@]/,x=>"'"+x)).join('\t')).join('\n')}
+function parseSheet(raw,i){
+ if(!raw.trim())return [];
+ const records=raw.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').split('\n').filter(x=>x.trim()).map(l=>l.split('\t').map(s=>s.trim()));
+ if(records[0][0]===''&&records.every(r=>r[0]===''))records.forEach(r=>r.shift());
+ const h=headings[i],first=records[0][0],clean=s=>s.replace(/\s+/g,'').toLowerCase();
+ if(clean(first)===clean(h[0])){
+ const header=records.shift();
+ if(h.some((s,j)=>clean(s)!==clean(header[j]||'')))throw Error('S'+(i+1)+' 的列名或顺序与练习模板不一致，请从表头开始复制。');
+ }
+ const seen=new Set();
+ for(const [j,row] of records.entries()){
+ const at='S'+(i+1)+' 第 '+(j+1)+' 条记录';
+ if(row.length<h.length||row.slice(h.length).some(Boolean))throw Error(at+' 需要 '+h.length+' 列。请从 Excel 按列复制整块区域，保留空列，单元格内不要换行。');
+ row.length=h.length;
+ const code=row[0];
+ if(![/^T\d+$/i,/^T\d+-\d+$/i,/^O\d+$/i,/^K\d+$/i][i].test(code))throw Error(at+' 的首列应为 '+['T01','T02-01','O01','K01'][i]+' 这类编号。');
+ for(const n of [[0],[0,1],[0,1,6],[0]][i])row[n]=row[n].toUpperCase();
+ if(seen.has(row[0]))throw Error('S'+(i+1)+' 的 '+row[0]+' 重复，请为每行填写唯一编号。');
+ seen.add(row[0]);
+ if(!row[[3,2,2,1][i]])throw Error(at+' 缺少名称。');
+ if(i===1&&row[1]!==row[0].split('-')[0])throw Error(at+' 的子任务编号和任务编号不对应。');
+ if(i===2){
+ if(!/^T\d+-\d+$/.test(row[1]))throw Error(at+' 需要子任务编号，例如 T02-01。');
+ if(row[3]==='AI辅助')row[3]='AI 辅助';
+ if(!modes.includes(row[3]))throw Error(at+' 的实现方式请从模板下拉项中选择。');
+ if(row[3]==='AI 辅助'&&(!/^K\d+$/.test(row[6])||!row[7]))throw Error(at+' 的 AI 辅助项需要 K 编号和 Skill 名称。');
+ if(row[3]!=='AI 辅助'&&(row[6]||row[7]))throw Error(at+' 仅 AI 辅助项填写 Skill 编号和名称，其他项请留空。');
+ }
+ if(i===3){
+ row[5]=row[5].toUpperCase()||'待评';row[8]=row[8]||'未开始';
+ if(!levels.includes(row[5])||!statusList.includes(row[8]))throw Error(at+' 的优先级或开发进度与模板选项不一致。');
+ }
+ }
+ return records;
+}
+function reconcile(raw){
+ const [a,b,c,d]=raw;if(!c.length)throw Error('请先粘贴 S3 的机会点与 Skill 数据。');
+ const tasks=new Set(a.map(r=>r[0])),subs=new Set(b.map(r=>r[0])),items=new Map();
+ for(const r of b)if(tasks.size&&!tasks.has(r[1]))throw Error('S2 的 '+r[1]+' 在 S1 中找不到。请补齐清单。');
+ for(const r of c){
+ if(subs.size&&!subs.has(r[1]))throw Error('S3 的 '+r[1]+' 在 S2 中找不到。请核对来源。');
+ if(tasks.size&&!tasks.has(r[1].split('-')[0]))throw Error('S3 的 '+r[1]+' 找不到对应的 S1 任务。');
+ if(!r[6])continue;
+ if(!items.has(r[6]))items.set(r[6],[r[7],[]]);
+ const x=items.get(r[6]);
+ if(x[0]!==r[7])throw Error(r[6]+' 对应了不同名称，请先统一 Skill 名称。');
+ x[1].push(r[0]);
+ }
+ for(const r of d){
+ const item=items.get(r[0]);if(!item||item[0]!==r[1])throw Error('S4 的 '+r[0]+' 与 S3 名称或编号不符。');
+ if(r[2]&&r[2].toUpperCase().split(/[\s,，、;；/]+/).sort().join()!==[...item[1]].sort().join())throw Error(r[0]+' 的关联机会点与 S3 不一致，应为 '+item[1].join('、')+'。');
+ }
+ const record=[...items].map(([k,[name,ids]])=>{
+  const r=d.find(x=>x[0]===k)||[k,name,'','','待评','待评','','','未开始','',''];
+  r[2]=ids.join('、');return r;
+ });
+ return [a,b,c,record];
+}
+let data=JSON.parse($('saved').textContent)||{demo:true,rows:structuredClone(example)};
+let tab=0,toastTimer;
+const say=text=>{clearTimeout(toastTimer);$('notice').textContent=text;$('notice').hidden=false;toastTimer=setTimeout(()=>$('notice').hidden=true,3300)};
+const sync=()=>{
+ const [a,b,c,d]=data.rows;
+ $('source').textContent=(data.demo?'课堂模拟 · ':'我的岗位 · ')+([...new Set(a.map(r=>r[1]).filter(Boolean))].join('、')||'练习数据');
+ $('stats').replaceChildren();
+ const n=c.filter(r=>r[6]).length;
+ for(const [name,v] of [['AI 机会点',n],['其他处理项',c.length-n],['候选 Skill',d.length],['已完成',d.filter(r=>r[8]==='已完成').length+' / '+d.length]]){
+  const block=set('div',$('stats'),undefined,'stat');set('span',block,name);set('b',block,v);
+ }
+};
+const btn=(parent,txt,fn,cl)=>{const b=set('button',parent,txt,cl);b.onclick=fn;return b};
+const option=(parent,name,value)=>{const opt=set('option',parent,name);opt.value=value;return opt};
+function page(which,reset=true){
+ tab=which;sync();$('map').setAttribute('aria-pressed',String(!tab));$('plan').setAttribute('aria-pressed',String(!!tab));
+ const [a,b,c,d]=data.rows,filter=$('filter'),view=$('view');
+ if(reset){
+  filter.replaceChildren();option(filter,tab?'全部开发进度':'全部任务','');
+  if(tab){for(const label of statusList)option(filter,label,label)}
+  else{for(const id of new Set(c.map(r=>r[1].split('-')[0])))option(filter,id+' '+(a.find(x=>x[0]===id)?.[3]||''),id)}
+ }
+ view.replaceChildren();
+ if(!tab){
+  if(a.length){const info=set('section',view);set('h2',info,'岗位任务');const grid=set('div',info,undefined,'mini');
+   a.forEach(t=>{const node=set('div',grid,undefined,'task'+(c.some(r=>r[1].startsWith(t[0]+'-'))?' used':''));set('strong',node,t[0]+' '+t[3]);set('small',node,t[6]||'任务关系待补充')});
+  }
+  const box=set('section',view);set('h2',box,'从子任务到 Skill');
+  set('p',box,'点击 Skill 名称查看开发计划。展开每行分工，可核对具体交付与人工复核要求。','small');
+  for(const r of c){
+   const tid=r[1].split('-')[0];if(filter.value&&filter.value!==tid)continue;
+   const s=b.find(v=>v[0]===r[1]),k=d.find(v=>v[0]===r[6]);
+   const line=set('div',box,undefined,'trail');
+   for(const [txt,value] of [['子任务 · '+r[1],s?.[2]||'所属任务 '+tid],['机会点 · '+r[0],r[2]],['实现方式 · '+r[3],k?k[1]:r[5]||'暂不建 Skill'],[k?'开发进度':'处理路径',k?k[5]+' · '+k[8]:'不进入开发计划']]){
+    const part=set('div',line,undefined,'cell');set('small',part,txt);
+    if(k&&part===line.children[2])btn(part,k[0]+' '+value,()=>{page(1);const target=$('row'+k[0]);target.focus({preventScroll:true});target.scrollIntoView({block:'center'})});
+    else set('b',part,value);
+   }
+   const det=set('details',box,undefined,'audit');set('summary',det,'查看分工与验证指标');
+   const extra=s?[['输入',s[3]],['处理',s[4]],['输出',s[5]],['交付标准',s[6]],['接手人',s[7]],['异常处理',s[8]]]:[];
+   for(const [title,value] of [...extra,['AI 负责',r[4]],['人工负责',r[5]],['验证指标',r[8]]])set('p',det,title+'　'+(value||'待确认'));
+  }
+ }else{
+  const box=set('div',view,undefined,'row tabhead');set('h2',box,'Skill 开发计划');
+  if(d.length)btn(box,'复制 S4 表格',copyS4);
+  set('p',view,'按 K 编号合并重复能力。请依据课堂 VCR 规则填写，资料不足时保留“待评”。','small');
+  const list=d.filter(r=>!filter.value||r[8]===filter.value);
+  if(!list.length)set('article',view,d.length?'没有符合该进度的 Skill。':'本次没有需要开发的 Skill。');
+  for(const r of list){
+   const card=set('article',view);card.id='row'+r[0];card.tabIndex=-1;
+   const top=set('div',card,undefined,'row');set('h3',top,r[0]+'　'+r[1]);set('span',top,'对应 '+r[2],'badge teal');
+   const form=set('div',card,undefined,'fields');
+   for(const j of [5,8,6,7,3,4,9,10]){
+    const label=set('label',form,headings[3][j],j===3||j===4||j>=9?'long':'');
+    const vals=j===5?levels:j===8?statusList:null;
+    const e=set(vals?'select':j===3||j===4||j>=9?'textarea':'input',label);e.setAttribute('aria-label',r[0]+' '+headings[3][j]);
+    if(vals)for(const val of vals)option(e,val,val);
+    if(e.tagName==='TEXTAREA')e.rows=2;
+    if(j===7)e.placeholder='YYYY-MM-DD';
+    e.value=r[j];e.oninput=()=>{r[j]=e.value;if(j===8){sync();if(filter.value&&filter.value!==r[j])page(1)}};
+   }
+  }
+ }
+}
+
+async function copyS4(){
+ const text=tsv([headings[3],...data.rows[3]]);
+ try{await navigator.clipboard.writeText(text);say('已复制含表头的 S4 表格，可粘贴到工作簿 B7。')}
+ catch{const t=$('fallback').querySelector('textarea');t.value=text;$('fallback').showModal();t.focus();t.select()}
+}
+$('done').onclick=()=>$('fallback').close();
+$('map').onclick=()=>page(0);$('plan').onclick=()=>page(1);$('filter').onchange=()=>page(tab,false);
+let sim=false;
+const fill=sample=>{sim=sample;headings.forEach((h,i)=>{$('in'+i).value=sample?tsv([h,...example[i]]):''});$('error').textContent=''};
+$('import').onclick=()=>{fill(false);$('entry').showModal();$('in2').focus()};
+$('close').onclick=()=>$('entry').close();
+$('clear').onclick=()=>fill(false);$('demo').onclick=()=>fill(true);
+$('load').onclick=()=>{
+ try{
+  const rows=reconcile(headings.map((_,i)=>parseSheet($('in'+i).value,i)));
+  data={demo:sim,rows};$('entry').close();fill(false);page(0);window.scrollTo(0,0);say('看板已更新，已按 Skill 编号合并。')
+ }catch(err){$('error').textContent=err.message;$('error').scrollIntoView({block:'nearest'})}
+};
+$('save').onclick=()=>{
+ const encoded=JSON.stringify(data).replace(/</g,'\\u003c').replace(/>/g,'\\u003e').replace(/&/g,'\\u0026');
+ const html=original.replace(/(<script type="application\/json" id="saved">)[\s\S]*?(<\/script>)/,(_,start,end)=>start+encoded+end);
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));
+ a.href=url;a.download='岗位AI机会点图谱-'+(data.demo?'模拟':'')+'进程看板.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),8000);
+};
+page(0);
+</script></body></html>

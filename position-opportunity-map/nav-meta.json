@@ -1,0 +1,32 @@
+{
+  "id": "position-opportunity-map",
+  "title": "岗位 AI 机会点图谱",
+  "shortTitle": "岗位机会点图谱",
+  "category": "通用方法与沙盘",
+  "description": "从岗位任务和交付标准出发，找出 AI 可协助的环节，整理 Skill 清单和开发顺序。含四步提示词、经销商周报练习、Excel 工作簿和可导出的 HTML 进程看板。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/position-opportunity-map/",
+  "tags": [
+    "岗位任务",
+    "子任务拆解",
+    "AI 机会点",
+    "人机协同",
+    "Skill 清单",
+    "VCR",
+    "优先级评估",
+    "进程看板"
+  ],
+  "type": "实战练习",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-26",
+  "sourceFile": "department-scene/index.html",
+  "source": "https://xjtulijiagui-max.github.io/lijiagui/department-scene/",
+  "sources": [
+    "https://xjtulijiagui-max.github.io/lijiagui/department-scene/",
+    "AI 机会点诊断与 Skill 工作坊 · 岗位练习改编"
+  ],
+  "sourceCommit": "06adea21a7792c28d7cd50856b764b97967142e9",
+  "promptCount": 4,
+  "templateCount": 2
+}
