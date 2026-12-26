@@ -1,0 +1,26 @@
+{
+  "id": "good-bad-skill",
+  "title": "好 Skill，差在哪？券商客户经理回访对照实验",
+  "shortTitle": "Skill 对照实验",
+  "category": "通用方法与沙盘",
+  "description": "同一位客户、同一份持仓、三套 Skill。用浮盈亏、ETF 穿透与装修尾款检验回访底稿，按六个维度独立评分后再揭晓。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/good-bad-skill/",
+  "tags": [
+    "Skill 正反案例",
+    "券商客户经理",
+    "持仓诊断",
+    "客户回访",
+    "六维评分",
+    "可验证性",
+    "WorkBuddy"
+  ],
+  "type": "实战练习",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-26",
+  "source": "客户经理回访与 Skill 质量评价课堂练习，客户资料及业务规则均为教学模拟",
+  "skillCount": 3,
+  "promptCount": 3,
+  "datasetCount": 1
+}
