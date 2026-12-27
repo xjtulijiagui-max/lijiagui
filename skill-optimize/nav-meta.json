@@ -1,0 +1,31 @@
+{
+  "id": "skill-optimize",
+  "title": "Skill 调优实验室 · 售后工单分流",
+  "shortTitle": "Skill 调优实验室",
+  "category": "通用方法与沙盘",
+  "description": "逐条测评 6 条售后工单，对照预期和实际分流，找出错分原因。比较两种改法，再用 2 条新题验证。附练习包、调优指令和可导出的回归记录。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/skill-optimize/",
+  "tags": [
+    "Skill 调优",
+    "Skill 测评",
+    "工单分流",
+    "回归测试",
+    "提示词",
+    "Skill调优",
+    "Skill测评",
+    "skill-optimize"
+  ],
+  "type": "实战练习",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-27",
+  "source": "李家贵《Skill 调优方法》课堂实操单 V2.0，工单及分流规则为教学创作",
+  "sources": [
+    "https://developers.openai.com/zh-Hans/blog/eval-skills",
+    "https://agentskills.io/specification"
+  ],
+  "skillCount": 3,
+  "promptCount": 4,
+  "caseCount": 8
+}
