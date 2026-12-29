@@ -1,0 +1,28 @@
+{
+  "id": "ai-presales",
+  "title": "工业 AI 解决方案售前方法论与实战表单",
+  "shortTitle": "工业 AI 售前实战",
+  "category": "制造与装备",
+  "description": "把销售九阶段与 FDE-6D 对照，从装配线产能诊断、设备与 AI 选型到验证交接。15 张在线表单支持录音转写、逐句核对、离线另存和 Excel 导出。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/ai-presales/",
+  "tags": [
+    "工业AI",
+    "售前技术支持",
+    "解决方案销售",
+    "FDE-6D",
+    "生产诊断",
+    "技术选型",
+    "录音填表",
+    "AI智能体"
+  ],
+  "type": "实战练习",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-29",
+  "source": "李家贵《工业 AI 解决方案售前方法论》V2 公开版，基于 FDE-6D 设计，装配线为教学案例",
+  "formCount": 15,
+  "salesStageCount": 9,
+  "technicalStageCount": 6,
+  "fieldCount": 213
+}
