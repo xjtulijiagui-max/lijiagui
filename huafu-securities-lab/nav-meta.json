@@ -1,0 +1,31 @@
+{
+  "id": "huafu-securities-lab",
+  "title": "华福证券 AI 实战练习",
+  "shortTitle": "华福证券实训",
+  "category": "金融保险与支付",
+  "description": "聚焦华福证券三类核心业务场景：产品配置方案、公募基金产品竞品对比（含兴银 588660 与 018990/018991）、团队业绩诊断与分层提升。提供 3 份工作簿、13 张表、9 条分步提示词与 12 个自检点。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/huafu-securities-lab/",
+  "tags": [
+    "华福证券",
+    "证券营业部",
+    "产品配置方案",
+    "公募基金",
+    "产品竞品对比",
+    "588660",
+    "018990",
+    "团队业绩诊断",
+    "分层提升",
+    "客户沟通",
+    "模拟数据"
+  ],
+  "type": "课堂练习",
+  "client": "华福证券",
+  "status": "正常",
+  "featured": false,
+  "updated": "2026-12-31",
+  "source": "基于证券营业部 AI 实战练习（securities-lab）按华福证券三场景表头与公募基金案例定制重构",
+  "caseCount": 3,
+  "promptCount": 9,
+  "datasetCount": 13,
+  "rowCount": 60
+}
