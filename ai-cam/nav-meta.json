@@ -1,0 +1,25 @@
+{
+  "id": "ai-cam",
+  "title": "科创博士 AI＋CAM 工作台",
+  "shortTitle": "AI＋CAM 工作台",
+  "category": "制造与装备",
+  "description": "跟着林舟核对 K17 叶轮变更单，叠图数孔、换料找正、比较刀路。六道练习附参考答案，可下载。",
+  "url": "https://xjtulijiagui-max.github.io/lijiagui/ai-cam/",
+  "tags": [
+    "科创博士",
+    "K17",
+    "AI+CAM",
+    "三维仿真",
+    "毛坯找正",
+    "五轴加工",
+    "数字员工",
+    "作业答案"
+  ],
+  "type": "实战练习",
+  "client": "通用",
+  "status": "正常",
+  "featured": false,
+  "updated": "2027-01-02",
+  "source": "科创博士剧本 · K17 讲师示范 V7 与展会实操课 V8",
+  "exerciseCount": 6
+}
